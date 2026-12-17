@@ -2,42 +2,48 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vpn_ti_mbi/main.dart';
 
 void main() {
-  testWidgets('affiche les éléments principaux de l’accueil User',
-      (tester) async {
+  testWidgets('affiche les cinq onglets et la maquette Accueil', (tester) async {
     await tester.pumpWidget(const VpnTiMbiApp());
-
-    expect(find.text('VPN TI MBI'), findsOneWidget);
+    expect(find.text('VPN TI MBI'), findsWidgets);
     expect(find.text('MON FORFAIT INTERNET'), findsOneWidget);
     expect(find.text('12,5'), findsOneWidget);
     expect(find.text('Connecter'), findsOneWidget);
-    expect(find.text('Auto'), findsOneWidget);
     expect(find.text('MAQUETTE DE TEST • DONNÉES FICTIVES'), findsOneWidget);
-
     for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
       expect(find.text(label), findsOneWidget);
     }
   });
 
-  testWidgets('le bouton Connecter ne fait qu’activer une simulation',
-      (tester) async {
+  testWidgets('le bouton Connecter annonce une simulation, pas un VPN réel', (tester) async {
     await tester.pumpWidget(const VpnTiMbiApp());
-
     await tester.tap(find.text('Connecter'));
     await tester.pumpAndSettle();
-
-    expect(find.text('Simulation activée'), findsOneWidget);
+    expect(find.text('Aperçu activé'), findsOneWidget);
     expect(find.text('Arrêter la simulation'), findsOneWidget);
-    expect(find.text('Aucune connexion VPN réelle dans cette version'),
-        findsOneWidget);
+    expect(find.text('Aucune connexion VPN réelle dans cette version'), findsOneWidget);
   });
 
-  testWidgets('le menu bas ouvre les écrans en préparation', (tester) async {
+  testWidgets('les onglets Compte, Partage, Logs et Réglages sont accessibles', (tester) async {
     await tester.pumpWidget(const VpnTiMbiApp());
-
     await tester.tap(find.text('Compte'));
     await tester.pumpAndSettle();
+    expect(find.text('INFORMATIONS DU COMPTE'), findsOneWidget);
+    await tester.tap(find.text('Partage'));
+    await tester.pumpAndSettle();
+    expect(find.text('Proxy HTTP'), findsOneWidget);
+    await tester.tap(find.text('Logs'));
+    await tester.pumpAndSettle();
+    expect(find.text('Événements récents'), findsOneWidget);
+    await tester.tap(find.text('Réglages'));
+    await tester.pumpAndSettle();
+    expect(find.text('RÉSEAU ET SÉCURITÉ'), findsOneWidget);
+  });
 
-    expect(find.text('Cet écran sera construit dans une prochaine étape.'),
-        findsOneWidget);
+  testWidgets('la sélection du thème est visible dans les réglages', (tester) async {
+    await tester.pumpWidget(const VpnTiMbiApp());
+    await tester.tap(find.text('Réglages'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sombre'), findsOneWidget);
+    expect(find.text('Clair'), findsOneWidget);
   });
 }
