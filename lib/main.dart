@@ -1,4 +1,6 @@
 // Maquette complète User de VPN TI MBI.
+// Ignore temporairement l'avis de migration du package Material Flutter.
+// ignore_for_file: deprecated_member_use
 // Les données sont fictives. Aucune opération de Go et aucun vrai VPN ici.
 import 'package:flutter/material.dart';
 
@@ -199,8 +201,8 @@ class _UserShellState extends State<UserShell> {
       const SizedBox(height: 14), _detailRow('Proxy HTTP', '44355'), const Divider(height: 18),
       _detailRow('Proxy SOCKS', '10808'), const Divider(height: 18), _detailRow('Adresse locale', 'À détecter sur Android'),
       const SizedBox(height: 12),
-      SwitchListTile(contentPadding: EdgeInsets.zero, value: _sharePreview, onChanged: (v) { setState(() => _sharePreview = v); _log(v ? 'Aperçu partage activé' : 'Aperçu partage arrêté'); }, title: const Text('Activer le partage (aperçu)'), subtitle: const Text('Ne démarre aucun proxy réel.'), activeColor: _green),
-      SwitchListTile(contentPadding: EdgeInsets.zero, value: _wifiPreview, onChanged: (v) => setState(() => _wifiPreview = v), title: const Text('Partager via Wi-Fi'), subtitle: const Text('Réglage visuel uniquement.'), activeColor: _green),
+      SwitchListTile(contentPadding: EdgeInsets.zero, value: _sharePreview, onChanged: (v) { setState(() => _sharePreview = v); _log(v ? 'Aperçu partage activé' : 'Aperçu partage arrêté'); }, title: const Text('Activer le partage (aperçu)'), subtitle: const Text('Ne démarre aucun proxy réel.'), activeThumbColor: _green),
+      SwitchListTile(contentPadding: EdgeInsets.zero, value: _wifiPreview, onChanged: (v) => setState(() => _wifiPreview = v), title: const Text('Partager via Wi-Fi'), subtitle: const Text('Réglage visuel uniquement.'), activeThumbColor: _green),
       Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: _orange.withValues(alpha: .10), borderRadius: BorderRadius.circular(12)), child: const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Icon(Icons.info_outline, color: _orange, size: 18), SizedBox(width: 8), Expanded(child: Text('Le service Android de proxy et le routage du trafic seront développés et testés séparément.', style: TextStyle(fontSize: 10, height: 1.4)))])),
     ])),
     const SizedBox(height: 12), const _DemoNote(),
@@ -239,10 +241,10 @@ class _UserShellState extends State<UserShell> {
     ])),
     const SizedBox(height: 14), _sectionLabel('RÉSEAU ET SÉCURITÉ'), const SizedBox(height: 8),
     _card(Column(children: [
-      SwitchListTile(contentPadding: EdgeInsets.zero, value: _dnsAuto, onChanged: (v) => setState(() => _dnsAuto = v), title: const Text('DNS automatique'), subtitle: const Text('Réglage local de démonstration.'), activeColor: _green),
+      SwitchListTile(contentPadding: EdgeInsets.zero, value: _dnsAuto, onChanged: (v) => setState(() => _dnsAuto = v), title: const Text('DNS automatique'), subtitle: const Text('Réglage local de démonstration.'), activeThumbColor: _green),
       if (!_dnsAuto) const TextField(decoration: InputDecoration(labelText: 'DNS personnalisé', hintText: '1.1.1.1')),
       const Divider(height: 10),
-      SwitchListTile(contentPadding: EdgeInsets.zero, value: _blockOutside, onChanged: (v) => setState(() => _blockOutside = v), title: const Text('Bloquer le trafic hors VPN'), subtitle: const Text('Option non appliquée dans la maquette.'), activeColor: _green),
+      SwitchListTile(contentPadding: EdgeInsets.zero, value: _blockOutside, onChanged: (v) => setState(() => _blockOutside = v), title: const Text('Bloquer le trafic hors VPN'), subtitle: const Text('Option non appliquée dans la maquette.'), activeThumbColor: _green),
     ])),
     const SizedBox(height: 14), _sectionLabel('ASSISTANCE'), const SizedBox(height: 8),
     _card(Column(children: [
@@ -270,7 +272,7 @@ class _UserShellState extends State<UserShell> {
   Widget _detailRow(String label, String value, {Widget? trailing}) => Row(children: [
     Expanded(child: Text(label, style: const TextStyle(color: _muted, fontSize: 11))),
     Flexible(child: Text(value, textAlign: TextAlign.end, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 11))),
-    if (trailing != null) trailing,
+    ?trailing,
   ]);
 }
 
