@@ -1,3 +1,6 @@
+// Flutter 3.50 signale cette bibliothèque comme ancienne ; elle reste nécessaire
+// pour cette première version tant que l'interface n'est pas migrée.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 void main() {
