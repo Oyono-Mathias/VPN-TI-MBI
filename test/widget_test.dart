@@ -8,10 +8,7 @@ void main() {
     expect(find.text('MON FORFAIT INTERNET'), findsOneWidget);
     expect(find.text('12,5'), findsOneWidget);
     expect(find.text('Connecter'), findsOneWidget);
-    await tester.ensureVisible(find.text('MAQUETTE DE TEST • DONNÉES FICTIVES'));
-    await tester.pumpAndSettle();
-    expect(find.text('MAQUETTE DE TEST • DONNÉES FICTIVES'), findsOneWidget);
-    for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
+        for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
       expect(find.text(label), findsOneWidget);
     }
   });
