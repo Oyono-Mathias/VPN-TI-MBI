@@ -1,0 +1,101 @@
+# Cahier des charges — Rôle User
+
+**But du fichier :** décrire les fonctions attendues dans l'application Android pour le client User.
+**Dernière mise à jour : 17 décembre 2026**
+
+## 1. Présentation
+
+Le User est le client final qui utilise le VPN et achète ou reçoit des forfaits en Go. Les trois rôles partagent les mêmes comptes, quotas, codes et serveurs.
+
+## 2. Identification du téléphone
+
+- L'application identifie l'installation sans demander un mot de passe compliqué.
+- Android limite l'accès aux numéros matériels permanents. Le système utilise donc un UUID aléatoire généré à la première installation et conservé de manière protégée. Cet identifiant est le HWID logique du projet, pas un numéro matériel physique garanti.
+- L'UUID est lié au compte Firebase Authentication.
+- En cas de réinstallation ou changement de téléphone, une procédure de récupération ou de rattachement contrôlée par Admin sera nécessaire. Détails exacts : À DÉCIDER.
+
+## 3. Navigation
+
+Menu inférieur à cinq entrées :
+1. Accueil
+2. Compte
+3. Partage
+4. Logs
+5. Réglages
+
+### Accueil
+Afficher l'état VPN, le quota restant, les informations utiles du forfait et les actions de connexion. Les données de production doivent être réelles, jamais des valeurs de démonstration présentées comme réelles.
+
+### Compte
+Afficher identité, HWID logique, quota total et restant, consommation, expiration, statut et Revendeur lié si autorisé. Prévoir recharge par code et transfert de Go selon les règles métier.
+
+### Partage
+Prévoir les fonctions et l'aide de partage : proxy HTTP sur le port 44355 et SOCKS sur le port 10808. Indiquer clairement les limites Android et ne pas déclarer le partage opérationnel avant des tests réels.
+
+### Logs
+Afficher les événements accessibles au User : connexions, déconnexions, consommation et changements pertinents. Ne jamais exposer les journaux internes ni les secrets serveur.
+
+### Réglages
+Prévoir thèmes sombre, clair et système ; français et anglais ; réglages DNS/support/notifications autorisés ; version et mise à jour. Les réglages administratifs restent réservés à l'Admin.
+
+## 4. Recharge et transfert
+
+- Le User peut utiliser un code valide, non expiré et jamais utilisé.
+- Un code ne fonctionne qu'une seule fois.
+- Le User peut transférer des Go à un autre User selon les règles autorisées et uniquement si son quota transférable est suffisant.
+- Le transfert est validé côté serveur et historisé.
+- L'application ne modifie jamais directement les quotas.
+
+## 5. VPN
+
+- Protocole prévu : VLESS avec Xray.
+- Chaque client autorisé possède un identifiant VPN individuel.
+- Le User peut choisir un serveur ou Auto parmi les serveurs actifs visibles par l'Admin.
+- Le VPN refuse ou coupe l'accès si quota nul, date expirée ou compte bloqué.
+- Les clés privées du serveur ne sont jamais envoyées au téléphone.
+- L'identifiant client nécessaire à la connexion doit être protégé sur Android ; aucun secret présent sur un téléphone ne peut être garanti impossible à extraire en cas de compromission.
+- Afficher clairement les erreurs, serveur hors ligne et quota épuisé.
+
+## 6. Consommation et quota
+
+- Mesurer le trafic par identifiant Xray individuel, en octets.
+- Synchroniser les compteurs avec le système central environ toutes les cinq secondes.
+- Couper l'accès lorsque le quota est épuisé.
+- Une petite consommation supplémentaire peut survenir entre deux relevés et la désactivation ; ne pas promettre une coupure au dernier octet exact.
+- Afficher Go/Mo/Ko depuis les octets entiers stockés côté serveur.
+
+## 7. Partage Android
+
+- HTTP proxy : port 44355.
+- SOCKS : port 10808.
+- Android peut demander à l'utilisateur d'activer le point d'accès dans les réglages système.
+- Le trafic des appareils connectés au hotspot ne passe pas automatiquement dans le VPN du téléphone via le seul VpnService.
+- Un proxy local spécifique doit être développé et testé.
+- Le relais UDP SOCKS5 doit être testé séparément sur de vrais appareils et réseaux.
+
+## 8. Langues, apparence et notifications
+
+- Français par défaut, anglais en option.
+- Thèmes sombre, clair et selon le système.
+- Notifications utiles : compte, recharge, expiration, maintenance et informations autorisées.
+- Interface mobile-first et lisible sur petits écrans.
+- Les HWID longs ne doivent pas casser l'écran ; prévoir affichage adapté et copie si autorisée.
+
+## 9. Sécurité et confidentialité
+
+- Un User ne voit que ses propres données.
+- Les règles Firestore interdisent l'accès aux données d'autres clients.
+- Les opérations sensibles passent par Cloud Functions.
+- Aucun secret serveur, mot de passe ou clé privée n'est affiché.
+- Un compte bloqué ou expiré ne peut pas utiliser le VPN.
+
+## 10. Points à confirmer
+
+- Détails exacts de tous les champs et textes des écrans : À CONFIRMER depuis le cahier source complet.
+- Limites et frais éventuels des transferts : À DÉCIDER.
+- Procédure de récupération après réinstallation/changement d'appareil : À DÉCIDER.
+- Contact support/Telegram : À DÉCIDER.
+
+## Prochaine étape
+
+Vérifier ce cahier avec le document source User avant de commencer les écrans définitifs.
