@@ -10,9 +10,9 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [x] Recevoir les cahiers User, Revendeur et Admin.
 - [x] Proposer l'architecture technique.
 - [x] Faire valider l'architecture et le budget de départ.
-- [ ] Faire valider la mémoire documentaire initiale.
-- [ ] Inspecter le dépôt et les workflows GitHub Actions.
-- [ ] Préparer la structure Flutter sans achat VPS.
+- [x] Faire valider la mémoire documentaire initiale.
+- [x] Inspecter le dépôt et les workflows GitHub Actions.
+- [x] Préparer la structure Flutter sans achat VPS.
 - [ ] Construire le premier APK minimal avec écran Accueil seulement.
 - [ ] Faire installer et tester cet APK sur le téléphone du propriétaire.
 - [ ] Préparer Firebase et ses environnements.
@@ -30,7 +30,21 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] Vérifier sauvegarde et restauration.
 - [ ] Faire valider la version finale par le propriétaire.
 
-## 2. Tests de quotas et stocks
+## 2. Première étape Flutter — écran d'accueil
+
+- [x] Créer pubspec.yaml.
+- [x] Créer lib/main.dart avec l'écran d'accueil de test.
+- [x] Créer test/widget_test.dart.
+- [x] Créer .gitignore.
+- [x] Ajouter le workflow .github/workflows/android-apk.yml.
+- [x] Vérifier que le workflow est reconnu comme actif par GitHub.
+- [ ] Vérifier l'exécution du workflow.
+- [ ] Vérifier flutter analyze et flutter test.
+- [ ] Vérifier la création de l'APK Release.
+- [ ] Vérifier l'artefact vpn-ti-mbi-test-apk.
+- [ ] Installer l'APK sur Android et confirmer l'écran affiché.
+
+## 3. Tests de quotas et stocks
 
 - [ ] Admin alloue 65 Go : stock alloué = 65 Go, disponible = 65 Go.
 - [ ] Revendeur recharge un client de 5 Go pour 7 jours : stock disponible baisse de 5 Go et quota client monte de 5 Go.
@@ -43,7 +57,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] Code utilisé annulé : refusé.
 - [ ] Opérations simultanées : aucune duplication de code ou de stock.
 
-## 3. Tests de transfert et annulation
+## 4. Tests de transfert et annulation
 
 - [ ] Transfert User vers User refusé si expéditeur insuffisamment approvisionné.
 - [ ] Transfert valide débite et crédite dans une seule transaction.
@@ -53,7 +67,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] Modification/annulation après 24 heures par Revendeur : refusée.
 - [ ] Chaque correction conserve l'historique avant/après.
 
-## 4. Tests de durée
+## 5. Tests de durée
 
 - [ ] Expiration dans le passé de 7 jours.
 - [ ] Expiration dans le passé de 1 jour.
@@ -62,7 +76,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] Expiration dans le futur de 30 jours.
 - [ ] Fuseau horaire et heure de fin de validité vérifiés.
 
-## 5. Tests d'accès VPN
+## 6. Tests d'accès VPN
 
 - [ ] Nouveau User avec quota 0 : VPN refuse avec message clair.
 - [ ] Quota épuisé : VPN coupé.
@@ -75,7 +89,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] Synchronisation cible de cinq secondes testée.
 - [ ] Dépassement entre synchronisations mesuré et documenté.
 
-## 6. Tests de partage Android
+## 7. Tests de partage Android
 
 - [ ] Proxy HTTP port 44355 testé.
 - [ ] Proxy SOCKS port 10808 testé.
@@ -87,7 +101,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] SOCKS5 UDP testé séparément.
 - [ ] Arrêt du VPN bloque correctement le partage.
 
-## 7. Tests de sécurité et confidentialité
+## 8. Tests de sécurité et confidentialité
 
 - [ ] Un User ne lit pas les données d'un autre User.
 - [ ] Un Revendeur ne lit pas les données d'un autre Revendeur.
@@ -101,7 +115,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [ ] Logs sans secrets ni codes complets.
 - [ ] Comptes et historiques bloqués/annulés, jamais supprimés définitivement.
 
-## 8. Tests Admin et reprise
+## 9. Tests Admin et reprise
 
 - [ ] Admin consulte les données globales autorisées.
 - [ ] Permissions sous-admin appliquées côté serveur.
@@ -115,4 +129,4 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 
 ## Prochaine étape
 
-Après validation de cette mémoire, inspecter le workflow Actions puis préparer le premier APK de test sans acheter de serveur.
+Vérifier le résultat du workflow GitHub Actions, puis faire tester l'APK sur le téléphone avant d'ajouter une autre fonction.
