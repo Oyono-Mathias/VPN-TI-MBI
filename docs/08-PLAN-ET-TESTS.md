@@ -38,8 +38,8 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [x] Créer .gitignore.
 - [x] Ajouter le workflow .github/workflows/android-apk.yml.
 - [x] Vérifier que le workflow est reconnu comme actif par GitHub.
-- [ ] Vérifier l'exécution du workflow.
-- [ ] Vérifier flutter analyze et flutter test.
+- [x] Vérifier que le workflow est déclenché par GitHub Actions.
+- [ ] Vérifier flutter analyze et flutter test après correction du premier avertissement bloquant.
 - [ ] Vérifier la création de l'APK Release.
 - [ ] Vérifier l'artefact vpn-ti-mbi-test-apk.
 - [ ] Installer l'APK sur Android et confirmer l'écran affiché.
