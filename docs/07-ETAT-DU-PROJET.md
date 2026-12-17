@@ -51,7 +51,7 @@ Création et mise à jour des fichiers de mémoire du projet :
 
 - Lecture du dépôt GitHub : RÉUSSIE.
 - Vérification du README initial : RÉUSSIE.
-- Vérification de création des documents : à confirmer par une relecture de tous les fichiers après le commit final.
+- Vérification GitHub des 12 fichiers demandés : RÉUSSIE (lecture de chaque fichier après écriture).
 - Compilation APK : NON EFFECTUÉE.
 - Test sur téléphone Android : NON EFFECTUÉ.
 - Test VPN réel : NON EFFECTUÉ.
