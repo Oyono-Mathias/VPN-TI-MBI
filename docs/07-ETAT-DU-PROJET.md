@@ -59,9 +59,20 @@ Création et mise à jour des fichiers de mémoire du projet :
 
 Aucun code de l'application n'a été modifié. Aucun VPS n'a été acheté. Aucun service payant n'a été activé.
 
-## Prochaine étape exacte
 
-Le propriétaire vérifie la présence et le contenu des documents dans GitHub, puis donne son OK. Après cet OK, l'IA compare les cahiers avec les sources disponibles et inspecte le workflow GitHub Actions. Le premier développement sera un APK minimal avec écran Accueil seulement, après accord sur cette étape.
+## Vérification après validation de la mémoire — 17 décembre 2026
+
+- Le propriétaire a validé la mémoire documentaire.
+- Dépôt confirmé : privé, branche principale `main`.
+- Aucun fichier de projet Flutter n'a été trouvé dans les chemins vérifiés.
+- Aucun workflow GitHub Actions n'a été trouvé dans les chemins standards vérifiés : `.github/workflows/android.yml`, `build.yml`, `flutter.yml`, `main.yml` et `ci.yml`.
+- Aucun lancement GitHub Actions associé au dernier commit documentaire n'a été retourné.
+- Aucun APK ni artefact de compilation n'a donc été vérifié.
+- Les textes sources complets des trois cahiers ne sont pas disponibles comme fichiers dans le dépôt ni dans les fichiers du projet consultables à cette étape. Les cahiers docs/01 à docs/03 sont des reconstitutions structurées des exigences présentes dans le contexte, et ne peuvent pas être certifiés comme une copie intégrale mot pour mot des textes originaux.
+
+## Prochaine étape exacte mise à jour
+
+Préparer, après accord du propriétaire, le premier projet Flutter minimal avec un seul écran Accueil et un workflow GitHub Actions de construction APK. Ne pas acheter le VPS et ne pas activer de service payant. Si le propriétaire souhaite une fidélité exhaustive aux cahiers originaux, récupérer les textes sources complets avant d'élargir les fonctions.
 
 ## Règle de mise à jour
 
