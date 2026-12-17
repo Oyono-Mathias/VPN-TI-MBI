@@ -1,0 +1,84 @@
+# Règles métier et comptabilité des Go
+
+**But du fichier :** empêcher la création, la perte ou la duplication de Go et garantir un historique vérifiable.
+**Dernière mise à jour : 17 décembre 2026**
+
+## 1. Principe absolu
+
+Les Go représentent de l'argent. Le système doit toujours expliquer leur origine, leur destination et le solde exact. Aucun téléphone ni panneau ne décide seul d'ajouter ou de retirer des Go. Cloud Functions vérifie et Firestore enregistre.
+
+## 2. Unité de stockage
+
+Les quotas sont stockés en nombres entiers d'octets. Aucun calcul comptable en nombres décimaux de Go. La convention d'affichage (Go décimal ou Gio binaire) est À DÉCIDER avant les calculs finaux et doit être identique partout.
+
+## 3. Stock Revendeur
+
+- Alloué : total confié par l'Admin.
+- Distribué : total déjà remis aux clients.
+- Gelé : quantité réservée par les codes créés non utilisés.
+- Disponible/restant : quantité encore distribuable.
+
+Formule de contrôle : disponible = alloué - distribué - gelé, avec les retours et corrections consignés dans le registre. Ne jamais modifier silencieusement un solde.
+
+### Exemple : allocation de 65 Go
+
+L'Admin alloue 65 Go : alloué 65, distribué 0, gelé 0, disponible 65 Go.
+
+Le Revendeur crée un code de 5 Go : alloué 65, distribué 0, gelé 5, disponible 60 Go.
+
+Le code est utilisé : alloué 65, distribué 5, gelé 0, disponible 60 Go.
+
+Le code est annulé avant utilisation : alloué 65, distribué 0, gelé 0, disponible 65 Go.
+
+## 4. Codes à usage unique
+
+- Chaque code est unique et vérifié avec une empreinte sécurisée.
+- Sa création réserve immédiatement les Go dans le stock disponible.
+- Un code ne peut être utilisé qu'une seule fois, même avec deux demandes simultanées.
+- Son utilisation attribue le quota au client dans une transaction et change son statut.
+- Un code non utilisé peut être annulé selon les permissions ; le stock gelé revient au disponible.
+- Un code utilisé ne peut pas être réutilisé, réactivé ou annulé pour restituer les Go.
+- Code expiré ou invalide : refus.
+- Toutes les opérations sont historisées.
+
+## 5. Recharges et délai de 24 heures
+
+Une recharge du Revendeur peut être modifiée ou annulée pendant les 24 heures prévues. Après ce délai, le Revendeur est refusé. Une intervention Admin exceptionnelle, si elle est autorisée plus tard, doit être tracée.
+
+Chaque lot de quota conserve montant accordé, montant consommé, montant restant, source, date et expiration.
+
+Exemple : recharge de 5 Go, le client consomme 2 Go avant annulation. Montant initial 5 Go, consommé 2 Go, restant 3 Go. Au maximum 3 Go reviennent au stock. Les 2 Go consommés ne reviennent jamais.
+
+## 6. Transfert User vers User
+
+- Refuser si l'expéditeur n'a pas assez de quota transférable.
+- Débiter et créditer dans une seule transaction.
+- Interdire un solde négatif.
+- Historiser expéditeur, destinataire, montant, date et soldes avant/après.
+- Limites, frais et conditions exactes : À DÉCIDER.
+
+## 7. Quota, expiration et blocage
+
+Le VPN refuse ou coupe l'accès si quota restant nul, date expirée, compte bloqué ou désactivé. Un Revendeur bloqué ne peut plus recharger ni créer de codes. L'effet du blocage du Revendeur sur les quotas déjà remis à ses clients est À DÉCIDER ; le blocage ne doit jamais effacer leurs quotas.
+
+## 8. Historique obligatoire
+
+Pour chaque action : acteur, rôle, date/heure, cible, montant, durée, valeur avant, valeur après, type, statut/résultat et motif si nécessaire. Aucun historique important n'est effacé définitivement. Utiliser annulation, désactivation ou blocage.
+
+## 9. Transactions obligatoires
+
+Transactions Firestore via Cloud Functions pour recharge, création/utilisation/annulation de code, transfert, modification/annulation sous 24 heures, allocation/retrait de stock, correction de quota et expiration.
+
+La transaction revérifie les soldes au moment de l'écriture, pas seulement avant l'appel.
+
+## 10. Sécurité
+
+User lit ses données seulement. Revendeur lit son périmètre seulement. Admin accède selon ses permissions. Les champs de quota et stock ne sont jamais modifiables directement par un client. Secrets VPN côté serveur. HTTPS partout. Mots de passe jamais en clair. Logs sans secrets ni codes complets. Les doubles appels ne doivent pas doubler une opération.
+
+## 11. Rapprochement
+
+Les soldes affichés doivent pouvoir être recalculés depuis les registres de mouvements et lots de quota. Un contrôle périodique signale les écarts. Aucun écart n'est corrigé silencieusement : créer une anomalie et une correction tracée.
+
+## Prochaine étape
+
+Implémenter les transactions une par une et tester les scénarios de stock, code et annulation avant toute vente réelle.
