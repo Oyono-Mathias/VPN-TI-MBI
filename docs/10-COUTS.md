@@ -1,0 +1,60 @@
+# Budget et coûts du projet
+
+**But du fichier :** conserver les coûts de référence, limites gratuites et règles d'autorisation des dépenses.
+**Dernière mise à jour : 17 décembre 2026**
+
+## 1. Budget de départ validé
+
+| Service | Budget de référence | État |
+|---|---:|---|
+| OVH France VPS-2 | 8,65 € TTC/mois, environ 5 675 FCFA | Choisi, non acheté |
+| Firebase | Gratuit dans les quotas disponibles ; Blaze à l'usage pour les services concernés | Payant non activé |
+| Firebase Hosting | Gratuit dans les limites prévues | À configurer |
+| GitHub Actions | Allocation incluse selon les limites du compte | Dépôt existant |
+| Nom de domaine | Facultatif, prix à décider | Non acheté |
+
+Le budget de départ visé est donc environ 8,65 €/mois (5 675 FCFA) pour le VPS, plus toute consommation Firebase éventuelle. Ce n'est pas une garantie que Firebase restera gratuit.
+
+## 2. OVH France VPS-2
+
+Offre de référence au moment de la validation :
+- 4 vCores ;
+- 8 Go RAM ;
+- 75 Go NVMe ;
+- bande passante publique annoncée à 1 Gbit/s ;
+- trafic annoncé illimité ;
+- sauvegarde hebdomadaire ;
+- prix de référence : 7,21 € HT, soit 8,65 € TTC par mois.
+
+La conversion FCFA est approximative. Le prix final doit être revérifié au paiement. Les performances et la latence vers le Cameroun et la Centrafrique doivent être testées ; le débit annoncé n'est pas une garantie de débit réel depuis chaque opérateur mobile.
+
+## 3. Firebase
+
+Les quotas gratuits sont limités et peuvent évoluer. Références de départ à revérifier avant production :
+- Firestore : 1 Gio de stockage, 10 Gio de sortie réseau par mois, 20 000 écritures par jour et 50 000 lectures par jour dans le palier gratuit indiqué.
+- Cloud Functions : palier gratuit indiqué de 2 millions d'invocations par mois, avec limites de calcul et de réseau.
+- Firebase Hosting : palier gratuit indiqué de 10 Go de stockage et 10 Go de transfert par mois.
+
+Le plan Blaze facture selon l'usage. Une alerte de budget avertit mais ne bloque pas automatiquement la facture. Surveiller les coûts, limiter les opérations inutiles et prévoir des protections applicatives.
+
+## 4. GitHub Actions
+
+Le dépôt est privé. GitHub fournit une allocation incluse selon le compte et les règles applicables. Un dépassement peut générer des coûts selon le type de compte et de runner. Le temps de build dépend du workflow et de la fréquence des constructions. Vérifier les limites actuelles avant d'augmenter les builds.
+
+## 5. Domaine
+
+Un domaine personnalisé n'est pas nécessaire au début. Firebase Hosting fournit une adresse d'hébergement et HTTPS. Le domaine pourra être acheté plus tard après validation.
+
+## 6. Paiement et vérification d'identité
+
+Ne pas supposer qu'un moyen de paiement particulier est accepté depuis le pays du propriétaire. Vérifier les moyens de paiement, taxes et éventuelles vérifications d'identité directement chez le fournisseur avant achat. Ne jamais placer de carte, pièce d'identité ou donnée de paiement dans les documents GitHub.
+
+## 7. Règle avant toute dépense
+
+Avant un achat ou une activation payante, présenter le service exact, le fournisseur et pays, prix mensuel/annuel, équivalent FCFA, trafic inclus et limites, moyens de paiement et vérifications à confirmer. Attendre ensuite l'accord explicite du propriétaire.
+
+Le VPS n'est pas acheté. Ne pas l'acheter sans nouvelle autorisation. Aucun service payant ne doit être activé sans accord.
+
+## Prochaine étape
+
+Revérifier les tarifs officiels au moment où le propriétaire décidera de lancer les services payants.
