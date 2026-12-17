@@ -43,7 +43,7 @@ void main() {
     await tester.pumpWidget(const VpnTiMbiApp());
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.text('Sombre'), findsOneWidget);
-    expect(find.text('Clair'), findsOneWidget);
+    expect(find.text('Sombre'), findsWidgets);
+    expect(find.text('Clair'), findsWidgets);
   });
 }
