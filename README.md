@@ -34,9 +34,21 @@ Ne pas changer ces choix sans accord explicite.
 
 Aucun achat ni activation payante sans prix préalable et accord explicite. Le VPS n'est pas acheté.
 
+## Première version de test
+
+La première étape contient uniquement un écran d'accueil Flutter. Elle ne contient pas encore Firebase, de compte utilisateur, de serveur VPN ou de connexion VLESS.
+
+Fichiers principaux :
+- `pubspec.yaml` : configuration Flutter.
+- `lib/main.dart` : écran d'accueil.
+- `test/widget_test.dart` : test automatique de l'écran.
+- `.github/workflows/android-apk.yml` : workflow de fabrication de l'APK.
+
+Le workflow génère les fichiers Android standards pendant la compilation, lance l'analyse et le test Flutter, construit l'APK Release et publie l'artefact `vpn-ti-mbi-test-apk`. Le résultat doit être vérifié dans GitHub Actions avant de déclarer l'APK disponible.
+
 ## Fabrication de l'APK
 
-GitHub Actions doit construire l'application Android à partir du dépôt et publier l'APK comme artefact. Le nom exact du workflow et de l'artefact doit être vérifié dans le dépôt avant de donner une procédure définitive. Ne jamais affirmer qu'un APK est prêt sans vérifier la réussite du workflow et la présence de l'artefact.
+Dans GitHub, ouvrir l'onglet **Actions**, puis le workflow **Construire APK Android**. Le fichier APK ne doit être annoncé comme prêt que si une exécution est réussie et que l'artefact est visible.
 
 ## Ordre obligatoire de lecture pour une nouvelle IA
 
@@ -60,4 +72,4 @@ Aucun téléphone ni panneau ne modifie directement les quotas ou les stocks. Le
 
 ## Prochaine étape
 
-Lire AGENTS.md, puis tous les cahiers des charges avant toute ligne de code.
+Vérifier que GitHub Actions construit correctement l'APK de test, puis le faire installer et tester sur Android.
