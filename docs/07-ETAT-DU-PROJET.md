@@ -6,78 +6,72 @@
 ## FAIT
 
 - Les cahiers des charges User, Revendeur et Admin ont été fournis dans les échanges du projet.
-- L'architecture technique de départ a été proposée et validée par le propriétaire.
-- Le budget de départ a été accepté comme estimation.
-- Le dépôt GitHub privé Oyono-Mathias/VPN-TI-MBI est accessible en écriture à l'IA.
+- L'architecture technique de départ et le budget estimatif ont été validés.
+- Le dépôt privé Oyono-Mathias/VPN-TI-MBI est accessible en écriture à l'IA.
+- Les 12 fichiers de mémoire documentaire ont été créés et vérifiés.
 - Le propriétaire a confirmé que l'IA écrit directement dans GitHub ; il ne fait pas de copier-coller de fichiers.
-- Les 12 fichiers de mémoire documentaire demandés ont été créés dans le dépôt.
-- Le README initial a été remplacé par une présentation complète du projet.
-- Commit précédant la création de ce fichier : 715833027a2e425d9019b99b7770de6fd88c0d6e.
+- La branche principale est `main`.
+- Première structure Flutter créée : `pubspec.yaml`, `lib/main.dart`, `test/widget_test.dart`, `.gitignore`.
+- Premier écran d'accueil sombre VPN TI MBI créé, sans Firebase ni fonction VPN.
+- Workflow GitHub Actions créé : `.github/workflows/android-apk.yml`.
+- Le workflow apparaît comme actif dans GitHub Actions.
+- Le workflow prévoit : installation Java/Flutter, génération des fichiers Android standards, récupération des dépendances, analyse, test Flutter, construction APK Release et publication de l'artefact `vpn-ti-mbi-test-apk`.
+- Les fichiers créés ont été relus sur GitHub.
+- Aucun VPS acheté et aucun service payant activé.
 
 ## EN COURS
 
-- Faire vérifier par le propriétaire que la mémoire documentaire correspond bien aux cahiers sources.
-- Les détails non confirmés sont marqués À DÉCIDER ou À CONFIRMER.
-- Les cahiers ont été reconstitués à partir des exigences disponibles dans le contexte du projet. Si un détail figure dans le texte source original mais n'est pas repris ici, il devra être ajouté après comparaison avec ce texte.
+- Vérifier le premier lancement du workflow GitHub Actions.
+- Vérifier que l'analyse et le test Flutter passent.
+- Vérifier que l'APK Release est construit et que l'artefact est disponible.
+- Faire installer et tester l'APK sur le téléphone Android du propriétaire.
 
 ## RESTE À FAIRE
 
-- Obtenir la validation du propriétaire sur la mémoire documentaire.
-- Compléter les éventuels détails manquants en comparant les cahiers avec les textes originaux.
-- Définir le nom commercial, le logo et les couleurs finales.
+- Corriger toute erreur de compilation ou de test avant de poursuivre.
+- Faire confirmer l'affichage de l'écran d'accueil sur le téléphone.
+- Définir le nom commercial, le logo et les couleurs finales avant le design définitif.
 - Décider les points ouverts listés dans docs/06-DECISIONS.md.
-- Inspecter le workflow GitHub Actions réellement présent et son résultat.
-- Préparer Firebase sans activer de dépense sans accord.
+- Préparer Firebase seulement après les étapes de test prévues, sans activer de dépense sans accord.
 - Ne pas acheter le VPS avant un nouvel accord explicite.
-- Après validation de la mémoire, inspecter le dépôt et proposer le premier test APK Flutter avec écran Accueil seulement.
+- Développer ensuite les fonctions par petites étapes validées.
 
-## Dernier travail effectué
+## Détails de la première étape Flutter
 
-Création et mise à jour des fichiers de mémoire du projet :
-- README.md
-- AGENTS.md
-- docs/01-CAHIER-USER.md
-- docs/02-CAHIER-REVENDEUR.md
-- docs/03-CAHIER-ADMIN.md
-- docs/04-ARCHITECTURE.md
-- docs/05-REGLES-METIER.md
-- docs/06-DECISIONS.md
-- docs/07-ETAT-DU-PROJET.md
-- docs/08-PLAN-ET-TESTS.md
-- docs/09-MODE-DE-TRAVAIL.md
-- docs/10-COUTS.md
+Fichiers créés :
+- `pubspec.yaml` : configuration du projet Flutter.
+- `lib/main.dart` : écran d'accueil de test.
+- `test/widget_test.dart` : test automatique des textes de l'accueil.
+- `.gitignore` : fichiers temporaires et secrets à ne pas envoyer dans Git.
+- `.github/workflows/android-apk.yml` : fabrication automatique de l'APK.
+
+Le workflow génère les fichiers Android standards pendant la compilation dans GitHub Actions. Ces fichiers générés ne sont pas encore enregistrés dans le dépôt. Le projet reste volontairement minimal.
 
 ## Derniers tests et résultats
 
-- Lecture du dépôt GitHub : RÉUSSIE.
-- Vérification du README initial : RÉUSSIE.
-- Vérification GitHub des 12 fichiers demandés : RÉUSSIE (lecture de chaque fichier après écriture).
-- Compilation APK : NON EFFECTUÉE.
+- Lecture des documents obligatoires : RÉUSSIE.
+- Inspection de l'arbre GitHub complet : RÉUSSIE.
+- Vérification du dépôt : privé, branche `main`.
+- Vérification du workflow : PRÉSENT et ACTIF.
+- Vérification des fichiers Flutter : RÉUSSIE par relecture GitHub.
+- Exécution réelle de `flutter analyze` : EN ATTENTE du workflow.
+- Exécution réelle de `flutter test` : EN ATTENTE du workflow.
+- Compilation APK : NON CONFIRMÉE.
+- Artefact APK : NON DISPONIBLE / NON VÉRIFIÉ à cette date.
 - Test sur téléphone Android : NON EFFECTUÉ.
 - Test VPN réel : NON EFFECTUÉ.
 - Test Firestore/Cloud Functions : NON EFFECTUÉ.
 
-Aucun code de l'application n'a été modifié. Aucun VPS n'a été acheté. Aucun service payant n'a été activé.
+Aucun APK ne doit être annoncé comme prêt avant vérification d'un workflow réussi et de la présence de l'artefact.
 
+## Historique documentaire
 
-## Vérification après validation de la mémoire — 17 décembre 2026
-
-- Le propriétaire a validé la mémoire documentaire.
-- Dépôt confirmé : privé, branche principale `main`.
-- Aucun fichier de projet Flutter n'a été trouvé dans les chemins vérifiés.
-- Aucun workflow GitHub Actions n'a été trouvé dans les chemins standards vérifiés : `.github/workflows/android.yml`, `build.yml`, `flutter.yml`, `main.yml` et `ci.yml`.
-- Aucun lancement GitHub Actions associé au dernier commit documentaire n'a été retourné.
-- Aucun APK ni artefact de compilation n'a donc été vérifié.
-- Les textes sources complets des trois cahiers ne sont pas disponibles comme fichiers dans le dépôt ni dans les fichiers du projet consultables à cette étape. Les cahiers docs/01 à docs/03 sont des reconstitutions structurées des exigences présentes dans le contexte, et ne peuvent pas être certifiés comme une copie intégrale mot pour mot des textes originaux.
-
-## Prochaine étape exacte mise à jour
-
-Préparer, après accord du propriétaire, le premier projet Flutter minimal avec un seul écran Accueil et un workflow GitHub Actions de construction APK. Ne pas acheter le VPS et ne pas activer de service payant. Si le propriétaire souhaite une fidélité exhaustive aux cahiers originaux, récupérer les textes sources complets avant d'élargir les fonctions.
+Les cahiers docs/01 à docs/03 sont des reconstitutions structurées des exigences disponibles dans le contexte du projet. Ils ne sont pas certifiés comme copies intégrales mot pour mot des textes sources originaux. Si les textes complets sont fournis ultérieurement, comparer et compléter ces documents.
 
 ## Règle de mise à jour
 
 Après chaque étape de travail, mettre à jour ce fichier directement dans GitHub. Mettre aussi à jour docs/06-DECISIONS.md si une décision change. Une étape n'est pas terminée sans cette mise à jour.
 
-## Prochaine étape
+## Prochaine étape exacte
 
-Attendre la validation du propriétaire sur cette mémoire documentaire.
+Obtenir un lancement GitHub Actions réussi, vérifier l'APK et son artefact, puis demander au propriétaire de l'installer et de tester uniquement l'écran d'accueil.
