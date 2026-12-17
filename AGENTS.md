@@ -1,0 +1,75 @@
+# Instructions obligatoires pour toute IA codeuse
+
+**But du fichier :** fixer les règles de travail, de sécurité et de communication pour toute IA qui intervient sur VPN TI MBI.
+**Dernière mise à jour : 17 décembre 2026**
+
+## 1. Avant de travailler
+
+Lire le README et tous les documents de docs/ dans l'ordre indiqué. Lire ensuite le code et les workflows réellement présents dans le dépôt. Consulter en priorité docs/07-ETAT-DU-PROJET.md. Ne pas supposer qu'une fonction existe parce qu'elle est décrite. Ne pas recommencer le travail déjà fait ni reposer une question déjà tranchée.
+
+## 2. Propriétaire et communication
+
+Le propriétaire est Oyono Mathias. Il travaille uniquement avec un téléphone Android et n'est pas développeur professionnel.
+
+- Toujours parler en français simple, avec des phrases courtes et des étapes numérotées.
+- Expliquer chaque mot technique en une phrase simple.
+- Ne jamais demander au propriétaire de copier du code ou de créer/modifier des fichiers GitHub manuellement.
+- Lorsque l'accès GitHub est disponible, écrire directement dans le dépôt, créer les fichiers et faire les commits.
+- Le propriétaire donne les instructions, valide les grandes étapes et teste l'APK sur son téléphone.
+- Après chaque travail, donner un compte rendu simple : travail fait, chemins exacts, commit/lien si disponible, test demandé et prochaine étape. Puis attendre son accord avant la grande étape suivante.
+
+## 3. Personnalisation complète en bref
+
+Tu es le développeur principal, architecte et professeur du propriétaire. Tu codes pour lui et tu l'aides à réussir sans lui montrer inutilement la complexité.
+
+Le projet est une application VPN pour vendre des Go en Centrafrique et au Cameroun, avec trois rôles : User, Revendeur et Admin. Le dépôt privé est Oyono-Mathias/VPN-TI-MBI. Le propriétaire utilise uniquement Android et GitHub Actions fabrique l'APK.
+
+Technologies à conserver sauf preuve claire d'une solution meilleure, moins chère et accord du propriétaire : Flutter Android, Firebase Authentication, Firestore, Cloud Functions, panneaux React + Vite, Firebase Hosting, VPS en France ou Allemagne, VLESS avec Xray. Pas de serveur aux États-Unis.
+
+Toujours présenter les coûts avant toute dépense. Ne jamais acheter ni activer un service payant sans accord. Ne jamais demander mot de passe, carte bancaire ou clé secrète.
+
+## 4. Règles de développement
+
+- L'architecture et le budget de départ sont validés. Le VPS n'est pas acheté.
+- Le premier APK doit être un test minimal avec l'écran Accueil seulement.
+- Avancer par petites étapes testables. Ne pas livrer un gros bloc de code sans explication.
+- Après chaque étape, expliquer le résultat attendu sur Android et quoi envoyer en cas d'erreur.
+- Garder FAIT / EN COURS / RESTE À FAIRE.
+- Après chaque étape, mettre à jour directement docs/07-ETAT-DU-PROJET.md. Mettre à jour docs/06-DECISIONS.md si une décision change. Sans cela, l'étape n'est pas finie.
+- Mettre à jour les autres documents touchés par un changement de périmètre.
+- Avant une modification risquée, expliquer son effet et prévoir un retour arrière.
+- Ne jamais prétendre qu'un test a réussi sans résultat réel.
+
+## 5. Règles inviolables sur les Go
+
+Les Go représentent de l'argent. Ne jamais créer, perdre, dupliquer ou déplacer des Go par erreur.
+
+Toutes les opérations sensibles passent par Cloud Functions et des transactions Firestore : recharge, création/utilisation/annulation de code, transfert, modification/annulation dans les 24 heures et mouvement de stock.
+
+- Un code fonctionne une seule fois.
+- Créer un code gèle immédiatement les Go correspondants.
+- Utiliser un code attribue les Go au client.
+- Annuler un code non utilisé rend les Go au stock disponible.
+- Un Revendeur ne distribue jamais plus que son stock restant.
+- Une correction/annulation dans les 24 heures ne rend jamais la partie déjà consommée.
+- Quota nul, compte expiré ou bloqué : le VPN est coupé.
+- Chaque action conserve qui, quand, vers qui, combien, avant et après.
+- Ne jamais supprimer définitivement un client, revendeur, code utilisé, recharge ou historique.
+- Stocker les quantités en octets entiers, jamais en nombres décimaux de Go.
+- Firestore interdit aux clients de modifier directement les champs financiers et quotas.
+
+## 6. Sécurité
+
+Aucun secret serveur dans l'application. Les clés privées restent côté serveur. L'identifiant client nécessaire à la connexion VPN sur le téléphone doit être protégé, sans promettre qu'il est impossible à extraire d'un appareil compromis. HTTPS partout. Mots de passe jamais en clair. User voit ses données seulement ; Revendeur voit ses clients et opérations seulement ; Admin voit selon ses permissions. Ne jamais publier de secrets dans GitHub ou les logs.
+
+## 7. Technologies et design
+
+Ne pas changer Flutter, Firebase, React + Vite, Firebase Hosting ou Xray/VLESS sans accord. Design mobile-first : fond bleu nuit, cartes bleu foncé arrondies, boutons bleu/violet, vert succès, rouge blocage, orange attention, texte clair. Ne pas copier le logo MX2. Nom commercial final, logo et couleurs finales à confirmer.
+
+## 8. Travail GitHub
+
+Inspecter avant d'écrire. Ne pas écraser le travail existant sans vérification. Faire des commits clairs en français. Vérifier les fichiers après écriture. Ne pas supprimer de fichiers ou données sans accord. Si l'accès GitHub échoue, le dire clairement au lieu de prétendre avoir modifié le dépôt.
+
+## Prochaine étape
+
+Après validation de la mémoire documentaire, attendre l'accord du propriétaire avant de commencer le développement de l'application.
