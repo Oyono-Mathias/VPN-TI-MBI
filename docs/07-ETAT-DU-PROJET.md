@@ -15,13 +15,16 @@
 - Premier écran d'accueil sombre VPN TI MBI créé, sans Firebase ni fonction VPN.
 - Workflow GitHub Actions créé : `.github/workflows/android-apk.yml`.
 - Le workflow apparaît comme actif dans GitHub Actions.
+- Une première exécution a bien généré les fichiers Android et téléchargé les dépendances ; l'analyse a échoué uniquement sur l'avertissement de dépréciation de material.dart. Correction appliquée dans lib/main.dart.
+- Une règle de concurrence a été ajoutée au workflow pour éviter de lancer plusieurs compilations simultanément.
 - Le workflow prévoit : installation Java/Flutter, génération des fichiers Android standards, récupération des dépendances, analyse, test Flutter, construction APK Release et publication de l'artefact `vpn-ti-mbi-test-apk`.
 - Les fichiers créés ont été relus sur GitHub.
 - Aucun VPS acheté et aucun service payant activé.
 
 ## EN COURS
 
-- Vérifier le premier lancement du workflow GitHub Actions.
+- Corriger le premier échec de l'analyse Flutter : Flutter 3.50 signale l'import material.dart comme ancien ; un commentaire de compatibilité ciblé a été ajouté.
+- Vérifier la nouvelle exécution du workflow après cette correction.
 - Vérifier que l'analyse et le test Flutter passent.
 - Vérifier que l'APK Release est construit et que l'artefact est disponible.
 - Faire installer et tester l'APK sur le téléphone Android du propriétaire.
@@ -54,7 +57,7 @@ Le workflow génère les fichiers Android standards pendant la compilation dans 
 - Vérification du dépôt : privé, branche `main`.
 - Vérification du workflow : PRÉSENT et ACTIF.
 - Vérification des fichiers Flutter : RÉUSSIE par relecture GitHub.
-- Exécution réelle de `flutter analyze` : EN ATTENTE du workflow.
+- Exécution réelle de `flutter analyze` : PREMIÈRE TENTATIVE ÉCHOUÉE sur l'avertissement de dépréciation de material.dart ; correction appliquée, nouvelle tentative en attente.
 - Exécution réelle de `flutter test` : EN ATTENTE du workflow.
 - Compilation APK : NON CONFIRMÉE.
 - Artefact APK : NON DISPONIBLE / NON VÉRIFIÉ à cette date.
