@@ -266,7 +266,7 @@ class _UserShellState extends State<UserShell> {
   Widget _card(Widget child) => Container(
     width: double.infinity, padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(color: Theme.of(context).brightness == Brightness.dark ? _panel : Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF203A59) : const Color(0xFFE0E7F0))),
-    child: child,
+    child: Material(color: Colors.transparent, child: child),
   );
   Widget _sectionLabel(String text) => Text(text, style: const TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 1));
   Widget _detailRow(String label, String value, {Widget? trailing}) => Row(children: [
