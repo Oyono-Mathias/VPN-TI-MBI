@@ -9,63 +9,62 @@
 - L'architecture technique de départ et le budget estimatif ont été validés.
 - Le dépôt privé Oyono-Mathias/VPN-TI-MBI est accessible en écriture à l'IA.
 - Les 12 fichiers de mémoire documentaire ont été créés et vérifiés.
-- Le propriétaire a confirmé que l'IA écrit directement dans GitHub ; il ne fait pas de copier-coller de fichiers.
 - La branche principale est `main`.
-- Première structure Flutter créée : `pubspec.yaml`, `lib/main.dart`, `test/widget_test.dart`, `.gitignore`.
-- Premier écran d'accueil sombre VPN TI MBI créé, sans Firebase ni fonction VPN.
-- Workflow GitHub Actions créé : `.github/workflows/android-apk.yml`.
-- Le workflow apparaît comme actif dans GitHub Actions.
-- Une première exécution a bien généré les fichiers Android et téléchargé les dépendances ; l'analyse a échoué uniquement sur l'avertissement de dépréciation de material.dart. Correction appliquée dans lib/main.dart.
-- Une règle de concurrence a été ajoutée au workflow pour éviter de lancer plusieurs compilations simultanément.
-- Le workflow prévoit : installation Java/Flutter, génération des fichiers Android standards, récupération des dépendances, analyse, test Flutter, construction APK Release et publication de l'artefact `vpn-ti-mbi-test-apk`.
-- Les fichiers créés ont été relus sur GitHub.
+- Le projet Flutter minimal est créé : `pubspec.yaml`, `lib/main.dart`, `test/widget_test.dart`, `.gitignore`.
+- L'écran d'accueil sombre VPN TI MBI est créé. Cette version ne contient ni Firebase, ni compte, ni fonction VPN.
+- Le workflow GitHub Actions est créé : `.github/workflows/android-apk.yml`.
+- Une première erreur d'analyse Flutter concernant l'import Material a été corrigée.
+- Une règle de concurrence a été ajoutée au workflow.
+- **GitHub Actions run #8 : SUCCÈS.** Analyse du code, test Flutter, compilation APK Release et publication de l'artefact sont tous réussis.
+- Artefact publié : `vpn-ti-mbi-test-apk`, taille 20 629 884 octets (environ 19,7 Mio).
+- Artefact GitHub : ID `17149088000`, disponible jusqu'au 24 décembre 2026 à 18:29 UTC.
+- L'APK est disponible dans l'onglet Actions du dépôt privé, dans l'exécution #8.
 - Aucun VPS acheté et aucun service payant activé.
 
 ## EN COURS
 
-- Corriger le premier échec de l'analyse Flutter : Flutter 3.50 signale l'import material.dart comme ancien ; un commentaire de compatibilité ciblé a été ajouté.
-- Vérifier la nouvelle exécution du workflow après cette correction.
-- Vérifier que l'analyse et le test Flutter passent.
-- Vérifier que l'APK Release est construit et que l'artefact est disponible.
-- Faire installer et tester l'APK sur le téléphone Android du propriétaire.
+- Faire télécharger et installer l'APK par le propriétaire sur son téléphone Android.
+- Faire confirmer que l'écran d'accueil s'affiche correctement.
 
 ## RESTE À FAIRE
 
-- Corriger toute erreur de compilation ou de test avant de poursuivre.
-- Faire confirmer l'affichage de l'écran d'accueil sur le téléphone.
+- Corriger tout problème rencontré à l'installation ou à l'ouverture sur le téléphone.
 - Définir le nom commercial, le logo et les couleurs finales avant le design définitif.
 - Décider les points ouverts listés dans docs/06-DECISIONS.md.
-- Préparer Firebase seulement après les étapes de test prévues, sans activer de dépense sans accord.
+- Préparer Firebase seulement après les étapes prévues, sans activer de dépense sans accord.
 - Ne pas acheter le VPS avant un nouvel accord explicite.
 - Développer ensuite les fonctions par petites étapes validées.
 
 ## Détails de la première étape Flutter
 
-Fichiers créés :
-- `pubspec.yaml` : configuration du projet Flutter.
-- `lib/main.dart` : écran d'accueil de test.
-- `test/widget_test.dart` : test automatique des textes de l'accueil.
+Fichiers :
+- `pubspec.yaml` : configuration Flutter.
+- `lib/main.dart` : écran d'accueil.
+- `test/widget_test.dart` : test automatique de l'accueil.
 - `.gitignore` : fichiers temporaires et secrets à ne pas envoyer dans Git.
 - `.github/workflows/android-apk.yml` : fabrication automatique de l'APK.
 
 Le workflow génère les fichiers Android standards pendant la compilation dans GitHub Actions. Ces fichiers générés ne sont pas encore enregistrés dans le dépôt. Le projet reste volontairement minimal.
 
-## Derniers tests et résultats
+## Résultats des tests vérifiés
 
 - Lecture des documents obligatoires : RÉUSSIE.
-- Inspection de l'arbre GitHub complet : RÉUSSIE.
+- Inspection de l'arbre GitHub : RÉUSSIE.
 - Vérification du dépôt : privé, branche `main`.
-- Vérification du workflow : PRÉSENT et ACTIF.
-- Vérification des fichiers Flutter : RÉUSSIE par relecture GitHub.
-- Exécution réelle de `flutter analyze` : PREMIÈRE TENTATIVE ÉCHOUÉE sur l'avertissement de dépréciation de material.dart ; correction appliquée, nouvelle tentative en attente.
-- Exécution réelle de `flutter test` : EN ATTENTE du workflow.
-- Compilation APK : NON CONFIRMÉE.
-- Artefact APK : NON DISPONIBLE / NON VÉRIFIÉ à cette date.
-- Test sur téléphone Android : NON EFFECTUÉ.
+- Workflow GitHub Actions : RÉUSSI, exécution #8.
+- Installation Java : RÉUSSIE.
+- Installation Flutter stable : RÉUSSIE.
+- Génération des fichiers Android : RÉUSSIE.
+- Téléchargement des dépendances : RÉUSSI.
+- `flutter analyze` : RÉUSSI.
+- `flutter test` : RÉUSSI.
+- `flutter build apk --release` : RÉUSSI.
+- Publication de l'artefact : RÉUSSIE.
+- Test sur téléphone Android : EN ATTENTE.
 - Test VPN réel : NON EFFECTUÉ.
 - Test Firestore/Cloud Functions : NON EFFECTUÉ.
 
-Aucun APK ne doit être annoncé comme prêt avant vérification d'un workflow réussi et de la présence de l'artefact.
+L'APK de test est bien construit et publié. Cela ne prouve pas encore son installation ou son fonctionnement sur le téléphone du propriétaire.
 
 ## Historique documentaire
 
@@ -77,4 +76,4 @@ Après chaque étape de travail, mettre à jour ce fichier directement dans GitH
 
 ## Prochaine étape exacte
 
-Obtenir un lancement GitHub Actions réussi, vérifier l'APK et son artefact, puis demander au propriétaire de l'installer et de tester uniquement l'écran d'accueil.
+Le propriétaire télécharge l'artefact `vpn-ti-mbi-test-apk` depuis GitHub Actions, installe l'APK sur Android et confirme si l'écran d'accueil s'ouvre.
