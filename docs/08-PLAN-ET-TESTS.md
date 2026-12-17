@@ -13,7 +13,7 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [x] Faire valider la mémoire documentaire initiale.
 - [x] Inspecter le dépôt et les workflows GitHub Actions.
 - [x] Préparer la structure Flutter sans achat VPS.
-- [ ] Construire le premier APK minimal avec écran Accueil seulement.
+- [x] Construire le premier APK minimal avec écran Accueil seulement.
 - [ ] Faire installer et tester cet APK sur le téléphone du propriétaire.
 - [ ] Préparer Firebase et ses environnements.
 - [ ] Définir et tester les règles Firestore strictes.
@@ -38,10 +38,11 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 - [x] Créer .gitignore.
 - [x] Ajouter le workflow .github/workflows/android-apk.yml.
 - [x] Vérifier que le workflow est reconnu comme actif par GitHub.
-- [x] Vérifier que le workflow est déclenché par GitHub Actions.
-- [ ] Vérifier flutter analyze et flutter test après correction du premier avertissement bloquant.
-- [ ] Vérifier la création de l'APK Release.
-- [ ] Vérifier l'artefact vpn-ti-mbi-test-apk.
+- [x] Vérifier que GitHub Actions déclenche le workflow.
+- [x] Vérifier flutter analyze.
+- [x] Vérifier flutter test.
+- [x] Vérifier la création de l'APK Release.
+- [x] Vérifier la publication de l'artefact vpn-ti-mbi-test-apk.
 - [ ] Installer l'APK sur Android et confirmer l'écran affiché.
 
 ## 3. Tests de quotas et stocks
@@ -129,4 +130,4 @@ Les cases [ ] signifient pas encore fait. Une case [x] ne peut être cochée qu'
 
 ## Prochaine étape
 
-Vérifier le résultat du workflow GitHub Actions, puis faire tester l'APK sur le téléphone avant d'ajouter une autre fonction.
+Faire installer et ouvrir l'APK sur Android. Ne pas commencer Firebase ou le VPN avant confirmation du test de l'écran d'accueil.
