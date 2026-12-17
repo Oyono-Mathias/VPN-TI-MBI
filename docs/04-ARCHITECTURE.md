@@ -1,0 +1,156 @@
+# Architecture technique validée
+
+**But du fichier :** décrire les composants techniques, leurs échanges et les données de VPN TI MBI.
+**Dernière mise à jour : 17 décembre 2026**
+
+## 1. Schéma général
+
+```text
+Application Android Flutter
+  |-- Firebase Authentication
+  |-- Firestore : lectures autorisées
+  `-- Cloud Functions : opérations sensibles
+                 |
+                 v
+              Firestore
+                 |
+       Agent sécurisé sur le VPS
+                 |
+                 v
+       OVH France VPS-2 / Ubuntu
+                 |
+              Xray + VLESS
+
+Panneaux React + Vite (Revendeur / Admin)
+  |-- Firebase Authentication
+  |-- Firestore : lectures autorisées
+  `-- Cloud Functions : écritures contrôlées
+
+GitHub privé -> GitHub Actions -> APK Android
+```
+
+## 2. Rôle des technologies
+
+- Flutter : application Android.
+- Kotlin natif : pont pour les fonctions Android VPN et proxy qui exigent des API natives.
+- Firebase Authentication : identification des trois rôles.
+- Firestore : comptes, quotas, stocks, codes et historiques.
+- Cloud Functions : vérification et application des règles métier.
+- Firebase App Check : aide à limiter les appels provenant d'applications non autorisées.
+- React + Vite : panneaux web Revendeur et Admin.
+- Firebase Hosting : hébergement HTTPS des panneaux.
+- Xray + VLESS : tunnel VPN et compteurs par client.
+- OVH VPS-2 France : premier serveur VPN.
+- GitHub Actions : construction de l'APK.
+
+## 3. VPN et serveur
+
+Choix validé : VLESS avec Xray sur Ubuntu, hébergé en France. Chaque User autorisé possède un identifiant client Xray individuel. Xray mesure les octets entrants et sortants par identifiant.
+
+L'API de statistiques et l'agent de contrôle restent locaux au serveur ou accessibles par un canal strictement authentifié. Aucun port de gestion ne doit être ouvert publiquement sans protection.
+
+Les clés privées du serveur restent sur le VPS. Le téléphone reçoit uniquement les paramètres et l'identifiant client nécessaires. Un identifiant sur un téléphone compromis peut être extrait : le protéger et pouvoir le révoquer, sans promettre une impossibilité absolue.
+
+## 4. Comptage du trafic toutes les cinq secondes
+
+1. Xray compte les octets par identifiant client.
+2. Un agent local lit les compteurs environ toutes les cinq secondes.
+3. L'agent transmet les deltas à un endpoint HTTPS authentifié ou à un composant backend sécurisé.
+4. Cloud Functions vérifie l'identité du serveur et le relevé.
+5. Firestore enregistre les deltas et met à jour les quotas avec transactions et identifiants de lot anti-doublon.
+6. Si le quota est épuisé, le backend demande à l'agent de désactiver le client Xray.
+7. L'application reçoit le statut actualisé.
+
+Cinq secondes est une cible de conception, pas une garantie de coupure au dernier octet. Une petite consommation supplémentaire peut survenir pendant l'intervalle et la désactivation. Il faut mesurer ce dépassement en test. Les compteurs cumulatifs ou identifiants de relevé empêchent les doubles déductions après répétition ou redémarrage.
+
+## 5. HWID logique
+
+Android limite l'accès aux identifiants matériels permanents. Le système crée donc un UUID aléatoire à la première installation, conservé dans le stockage sécurisé Android et lié à Firebase Authentication. Il s'agit d'un identifiant d'installation, pas d'un numéro matériel physique inaltérable. La procédure de récupération après réinstallation ou changement de téléphone est À DÉCIDER.
+
+## 6. Collections Firestore et champs
+
+Toutes les quantités sont des nombres entiers d'octets. Les dates sont des horodatages. Les historiques sont des documents séparés. Garder chaque document sous la limite de taille Firestore.
+
+### users
+- auth_uid, hwid_installation_id, name.
+- quota_total_bytes, quota_remaining_bytes, consumed_bytes.
+- expires_at, status, reseller_id, promo_id.
+- online_status, last_seen_at, app_version, device_model, created_at.
+
+### resellers
+- display_name, login_id, auth_uid, status.
+- stock_allocated_bytes, stock_available_bytes, stock_frozen_bytes.
+- distributed_total_bytes, clients_count, created_at, updated_at.
+
+### codes
+- code_hash, encrypted_code si export Admin nécessaire.
+- amount_bytes, duration_days, created_by, reseller_id, status.
+- used_by_user_id, used_by_hwid, created_at, used_at, cancelled_at.
+- Ne jamais enregistrer un code en clair dans les logs.
+
+### recharges
+- actor_id, target_user_id, reseller_id.
+- amount_bytes, duration_days, type, status.
+- created_at, modifiable_until, valeurs avant/après, motif.
+
+### quota_grants
+- user_id, source_type, source_id.
+- granted_bytes, consumed_bytes, remaining_bytes.
+- created_at, expires_at.
+- Permet de calculer la part consommée de chaque recharge.
+
+### wallet_ledger
+Registre des mouvements de stock : acteur, revendeur, type, montant octets, solde avant/après, date et référence.
+
+### usage_daily
+Consommation quotidienne : user_id, date, octets entrants, sortants, total et dernière synchronisation.
+
+### vpn_servers
+Nom, pays, adresse publique, statut, charge, visibilité, disponibilité Auto et dernier contrôle. Aucun secret privé.
+
+### settings
+DNS, support, Telegram, durée automatique, bonus, version minimale/actuelle et maintenance.
+
+### notifications
+Auteur, public ciblé, contenu, date, état et résultat d'envoi.
+
+### promo_codes et promo_uses
+Règles des promotions, limites, périodes et utilisations.
+
+### audit_logs
+Acteur, rôle, action, cible, date, quantité, avant/après, motif, résultat et identifiant de requête.
+
+### vpn_sessions
+User, identifiant Xray, serveur, début, fin, statut et derniers compteurs.
+
+### admin_users
+Comptes Admin, rôles et permissions.
+
+## 7. Transactions et règles Firestore
+
+Cloud Functions et transactions Firestore obligatoires pour allocation/retrait de stock, recharge, création/utilisation/annulation de code, transfert, correction sous 24 heures, changement de quota et expiration, blocage/déblocage avec effet VPN.
+
+Les clients ne modifient jamais directement les champs financiers. Les règles Firestore refusent par défaut, puis autorisent uniquement les lectures nécessaires au rôle. Utiliser des identifiants de requête contre les doubles soumissions.
+
+## 8. Authentification
+
+- User : Firebase Authentication anonyme au départ, lié à l'UUID d'installation ; récupération à définir.
+- Revendeur : compte Firebase Authentication ; identifiant de connexion exact à décider.
+- Admin : Firebase Authentication et permissions contrôlées côté serveur.
+- Un rôle ne peut jamais être fixé par une valeur modifiable depuis le téléphone.
+
+## 9. Panneaux web
+
+Un projet React + Vite peut héberger les vues Revendeur et Admin, avec contrôle strict des rôles. Firebase Hosting fournit HTTPS. Les opérations sensibles appellent Cloud Functions.
+
+## 10. Partage Android
+
+HTTP proxy : port 44355. SOCKS : port 10808. Android peut demander à l'utilisateur d'activer le hotspot dans les réglages système. VpnService ne redirige pas automatiquement le trafic du hotspot. Un proxy local doit être développé et testé. SOCKS5 UDP doit être testé séparément.
+
+## 11. Serveurs
+
+Un seul VPS en France au démarrage. Auto sélectionne ce serveur tant qu'il est le seul actif. Il n'existe aucune bascule si ce VPS tombe en panne. Un second VPS sera étudié après validation et accord sur son coût.
+
+## Prochaine étape
+
+Détailler les transactions et règles métier, puis préparer le premier APK minimal seulement après validation de cette documentation.
