@@ -246,7 +246,7 @@ class _UserShellState extends State<UserShell> {
     ])),
     const SizedBox(height: 14), _sectionLabel('ASSISTANCE'), const SizedBox(height: 8),
     _card(Column(children: [
-      ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.telegram, color: _blue), title: const Text('Communauté Telegram'), subtitle: const Text('Lien à confirmer avant publication.'), onTap: () => _notice('Lien Telegram non configuré.')),
+      ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.send_rounded, color: _blue), title: const Text('Communauté Telegram'), subtitle: const Text('Lien à confirmer avant publication.'), onTap: () => _notice('Lien Telegram non configuré.')),
       const Divider(height: 8),
       ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.system_update_alt, color: _green), title: const Text('Vérifier les mises à jour'), onTap: () => _notice('Version de test à jour (information de démonstration).')),
       const Divider(height: 8),
