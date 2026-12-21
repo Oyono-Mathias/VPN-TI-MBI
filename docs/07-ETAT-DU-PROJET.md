@@ -16,7 +16,7 @@
 - Aucun secret n'a été ajouté au dépôt.
 
 ## EN COURS
-- Vérification automatique Flutter (analyse, tests et fabrication de l'APK) par GitHub Actions pour cette version de maquette.
+- Vérification automatique Flutter (analyse, tests et fabrication de l'APK) par GitHub Actions pour la version 0.4.0+4.
 
 ## RESTE À FAIRE
 - Installer le nouvel APK et tester les écrans sur téléphone.
@@ -39,6 +39,6 @@
 - `.github/workflows/android-apk.yml` : analyse, tests et fabrication de l'APK Android.
 
 ## Résultats
-- Ancienne APK 0.3.0+3 : compilation et tests GitHub Actions réussis.
+- Ancienne APK 0.4.0+4 : compilation et tests GitHub Actions réussis.
 - Nouvelle version avec règles et Gardien : en attente du résultat GitHub Actions.
 - Test sur téléphone de la nouvelle version : à faire.
