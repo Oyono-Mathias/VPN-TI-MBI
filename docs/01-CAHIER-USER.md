@@ -99,3 +99,16 @@ Prévoir thèmes sombre, clair et système ; français et anglais ; réglages DN
 ## Prochaine étape
 
 Vérifier ce cahier avec le document source User avant de commencer les écrans définitifs.
+
+
+## 11. Règles obligatoires avant l'accès
+
+À la première utilisation et à chaque nouvelle version obligatoire, le User doit lire et accepter les règles avant d'entrer dans l'application.
+
+- Torrent/BitTorrent et partage de contenus protégés sans autorisation sont interdits.
+- En cas de violation confirmée, le compte peut être ralenti, suspendu ou fermé.
+- Les conditions de remboursement sont celles annoncées avant paiement et restent conformes aux lois applicables.
+- Enregistrer la version acceptée et la date/heure dans Firestore. Sans acceptation valide, bloquer l'accès aux fonctions VPN.
+- Afficher une explication simple en cas de refus ou de nouvelle version à accepter.
+
+Le serveur applique aussi le blocage technique ; une simple case à cocher dans l'application ne suffit pas.
