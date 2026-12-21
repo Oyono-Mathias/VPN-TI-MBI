@@ -49,3 +49,9 @@ Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPre
 - [ ] Origine du client conservée dans le backend.
 - [ ] Sanctions Revendeur historisées ; stock gelé sans suppression du solde.
 - [ ] Aucun secret dans GitHub ou dans l'application.
+
+
+## Dernière vérification automatisée
+- Le run GitHub Actions n° 38 a échoué pendant les tests Flutter : l'écran des règles n'était pas encore affiché lorsque le test cherchait le bouton « J’accepte ».
+- Correction des tests : attente du chargement asynchrone de SharedPreferences avant les vérifications.
+- Nouveau lancement automatique après le commit de correction. APK non disponible tant que les tests et la compilation ne réussissent pas.
