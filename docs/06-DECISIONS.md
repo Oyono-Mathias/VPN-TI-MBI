@@ -143,3 +143,9 @@ Cette configuration client Firebase n'est pas une clé privée serveur. Aucun co
 - Décision technique sans changement fonctionnel : utiliser `share_plus 13.3.1`, qui accepte win32 6.x et reste compatible avec le Flutter stable du workflow.
 - Le plugin Google Services Gradle est porté à 4.6.0 selon la documentation Firebase Android actuelle.
 - Aucun test n'est supprimé ou réduit. Le build complet doit être relancé.
+
+
+## 11. Migration Flutter 3.50 — interface Material
+- Flutter 3.50 déprécie `package:flutter/material.dart` au profit du package officiel autonome `material_ui`.
+- La Phase 1 migre l'import de l'application vers `package:material_ui/material_ui.dart` et ajoute `material_ui ^1.0.0`.
+- Cette migration conserve les composants Material et évite de laisser une dépendance sur l'ancienne bibliothèque intégrée au SDK.

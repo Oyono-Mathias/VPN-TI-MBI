@@ -31,7 +31,7 @@ GitHub privé -> GitHub Actions -> APK Android
 
 ## 2. Rôle des technologies
 
-- Flutter : application Android.
+- Flutter : application Android avec le package Material UI autonome.
 - Kotlin natif : pont pour les fonctions Android VPN et proxy qui exigent des API natives.
 - Firebase Authentication : identification des trois rôles.
 - Firestore : comptes, quotas, stocks, codes et historiques.

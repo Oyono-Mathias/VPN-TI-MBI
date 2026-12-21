@@ -83,6 +83,19 @@
 - Mise à jour du plugin Google Services Gradle à la version officielle actuelle `4.6.0`.
 - Aucun test supprimé, désactivé ou affaibli.
 
+## Diagnostic du run GitHub Actions n° 55 — analyse Flutter
+
+- Commit : `59c97cf437f6131a655bef93c4792bb0cf69e566`.
+- Flutter stable installé : `3.50.3`.
+- La génération Android, le script Firebase et `flutter pub get` ont réussi.
+- Échec à l'étape `flutter analyze`. Première erreur exacte : `This expression has a type of 'void' so its value can't be used` dans `lib/main.dart:338:13`.
+- Deuxième erreur exacte : même message dans `lib/main.dart:510:33`.
+- Les deux lignes attendaient (`await`) une fonction déclarée comme `ValueChanged<int>`, qui renvoie `void`, alors que la fonction réelle `_saveStep` est asynchrone.
+- Troisième erreur exacte : `The name 'ValueKey' isn't a class` dans `test/widget_test.dart:29:43`, car l'import Widgets ne sélectionnait que `SizedBox`.
+- Deux informations non bloquantes : l'ancien import `package:flutter/material.dart` est déprécié depuis Flutter 3.50.
+- Correction : typer le rappel d'étape en `Future<void> Function(int)`, importer `ValueKey` explicitement et migrer vers le package officiel `material_ui`.
+- Aucun test supprimé ou affaibli. Les tests et la compilation doivent être rejoués.
+
 ## Historique du diagnostic GitHub Actions — run n° 43
 - Échec à l'étape `flutter analyze` (« Vérifier le code »), avant les tests Flutter.
 - Erreurs exactes dans `test/widget_test.dart` : `Undefined name 'Scrollable'` aux lignes 12, 36 et 37 du commit `4e1a06e`.

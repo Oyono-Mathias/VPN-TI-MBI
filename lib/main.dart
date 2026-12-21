@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
@@ -303,7 +303,7 @@ class OnboardingScreen extends StatefulWidget {
   final int initialStep;
   final String initialName;
   final String initialPromo;
-  final ValueChanged<int> onStepChanged;
+  final Future<void> Function(int step) onStepChanged;
   final Future<void> Function(String name, String promo) onFinish;
 
   @override
