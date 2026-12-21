@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 
