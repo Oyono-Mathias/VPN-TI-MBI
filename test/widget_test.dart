@@ -6,6 +6,8 @@ Future<void> openUser(WidgetTester tester) async {
   SharedPreferences.setMockInitialValues({});
   await tester.pumpWidget(const VpnTiMbiApp());
   await tester.pumpAndSettle();
+  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pumpAndSettle();
   expect(find.text('Règles d’utilisation'), findsOneWidget);
   await tester.tap(find.text('J’accepte'));
   await tester.pumpAndSettle();
@@ -24,6 +26,8 @@ void main() {
 
   testWidgets('le User doit accepter les règles avant d’entrer', (tester) async {
     await tester.pumpWidget(const VpnTiMbiApp());
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.pumpAndSettle();
     expect(find.text('Règles d’utilisation'), findsOneWidget);
     expect(find.text('Torrent interdit'), findsOneWidget);
