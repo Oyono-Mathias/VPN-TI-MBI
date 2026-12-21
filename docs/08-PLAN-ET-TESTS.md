@@ -95,3 +95,10 @@ Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPre
 - Cause du débordement de 3 pixels : le sélecteur User / Revendeur / Admin avait une colonne fixe avec `Spacer`; elle dépassait la hauteur disponible. Le sélecteur est maintenant défilable et conserve tous ses éléments.
 - Aucun test n'est supprimé ni affaibli.
 - Règle permanente : à chaque échec, lire les logs complets, corriger la cause, regrouper code et documentation dans un seul commit, puis répéter jusqu'à la réussite complète et à la présence de l'APK. Cette règle est également inscrite dans `AGENTS.md`.
+
+## Diagnostic du run GitHub Actions n° 51
+
+- Analyse Flutter réussie. Six tests passent, dont le test complet Admin; le débordement du sélecteur de rôle a disparu.
+- Le seul échec est dans le test Revendeur : après avoir fait défiler la page jusqu'à la règle contenant « illimité », le test appuie sur « J’accepte » alors que ce bouton est plus bas et n'est plus visible.
+- Correction du test : faire défiler jusqu'à « J’accepte » avant le clic. Les assertions métier sont conservées et le test n'est pas affaibli.
+- APK non fabriqué sur le run 51. Refaire le cycle complet jusqu'à la réussite des tests et à la publication de l'APK.

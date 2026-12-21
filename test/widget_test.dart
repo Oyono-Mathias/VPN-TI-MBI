@@ -105,6 +105,11 @@ void main() {
     );
     expect(find.textContaining('illimité'), findsOneWidget);
     expect(find.text('Mon stock restant'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('J’accepte'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('J’accepte'));
     await tester.pumpAndSettle();
     expect(find.text('Mon stock restant'), findsOneWidget);

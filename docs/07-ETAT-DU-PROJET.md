@@ -90,3 +90,11 @@
 - Correction du test Revendeur : faire défiler la page des règles jusqu'au texte « illimité » avant de vérifier sa présence. L'assertion est conservée; aucun test ni contrôle n'est supprimé ou affaibli.
 - La règle permanente de diagnostic, correction autonome, commit unique code + documentation et répétition jusqu'à l'APK vérifié est ajoutée dans `AGENTS.md`.
 - La nouvelle exécution doit confirmer tous les tests, la fabrication et la présence de l'artefact APK avant toute annonce de réussite.
+
+## Diagnostic du run GitHub Actions n° 51
+
+- Run 51, commit `c7c50a0b7fe2f8db1d699578e5d6b8f0526ca9a4` : `flutter analyze` réussi; 6 tests réussis et 1 échoué. Le test Admin passe maintenant et le débordement de 3 pixels a disparu.
+- Erreur exacte du test Revendeur : `The finder "Found 0 widgets with text "J’accepte": []" (used in a call to "tap()") could not find any matching widgets.` dans `test/widget_test.dart:108`.
+- Cause : le test fait maintenant défiler les règles jusqu'au mot « illimité » pour vérifier cette règle. Le bouton « J’accepte », situé plus bas, sort alors de la zone construite/visible.
+- Correction : faire défiler une deuxième fois jusqu'au bouton « J’accepte » avant de le toucher. Les vérifications des règles et de l'accès après acceptation restent intactes.
+- Aucun test supprimé ou affaibli. L'APK du run 51 n'a pas été fabriqué, car le test Revendeur a échoué.
