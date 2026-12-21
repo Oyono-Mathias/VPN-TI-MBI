@@ -154,3 +154,18 @@ Un seul VPS en France au démarrage. Auto sélectionne ce serveur tant qu'il est
 ## Prochaine étape
 
 Détailler les transactions et règles métier, puis préparer le premier APK minimal seulement après validation de cette documentation.
+
+
+## 12. Gardien et protection anti-Torrent
+
+La spécification complète est dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
+
+- Xray/serveur bloque le protocole BitTorrent reconnu ; le filtrage ne doit pas casser TCP, UDP, HTTPS ou QUIC en général.
+- Une liste versionnée de domaines trackers est actualisée depuis des sources contrôlées, vérifiée avant activation et réversible.
+- Le Gardien analyse les sessions simultanées, les IP distinctes, les octets envoyés/reçus, les tentatives interdites et le quota.
+- Réaction progressive : observer, ralentir, suspendre le client Xray, notifier l'Admin.
+- Les seuils sont configurables et calibrés par tests pour éviter de bloquer un client simplement parce que son IP mobile change.
+- Le quota reste mesuré en octets ; quota nul, expiration ou blocage entraîne la désactivation du client VPN.
+- Les événements, acceptations des règles et sanctions sont historisés dans Firestore. Les actions sensibles passent par Cloud Functions.
+
+Le filtrage de protocole et de domaines n'est pas infaillible. La surveillance et le traitement des plaintes restent nécessaires. Aucun secret ne doit être placé dans GitHub.
