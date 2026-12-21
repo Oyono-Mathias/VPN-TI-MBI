@@ -75,11 +75,27 @@
 - Correction : typer le rappel d'étape en `Future<void> Function(int)`, importer `ValueKey` explicitement et migrer vers le package officiel `material_ui`.
 - Aucun test supprimé ou affaibli. Les tests et la compilation doivent être rejoués.
 
+## Diagnostic du run GitHub Actions n° 56 — bouton final hors écran dans les tests
+
+- Commit : `f51ed32b7ebab4a3ad1411ccfb60a8a4d8a4088d`.
+- Configuration Firebase Android : réussie ; le JSON a été installé dans `android/app/google-services.json`.
+- Dépendances : résolution réussie.
+- Analyse Flutter : réussie, résultat exact `No issues found!`.
+- Tests : 2 réussis, 3 échoués ; aucun test n'a été ignoré.
+- Première erreur exacte : `Expected: exactly one matching candidate / Actual: Found 0 widgets with text "Activation en attente"`, dans `test/widget_test.dart:67`.
+- Même symptôme dans les deux tests suivants : aucun onglet User trouvé, puis aucune page Accueil après la fin de l'onboarding.
+- Les étapes précédentes du parcours étaient bien détectées. Le helper de test saisissait le nom puis touchait directement « Terminer » sans s'assurer que ce bouton était visible dans la liste déroulante.
+- Cause : le bouton final pouvait rester sous la zone visible du téléphone simulé ; `tester.tap` ne fait pas défiler automatiquement la page.
+- Correction ciblée : appeler `tester.ensureVisible` sur le bouton « Terminer », attendre le défilement, puis le toucher.
+- Les cinq assertions de fin d'onboarding et les tests des cinq onglets restent présents. Aucun test n'est supprimé ni affaibli.
+- Aucun APK du run 56 : la fabrication a été ignorée après l'échec des tests.
+
 ## Résultats
 - Build 53 : succès confirmé sur le commit précédent, APK d'architecture disponible.
 - Run 54 : échec à la résolution des dépendances ; correction ciblée préparée dans le commit suivant.
 - Run 55 : dépendances et configuration Firebase réussies ; échec de flutter analyze sur les deux rappels asynchrones et l'import ValueKey.
-- Nouveau build après correction : EN ATTENTE.
+- Run 56 : analyse réussie ; 2 tests réussis et 3 tests bloqués par le bouton final hors écran.
+- Nouveau build après correction du défilement : EN ATTENTE.
 - Essai sur le téléphone de cette nouvelle version : À FAIRE.
 
 ## Dernière vérification automatisée
