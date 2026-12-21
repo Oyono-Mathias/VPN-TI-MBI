@@ -69,3 +69,21 @@
 ## Prochaine étape
 
 Mettre ce journal à jour dès qu'une décision change. Ne jamais convertir un point À DÉCIDER en décision sans accord.
+
+
+## 6. Nouvelles règles de sécurité demandées — 21/12/2026
+
+Les points suivants sont ajoutés à la spécification et devront être développés avant la vente réelle :
+
+- Interdire BitTorrent/Torrent dans les conditions User et bloquer le trafic reconnu côté serveur.
+- Maintenir une liste de trackers actualisée, vérifiée et réversible.
+- Ajouter le Gardien : surveillance des sessions simultanées, IP distinctes, volume envoyé/reçu, quota et événements interdits.
+- Réaction progressive : observer, ralentir, suspendre et avertir l'Admin. Un seul changement d'IP n'est pas une preuve suffisante.
+- Ajouter l'acceptation versionnée des règles avant accès User et Revendeur.
+- Interdire au Revendeur les annonces publiques, publications boostées, noms d'opérateurs et les termes « illimité », « gratuit », « faille » ; vente privée seulement.
+- Permettre à l'Admin de suspendre un panneau Revendeur et de geler le stock non distribué. Le gel ne supprime pas le solde ; les quotas clients déjà distribués restent intacts.
+- Afficher et conserver le Revendeur créateur initial de chaque client.
+
+Ces règles sont une spécification, pas une protection déjà déployée. Les seuils du Gardien et la durée de conservation des données restent à calibrer et valider avant production. Une clause de non-remboursement ne s'applique que dans les limites autorisées par la loi.
+
+Voir [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
