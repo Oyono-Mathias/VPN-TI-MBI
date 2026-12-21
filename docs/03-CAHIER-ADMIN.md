@@ -91,3 +91,38 @@ Prévoir des rôles Admin limités si activés. Les permissions sont vérifiées
 ## Prochaine étape
 
 Vérifier ce cahier avec le cahier Admin source avant de construire le panneau.
+
+
+## 17. Gardien et alertes de sécurité
+
+Le panneau Admin comprend une vue Gardien avec les alertes de sécurité :
+- sessions simultanées par compte ;
+- nombre d'adresses IP distinctes sur une période ;
+- octets envoyés/reçus et vitesse d'envoi ;
+- tentatives BitTorrent reconnues et domaines bloqués ;
+- quota et expiration.
+
+Afficher le compte, son HWID, le Revendeur créateur, le serveur, les mesures, le motif, la réaction automatique et l'heure. L'Admin peut ouvrir le dossier, confirmer une suspension ou lever une sanction. Chaque décision est historisée.
+
+Le Gardien applique une réaction progressive : observer, ralentir, suspendre le client Xray, avertir l'Admin. Les seuils sont configurables et testés ; une simple modification d'IP ne doit pas suffire à bloquer.
+
+## 18. Origine du client
+
+Dans la liste et la fiche de chaque client, afficher clairement :
+- nom/identifiant du Revendeur créateur ;
+- identifiant interne du Revendeur ;
+- date de création ;
+- historique des changements d'association, s'il y en a.
+
+Le champ d'origine initiale `created_by_reseller_id` est conservé et ne doit pas être remplacé lors d'une réassociation. Si le client a été créé par l'Admin, afficher « Créé par Admin ».
+
+## 19. Règles acceptées et sanctions Revendeur
+
+- Consulter les versions des règles User et Revendeur et les dates d'acceptation.
+- Voir les Revendeurs n'ayant pas accepté la version obligatoire.
+- En cas de violation confirmée, suspendre le panneau et les opérations du Revendeur, puis geler le stock disponible/non distribué.
+- Le gel conserve le montant et le registre ; il ne supprime ni Go ni historique.
+- Les quotas déjà distribués aux clients restent enregistrés.
+- Toute décision, motif, durée, auteur Admin et éventuelle levée de sanction est historisé.
+
+La définition détaillée du Gardien, du filtrage Torrent et des tests est dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
