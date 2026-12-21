@@ -17,13 +17,11 @@
 - Aucun Firebase, aucun tunnel VPN, aucun serveur VPN et aucun VPS payant n'est connecté ou acheté.
 
 ## EN COURS
-- Vérifier `flutter analyze` et `flutter test` dans GitHub Actions.
-- Construire l'APK Release 0.3.0+3.
+- Le workflow GitHub Actions 50138418767 a réussi : analyse, tests, construction et publication de l'APK 0.3.0+3.
 - Installer et vérifier cette version sur le téléphone Android du propriétaire.
 
 ## RESTE À FAIRE
-- Corriger toute erreur signalée par GitHub Actions.
-- Faire tester les cinq écrans sur le téléphone et recueillir les retours.
+- Faire tester les cinq écrans de la version 0.3.0+3 sur le téléphone et recueillir les retours.
 - Finaliser le nom commercial, le logo et les couleurs après validation.
 - Brancher Firebase Authentication, Firestore et Cloud Functions après validation de la maquette.
 - Développer ensuite le vrai service VPN Xray/VLESS et le partage proxy Android.
@@ -46,7 +44,7 @@
 
 ## Résultats vérifiés
 - APK minimal 0.1.0 : installé et ouvert sur téléphone, confirmé par le propriétaire.
-- Maquette Flutter 0.3.0+3 : tests et compilation GitHub Actions en attente.
+- Maquette Flutter 0.3.0+3 : analyse, tests, compilation et artefact GitHub Actions réussis (run 50138418767).
 - Test de la version 0.3.0+3 sur téléphone : en attente.
 - VPN réel et Firebase : non testés, non intégrés.
 
