@@ -1,75 +1,51 @@
 # Plan de construction et tests obligatoires
 
-**Dernière mise à jour : 17 décembre 2026**
+**Dernière mise à jour : 21 décembre 2026**
 
-Les cases [x] indiquent uniquement un travail effectué ; elles ne signifient pas que l'APK a déjà été validé sur téléphone.
+## 1. Maquette User, Revendeur et Admin
 
-## 1. Maquette Flutter User — version 0.3.0+3
-- [x] Convertir l'interface en Flutter.
-- [x] Construire les cinq onglets : Accueil, Compte, Partage, Logs, Réglages.
-- [x] Ajouter le choix visuel des serveurs.
-- [x] Ajouter les informations de compte et le formulaire de recharge de démonstration.
-- [x] Afficher les ports HTTP 44355 et SOCKS 10808.
-- [x] Ajouter le journal d'événements.
-- [x] Ajouter les réglages de thème et les options réseau visuelles.
-- [x] Empêcher toute modification locale des Go par recharge, promo ou transfert.
-- [x] Indiquer clairement que connexion VPN, proxys et données sont simulés.
-- [x] `flutter analyze` réussi dans GitHub Actions (run 50138418767).
-- [x] `flutter test` réussi dans GitHub Actions (run 50138418767).
-- [x] APK Release construit et artefact publié (run 50138418767).
-- [ ] Installer la version 0.3.0+3 sur le téléphone Android.
-- [ ] Faire valider le design et les cinq écrans.
+- [x] Conserver les cinq onglets User : Accueil, Compte, Partage, Logs, Réglages.
+- [x] Afficher les règles User au premier lancement.
+- [x] Bloquer l'accès User tant que « J’accepte » n'a pas été appuyé.
+- [x] Mémoriser localement l'acceptation User.
+- [x] Afficher les règles Revendeur avant l'accès au panneau de démonstration.
+- [x] Mémoriser localement l'acceptation Revendeur.
+- [x] Afficher les interdictions Revendeur : annonces publiques, boost, noms des opérateurs, « illimité », « gratuit », « faille » ; vente privée uniquement.
+- [x] Ajouter le sélecteur des espaces User, Revendeur et Admin.
+- [x] Ajouter une liste Admin avec l'origine du client et le Revendeur créateur.
+- [x] Ajouter les quatre exemples d'alertes du Gardien.
+- [x] Conserver le design sombre bleu nuit et mobile-first.
+- [ ] Vérifier `flutter analyze` dans GitHub Actions.
+- [ ] Vérifier `flutter test` dans GitHub Actions.
+- [ ] Construire et publier le nouvel APK.
+- [ ] Installer le nouvel APK sur Android et tester les trois espaces.
 
-## 2. Étapes suivantes
-- [ ] Corriger les erreurs de compilation et les retours du test téléphone.
-- [ ] Préparer Firebase Authentication, Firestore et Cloud Functions après validation.
-- [ ] Définir et tester les règles Firestore strictes.
-- [ ] Développer les transactions de stock, codes, recharges, transferts et annulations.
-- [ ] Développer l'authentification User et l'identifiant d'installation.
-- [ ] Préparer Xray/VLESS après validation et achat VPS séparés.
-- [ ] Développer le comptage réel des octets et la coupure du quota.
-- [ ] Développer les proxys HTTP 44355 et SOCKS 10808 sur Android.
-- [ ] Construire les panneaux Revendeur et Admin.
-- [ ] Exécuter les tests métier, sécurité, reprise et sauvegarde.
+## 2. Tests sur téléphone à effectuer
 
-## 3. Tests métier obligatoires
-- [ ] Nouveau User avec quota 0 : connexion VPN refusée.
-- [ ] Admin alloue 65 Go : stock exact.
-- [ ] Revendeur recharge 5 Go / 7 jours : stock et quota exacts.
-- [ ] Code créé : Go gelés ; code utilisé une seule fois ; deuxième usage refusé.
-- [ ] Code inutilisé annulé : Go restitués.
-- [ ] Transfert refusé si quota insuffisant.
-- [ ] Modification/annulation sous 24 h : seule la partie non consommée revient.
-- [ ] Expiration passée ou future vérifiée.
-- [ ] Quota épuisé, compte expiré ou bloqué : VPN coupé.
-- [ ] Revendeur bloqué : aucune recharge possible.
-- [ ] Serveur indisponible : sélection Auto ou message clair.
-- [ ] Proxy HTTP et SOCKS testés avec un second appareil.
-- [ ] Un User ne peut pas lire les données d'un autre.
-- [ ] Aucun secret serveur visible dans l'application.
+- [ ] Au premier lancement, seul l'écran Règles User apparaît avant l'espace client.
+- [ ] Sans accepter, impossible d'ouvrir Accueil ou les autres fonctions User.
+- [ ] Après acceptation, les cinq onglets User fonctionnent.
+- [ ] Fermer et rouvrir l'application : l'acceptation locale est conservée.
+- [ ] Depuis Réglages, choisir Revendeur : ses règles apparaissent avant son panneau.
+- [ ] Sans accepter, le panneau Revendeur reste inaccessible.
+- [ ] Après acceptation, le panneau Revendeur de démonstration s'affiche.
+- [ ] Dans Admin > Clients, chaque ligne indique le créateur.
+- [ ] Dans Admin > Alertes du Gardien, les quatre exemples s'affichent.
+- [ ] Vérifier l'affichage sur petit écran Android et le défilement.
 
-## Règle de sécurité
-Les chiffres et interactions de la maquette ne sont pas des données réelles. Les opérations d'argent/Go devront être vérifiées par Cloud Functions et enregistrées dans Firestore avec transactions. Aucun test métier n'est considéré réussi avant son exécution réelle.
+## 3. Limites de la maquette
 
+Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPreferences. Les clients, revendeurs et alertes sont fictifs. Les règles ne sont pas encore enregistrées dans Firestore et les alertes ne viennent pas du Gardien réel. Aucun blocage Torrent, ralentissement, suspension ou gel de stock réel n'est effectué.
 
-## 4. Gardien et protection anti-Torrent — tests avant production
+## 4. Tests métier et sécurité avant production
 
-- [ ] BitTorrent de test reconnu et bloqué côté serveur.
-- [ ] Navigation HTTPS, messagerie, appels et usages normaux toujours fonctionnels.
-- [ ] Domaines trackers de test bloqués par la liste active.
-- [ ] Mise à jour valide appliquée ; liste invalide rejetée ; retour arrière fonctionnel.
-- [ ] Changement d'IP normal ne bloque pas seul le compte.
-- [ ] Trop de sessions déclenche le niveau prévu.
-- [ ] Plusieurs IP inhabituelles avec autres signaux créent une alerte.
-- [ ] Envoi anormal répété déclenche ralentissement puis suspension.
-- [ ] L'Admin reçoit l'alerte et peut examiner/lever la sanction.
-- [ ] Suspension ferme réellement les sessions Xray.
-- [ ] Quota nul coupe le VPN ; aucun solde négatif ni double déduction.
-- [ ] Règles User et Revendeur obligatoires avant accès, acceptation versionnée.
-- [ ] Compte Admin affiche le Revendeur créateur initial.
-- [ ] Sanction Revendeur bloque le panneau et gèle le stock sans supprimer les soldes.
-- [ ] Quotas déjà attribués aux clients et historiques restent intacts.
-- [ ] Panne agent, redémarrage VPS, perte de réseau et faux positifs testés.
-- [ ] Accès aux journaux et durée de conservation vérifiés.
-
-La procédure détaillée est dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md). Ces tests sont à faire sur le vrai serveur avant toute vente ; ils ne sont pas validés par les tests de maquette Flutter.
+- [ ] BitTorrent de test bloqué côté serveur et trafic normal fonctionnel.
+- [ ] Liste trackers actualisée, vérifiée et retour arrière fonctionnel.
+- [ ] Gardien : observation, ralentissement, suspension et alerte Admin.
+- [ ] Quota nul, compte expiré ou bloqué : VPN réellement coupé.
+- [ ] Transactions Firestore pour toutes les opérations de Go et de stock.
+- [ ] Règles Firestore strictes et tests d'accès entre comptes.
+- [ ] Acceptations des règles stockées côté serveur avec version, compte et date.
+- [ ] Origine du client conservée dans le backend.
+- [ ] Sanctions Revendeur historisées ; stock gelé sans suppression du solde.
+- [ ] Aucun secret dans GitHub ou dans l'application.
