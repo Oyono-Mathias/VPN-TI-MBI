@@ -83,3 +83,20 @@ Chaque action conserve au minimum l'auteur, date/heure, destinataire, quantité,
 ## Prochaine étape
 
 Vérifier ce cahier avec le document source Revendeur et confronter les règles de stock avec celles des deux autres rôles.
+
+
+## 11. Règles obligatoires du Revendeur
+
+Avant d'ouvrir son panneau, le Revendeur doit lire et accepter la version active des règles. Enregistrer son identifiant, son rôle, la version et la date/heure.
+
+- Vente et communication en privé uniquement.
+- Pas de publication publique d'offres VPN sur Facebook ou d'autres réseaux.
+- Pas de publication boostée ou sponsorisée.
+- Ne pas citer publiquement les noms des opérateurs téléphoniques.
+- Ne pas employer les mots « illimité », « gratuit » ou « faille » dans les publicités et offres.
+- Ne pas encourager le Torrent et respecter les règles User.
+- Une nouvelle version obligatoire doit être acceptée avant de continuer à utiliser le panneau.
+
+## 12. Sanction en cas de non-respect
+
+Après vérification, l'Admin peut suspendre le panneau Revendeur, bloquer les nouvelles ventes et geler le stock disponible/non distribué. Le solde reste conservé et visible dans l'historique : le gel n'est pas une suppression. Les codes non utilisés sont traités selon une procédure tracée. Les quotas déjà attribués aux clients ne sont pas effacés automatiquement.
