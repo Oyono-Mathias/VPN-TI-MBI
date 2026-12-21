@@ -69,3 +69,14 @@
 - Aucun test supprimé ni affaibli. Les deux tests conservent leurs vérifications d'accès aux espaces Revendeur et Admin.
 - `flutter analyze` a réussi; les étapes de fabrication et publication de l'APK ont été ignorées car les tests ont échoué. Aucun APK du run 46.
 - Correction poussée dans `lib/main.dart` au commit `a7ccb47`. Le nouveau run doit confirmer que les deux parcours passent avant de considérer la correction validée.
+
+
+## Diagnostic du run 49 et correction du défilement
+- Run 49 : échec à l'étape des tests Flutter; `flutter analyze` a réussi (`No issues found!`).
+- Les deux tests échoués : « le Revendeur accepte ses règles avant accès » (`test/widget_test.dart:91`) et « le panneau Admin affiche le créateur et les alertes du Gardien » (`test/widget_test.dart:106`).
+- Message exact pour chacun : `Bad state: No element`; pile : `WidgetController.ensureVisible` puis `openRolePicker` (`test/widget_test.dart:21:16`).
+- Cause vérifiée dans `lib/main.dart` : Réglages est une page `CustomScrollView` contenant une `SliverList`. Le bouton « Changer d’espace » se trouve après Apparence, Réseau et sécurité et Assistance. La liste construit progressivement les éléments pendant le défilement; le bouton n'est donc pas encore présent dans l'arbre des widgets au départ.
+- La correction précédente avait ajouté le bouton, mais le test appelait `ensureVisible`, qui cherche d'abord le widget et échoue avant de faire défiler la page.
+- Correction du test : utiliser `scrollUntilVisible` sur le dernier `Scrollable` de l'`IndexedStack` (page Réglages), puis toucher le bouton. Les deux tests et leurs assertions restent présents et inchangés dans leur objectif; aucun test n'est supprimé ou affaibli.
+- Le code et les deux documents sont regroupés dans un seul commit GitHub atomique pour déclencher un seul nouveau workflow.
+- Aucun APK du run 49 : fabrication et publication ignorées après l'échec des tests.

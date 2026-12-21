@@ -18,7 +18,11 @@ Future<void> openUser(WidgetTester tester) async {
 Future<void> openRolePicker(WidgetTester tester) async {
   await tester.tap(find.text('Réglages'));
   await tester.pumpAndSettle();
-  await tester.ensureVisible(find.text('Changer d’espace'));
+  await tester.scrollUntilVisible(
+    find.text('Changer d’espace'),
+    300,
+    scrollable: find.byType(Scrollable).last,
+  );
   await tester.tap(find.text('Changer d’espace'));
   await tester.pumpAndSettle();
 }
