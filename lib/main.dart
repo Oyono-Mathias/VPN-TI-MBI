@@ -3,6 +3,7 @@
 // ignore_for_file: deprecated_member_use
 // Les données sont fictives. Aucune opération de Go et aucun vrai VPN ici.
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() => runApp(const VpnTiMbiApp());
 
@@ -28,14 +29,310 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
     themeMode: _themeMode,
     theme: ThemeData(useMaterial3: true, brightness: Brightness.light, colorScheme: ColorScheme.fromSeed(seedColor: _blue), scaffoldBackgroundColor: const Color(0xFFF2F5FA)),
     darkTheme: ThemeData(useMaterial3: true, brightness: Brightness.dark, colorScheme: ColorScheme.fromSeed(seedColor: _blue, brightness: Brightness.dark), scaffoldBackgroundColor: _navy),
-    home: UserShell(themeMode: _themeMode, onThemeChanged: (v) => setState(() => _themeMode = v)),
+    home: RoleGate(themeMode: _themeMode, onThemeChanged: (v) => setState(() => _themeMode = v)),
+  );
+}
+
+
+/// Garde l'accès fermé jusqu'à l'acceptation locale des règles.
+class RoleGate extends StatefulWidget {
+  const RoleGate({required this.themeMode, required this.onThemeChanged, super.key});
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeChanged;
+  @override
+  State<RoleGate> createState() => _RoleGateState();
+}
+
+class _RoleGateState extends State<RoleGate> {
+  bool _loading = true;
+  bool _userAccepted = false;
+  bool _resellerAccepted = false;
+  String _role = 'user';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAcceptances();
+  }
+
+  Future<void> _loadAcceptances() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      _userAccepted = prefs.getBool('rules_user_v1') ?? false;
+      _resellerAccepted = prefs.getBool('rules_reseller_v1') ?? false;
+      _loading = false;
+    });
+  }
+
+  Future<void> _acceptRules(String role) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (role == 'user') {
+      await prefs.setBool('rules_user_v1', true);
+    } else {
+      await prefs.setBool('rules_reseller_v1', true);
+    }
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_loading) {
+      return const Scaffold(
+        backgroundColor: _navy,
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_role == 'selector') {
+      return RolePicker(onSelected: (role) => setState(() => _role = role));
+    }
+    if (_role == 'admin') {
+      return AdminDemoScreen(onSwitchRole: () => setState(() => _role = 'selector'));
+    }
+    if (_role == 'reseller') {
+      if (!_resellerAccepted) {
+        return RulesScreen(
+          reseller: true,
+          onAccept: () => _acceptRules('reseller'),
+          onSwitchRole: () => setState(() => _role = 'selector'),
+        );
+      }
+      return ResellerDemoScreen(onSwitchRole: () => setState(() => _role = 'selector'));
+    }
+    if (!_userAccepted) {
+      return RulesScreen(
+        reseller: false,
+        onAccept: () => _acceptRules('user'),
+        onSwitchRole: () => setState(() => _role = 'selector'),
+      );
+    }
+    return UserShell(
+      themeMode: widget.themeMode,
+      onThemeChanged: widget.onThemeChanged,
+      onSwitchRole: () => setState(() => _role = 'selector'),
+    );
+  }
+}
+
+class RolePicker extends StatelessWidget {
+  const RolePicker({required this.onSelected, super.key});
+  final ValueChanged<String> onSelected;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: _navy,
+    body: SafeArea(child: Padding(
+      padding: const EdgeInsets.all(22),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(height: 24),
+        const Icon(Icons.shield_rounded, color: _blue, size: 46),
+        const SizedBox(height: 18),
+        const Text('VPN TI MBI', style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 8),
+        const Text('Choisir un espace de démonstration', style: TextStyle(color: _muted)),
+        const SizedBox(height: 24),
+        _roleButton(context, Icons.person, 'User', 'Espace client', 'user'),
+        const SizedBox(height: 12),
+        _roleButton(context, Icons.store, 'Revendeur', 'Espace revendeur', 'reseller'),
+        const SizedBox(height: 12),
+        _roleButton(context, Icons.admin_panel_settings, 'Admin', 'Panneau de démonstration', 'admin'),
+        const Spacer(),
+        const _DemoNote(),
+      ]),
+    )),
+  );
+
+  Widget _roleButton(BuildContext context, IconData icon, String title, String detail, String role) =>
+    SizedBox(width: double.infinity, child: Card(
+      color: _panel,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 17, vertical: 8),
+        leading: Icon(icon, color: _blue, size: 28),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+        subtitle: Text(detail, style: const TextStyle(color: _muted)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => onSelected(role),
+      ),
+    ));
+}
+
+class RulesScreen extends StatelessWidget {
+  const RulesScreen({required this.reseller, required this.onAccept, required this.onSwitchRole, super.key});
+  final bool reseller;
+  final VoidCallback onAccept;
+  final VoidCallback onSwitchRole;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = reseller ? 'Règles revendeur' : 'Règles d’utilisation';
+    return Scaffold(
+      backgroundColor: _navy,
+      body: SafeArea(child: CustomScrollView(slivers: [
+        SliverPadding(padding: const EdgeInsets.fromLTRB(20, 28, 20, 28), sliver: SliverList(delegate: SliverChildListDelegate([
+          const Icon(Icons.shield_rounded, color: _blue, size: 48),
+          const SizedBox(height: 18),
+          const Text('VPN TI MBI', style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 7),
+          Text(title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 10),
+          const Text('Lis ces règles avant d’entrer. Tu dois les accepter pour continuer.', style: TextStyle(color: _muted, height: 1.5)),
+          const SizedBox(height: 20),
+          if (!reseller) ...[
+            _ruleCard(Icons.block, 'Torrent interdit', 'Le téléchargement et le partage par BitTorrent / Torrent sont interdits.'),
+            _ruleCard(Icons.copyright, 'Respect des droits', 'Ne partage pas de contenus protégés sans autorisation.'),
+            _ruleCard(Icons.warning_amber, 'En cas de non-respect', 'Le compte peut être ralenti, suspendu ou fermé après vérification. Les remboursements suivent les conditions de vente et la loi applicable.'),
+          ] else ...[
+            _ruleCard(Icons.lock, 'Vente en privé seulement', 'Tu dois présenter et vendre les offres en conversation privée.'),
+            _ruleCard(Icons.public_off, 'Pas de publicité publique', 'Interdiction de publier les offres VPN publiquement sur Facebook ou sur d’autres réseaux.'),
+            _ruleCard(Icons.campaign_outlined, 'Pas de publication boostée', 'Interdiction de payer pour booster ou sponsoriser une publication.'),
+            _ruleCard(Icons.phone_android, 'Pas de noms d’opérateurs', 'Ne cite pas publiquement les noms des opérateurs téléphoniques.'),
+            _ruleCard(Icons.text_fields, 'Mots interdits dans les offres', 'N’utilise pas les mots « illimité », « gratuit » ou « faille ».'),
+            _ruleCard(Icons.gavel, 'Sanction', 'En cas de violation confirmée, l’Admin peut couper ton panneau et geler ton stock disponible. Le solde et l’historique restent conservés.'),
+          ],
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: _orange.withValues(alpha: .10), borderRadius: BorderRadius.circular(14), border: Border.all(color: _orange.withValues(alpha: .3))),
+            child: const Text('Version de démonstration : ton acceptation est enregistrée sur ce téléphone uniquement. Elle ne remplace pas encore l’enregistrement sécurisé sur le serveur.', style: TextStyle(color: _orange, fontSize: 11, height: 1.5)),
+          ),
+          const SizedBox(height: 18),
+          SizedBox(width: double.infinity, height: 52, child: FilledButton(
+            onPressed: onAccept,
+            style: FilledButton.styleFrom(backgroundColor: _blue, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
+            child: const Text('J’accepte', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+          )),
+          const SizedBox(height: 8),
+          Center(child: TextButton(onPressed: onSwitchRole, child: const Text('Changer d’espace de démonstration'))),
+        ]))),
+      ])),
+    );
+  }
+
+  static Widget _ruleCard(IconData icon, String title, String detail) => Container(
+    margin: const EdgeInsets.only(bottom: 11),
+    padding: const EdgeInsets.all(15),
+    decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFF203A59))),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Icon(icon, color: _blue, size: 22),
+      const SizedBox(width: 12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 5),
+        Text(detail, style: const TextStyle(color: _muted, fontSize: 12, height: 1.45)),
+      ])),
+    ]),
+  );
+}
+
+class ResellerDemoScreen extends StatelessWidget {
+  const ResellerDemoScreen({required this.onSwitchRole, super.key});
+  final VoidCallback onSwitchRole;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: _navy,
+    appBar: AppBar(
+      backgroundColor: _navy,
+      title: const Text('Espace Revendeur'),
+      actions: [IconButton(onPressed: onSwitchRole, icon: const Icon(Icons.swap_horiz), tooltip: 'Changer d’espace')],
+    ),
+    body: ListView(padding: const EdgeInsets.all(18), children: [
+      const _DemoNote(),
+      const SizedBox(height: 14),
+      _demoMetric('Mon stock restant', '40 Go', Icons.inventory_2),
+      _demoMetric('Stock gelé', '5 Go', Icons.lock_clock),
+      _demoMetric('Clients créés', '12', Icons.people),
+      const SizedBox(height: 12),
+      const Text('Mes activités (exemple)', style: TextStyle(fontWeight: FontWeight.w800)),
+      const Card(color: _panel, child: ListTile(title: Text('Client DEMO-001'), subtitle: Text('Recharge illustrative • 5 Go'), trailing: Text('Exemple'))),
+    ]),
+  );
+
+  Widget _demoMetric(String label, String value, IconData icon) => Card(
+    color: _panel,
+    child: ListTile(leading: Icon(icon, color: _blue), title: Text(label), trailing: Text(value, style: const TextStyle(fontWeight: FontWeight.w900))),
+  );
+}
+
+class AdminDemoScreen extends StatelessWidget {
+  const AdminDemoScreen({required this.onSwitchRole, super.key});
+  final VoidCallback onSwitchRole;
+  @override
+  Widget build(BuildContext context) => DefaultTabController(
+    length: 2,
+    child: Scaffold(
+      backgroundColor: _navy,
+      appBar: AppBar(
+        backgroundColor: _navy,
+        title: const Text('Panneau Admin'),
+        actions: [IconButton(onPressed: onSwitchRole, icon: const Icon(Icons.swap_horiz), tooltip: 'Changer d’espace')],
+        bottom: const TabBar(tabs: [Tab(text: 'Clients'), Tab(text: 'Alertes du Gardien')]),
+      ),
+      body: const TabBarView(children: [_AdminClientsTab(), _GuardianAlertsTab()]),
+    ),
+  );
+}
+
+class _AdminClientsTab extends StatelessWidget {
+  const _AdminClientsTab();
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(16), children: [
+    const Text('Clients et origine', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+    const SizedBox(height: 8),
+    _client('CLIENT-001', 'Amina Démo', 'Revendeur K-MBI (REV-001)'),
+    _client('CLIENT-002', 'Jean Démo', 'Revendeur Central (REV-002)'),
+    _client('CLIENT-003', 'Paul Démo', 'Créé par Admin'),
+    const _DemoNote(),
+  ]);
+
+  Widget _client(String id, String name, String creator) => Card(
+    color: _panel,
+    margin: const EdgeInsets.only(bottom: 10),
+    child: ListTile(
+      leading: const CircleAvatar(backgroundColor: Color(0x2236D995), child: Icon(Icons.person, color: _green)),
+      title: Text(name, style: const TextStyle(fontWeight: FontWeight.w800)),
+      subtitle: Text('$id\nCréé par : $creator', style: const TextStyle(color: _muted, height: 1.5, fontSize: 11)),
+      isThreeLine: true,
+    ),
+  );
+}
+
+class _GuardianAlertsTab extends StatelessWidget {
+  const _GuardianAlertsTab();
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(16), children: const [
+    Text('Alertes de démonstration', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+    SizedBox(height: 8),
+    _AlertCard(title: 'Compte suspect Torrent', detail: 'CLIENT-001 • Activité BitTorrent détectée • À vérifier', status: 'À examiner', color: _orange, icon: Icons.warning_amber),
+    _AlertCard(title: 'Compte ralenti', detail: 'CLIENT-014 • Débit réduit après plusieurs signaux', status: 'Ralentissement', color: _orange, icon: Icons.speed),
+    _AlertCard(title: 'Compte suspendu', detail: 'CLIENT-022 • Accès VPN coupé dans cet exemple', status: 'Suspendu', color: Colors.redAccent, icon: Icons.block),
+    _AlertCard(title: 'Revendeur sanctionné', detail: 'REV-002 • Panneau coupé • Stock disponible gelé (exemple)', status: 'Stock gelé', color: Colors.redAccent, icon: Icons.lock),
+    _DemoNote(),
+  ]);
+}
+
+class _AlertCard extends StatelessWidget {
+  const _AlertCard({required this.title, required this.detail, required this.status, required this.color, required this.icon});
+  final String title, detail, status;
+  final Color color;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) => Card(
+    color: _panel,
+    margin: const EdgeInsets.only(bottom: 10),
+    child: ListTile(
+      leading: Icon(icon, color: color, size: 26),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+      subtitle: Padding(padding: const EdgeInsets.only(top: 5), child: Text(detail, style: const TextStyle(color: _muted, fontSize: 11, height: 1.4))),
+      trailing: Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5), decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(12)), child: Text(status, style: TextStyle(color: color, fontSize: 9, fontWeight: FontWeight.w800))),
+      isThreeLine: true,
+    ),
   );
 }
 
 class UserShell extends StatefulWidget {
-  const UserShell({required this.themeMode, required this.onThemeChanged, super.key});
+  const UserShell({required this.themeMode, required this.onThemeChanged, required this.onSwitchRole, super.key});
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeChanged;
+  final VoidCallback onSwitchRole;
   @override
   State<UserShell> createState() => _UserShellState();
 }
