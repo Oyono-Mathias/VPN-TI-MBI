@@ -72,9 +72,11 @@ class _RoleGateState extends State<RoleGate> {
     } else {
       await prefs.setBool('rules_reseller_v1', true);
     }
-    if (mounted) setState(() {
-      if (role == 'user') { _userAccepted = true; } else { _resellerAccepted = true; }
-    });
+    if (mounted) {
+      setState(() {
+        if (role == 'user') { _userAccepted = true; } else { _resellerAccepted = true; }
+      });
+    }
   }
 
   @override
