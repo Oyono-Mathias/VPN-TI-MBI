@@ -82,3 +82,26 @@ Les soldes affichés doivent pouvoir être recalculés depuis les registres de m
 ## Prochaine étape
 
 Implémenter les transactions une par une et tester les scénarios de stock, code et annulation avant toute vente réelle.
+
+
+## 12. Protection anti-Torrent et Gardien
+
+- BitTorrent/Torrent est interdit par les conditions d'utilisation.
+- Le serveur doit refuser le trafic BitTorrent reconnu et filtrer les domaines de trackers connus avec une liste actualisée, validée et réversible.
+- Le filtrage ne doit pas bloquer globalement les protocoles nécessaires à la navigation normale.
+- Le Gardien observe les sessions simultanées, les adresses IP distinctes, le volume envoyé/reçu, les événements interdits et le quota.
+- Réaction progressive : observation, ralentissement temporaire, suspension du compte et alerte Admin. Un seul changement d'IP ne suffit jamais à suspendre un compte.
+- Les seuils sont définis par l'Admin après tests. Chaque action est historisée.
+- Le quota est débité en octets par compte ; à zéro, le compte est désactivé sur Xray. Expiration et blocage coupent également le VPN.
+- Une plainte ou un signalement doit déclencher une procédure de vérification et de conservation des journaux utiles, sans suppression de preuves.
+
+## 13. Acceptation des règles et sanctions
+
+- User et Revendeur doivent accepter la version active des règles avant d'utiliser leur espace. La version et la date d'acceptation sont enregistrées.
+- Le User s'interdit le Torrent et le partage de contenus sans autorisation. Une violation confirmée peut entraîner ralentissement, suspension ou fermeture.
+- Toute clause de non-remboursement doit respecter le droit applicable et les exceptions légales ; ne pas promettre une absence absolue de remboursement.
+- Le Revendeur vend en privé uniquement : pas de publication publique Facebook/autres réseaux, pas de publication boostée, pas de nom d'opérateur dans les publicités, pas des termes « illimité », « gratuit » ou « faille ».
+- En cas de violation confirmée, l'Admin peut suspendre le panneau Revendeur et geler le stock disponible/non distribué. Le gel bloque son utilisation mais ne supprime pas le solde.
+- Les quotas déjà remis aux clients ne sont pas effacés automatiquement. Chaque sanction et décision financière est tracée.
+
+Voir la procédure et les tests dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
