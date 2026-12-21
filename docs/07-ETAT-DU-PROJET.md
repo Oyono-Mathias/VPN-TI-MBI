@@ -52,3 +52,18 @@
 
 ## Prochaine étape
 Attendre le résultat GitHub Actions pour la version 0.3.0+3. Si tout réussit, installer l'APK et vérifier les cinq onglets avant de passer à une autre étape.
+
+
+## Mise à jour du 21 décembre 2026 — spécification Gardien
+
+- Cahier ajouté : `docs/11-GARDIEN-ANTI-TORRENT.md`.
+- Les documents User, Revendeur, Admin, architecture, règles métier et décisions décrivent maintenant l'interdiction Torrent, le filtrage des trackers, la surveillance Gardien, l'acceptation des règles et les sanctions.
+- Le panneau Admin devra afficher le Revendeur créateur initial de chaque client.
+- **Ce travail est documentaire uniquement.** Aucun filtre Torrent, Gardien, suivi réel des IP, alerte, page d'acceptation ou suspension automatique n'est encore actif.
+- Le VPS n'est pas acheté et la version Flutter actuelle reste une maquette. Aucun secret n'a été ajouté au dépôt.
+
+## État des protections
+
+- FAIT : règles et architecture de protection décrites dans la documentation.
+- EN COURS : développement futur du Gardien, du filtrage Xray/DNS, du backend et des pages d'acceptation.
+- RESTE À FAIRE : implémenter, tester sur VPS, tester les faux positifs, vérifier les règles de confidentialité et faire valider les conditions d'utilisation avant production.
