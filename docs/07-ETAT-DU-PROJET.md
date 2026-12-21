@@ -48,3 +48,12 @@
 - Le run GitHub Actions n° 38 a échoué pendant les tests Flutter : l'écran des règles n'était pas encore affiché lorsque le test cherchait le bouton « J’accepte ».
 - Correction des tests : attente du chargement asynchrone de SharedPreferences avant les vérifications.
 - Nouveau lancement automatique après le commit de correction. APK non disponible tant que les tests et la compilation ne réussissent pas.
+
+
+## Analyse précise du run GitHub Actions n° 43
+- Étape en échec : « Vérifier le code » (`flutter analyze`), avant le lancement des tests et la construction de l'APK.
+- Première erreur réelle : `Undefined name 'Scrollable'` dans `test/widget_test.dart`, aux lignes 12, 36 et 37 du commit `4e1a06e`.
+- Cause : le test utilisait `Scrollable` sans importer ce nom depuis Flutter Widgets.
+- Correction ciblée : ajout de `import 'package:flutter/widgets.dart' show Scrollable;` dans `test/widget_test.dart` (commit `3d63eb3`).
+- Les avertissements Node.js 20 et `setup-java@v4` deprecated ne sont pas la cause de cet échec.
+- Le résultat de la nouvelle exécution doit être vérifié dans ses logs avant toute autre correction. APK non disponible à ce stade.
