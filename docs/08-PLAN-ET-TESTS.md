@@ -14,9 +14,9 @@ Les cases [x] indiquent uniquement un travail effectué ; elles ne signifient pa
 - [x] Ajouter les réglages de thème et les options réseau visuelles.
 - [x] Empêcher toute modification locale des Go par recharge, promo ou transfert.
 - [x] Indiquer clairement que connexion VPN, proxys et données sont simulés.
-- [ ] `flutter analyze` réussi dans GitHub Actions.
-- [ ] `flutter test` réussi dans GitHub Actions.
-- [ ] APK Release construit et artefact publié.
+- [x] `flutter analyze` réussi dans GitHub Actions (run 50138418767).
+- [x] `flutter test` réussi dans GitHub Actions (run 50138418767).
+- [x] APK Release construit et artefact publié (run 50138418767).
 - [ ] Installer la version 0.3.0+3 sur le téléphone Android.
 - [ ] Faire valider le design et les cinq écrans.
 
