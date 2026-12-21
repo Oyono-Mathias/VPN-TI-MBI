@@ -9,6 +9,7 @@ Future<void> openUser(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 100));
   await tester.pumpAndSettle();
   expect(find.text('Règles d’utilisation'), findsOneWidget);
+  await tester.scrollUntilVisible(find.text('J’accepte'), 300, scrollable: find.byType(Scrollable).first);
   await tester.tap(find.text('J’accepte'));
   await tester.pumpAndSettle();
 }
@@ -32,6 +33,7 @@ void main() {
     expect(find.text('Règles d’utilisation'), findsOneWidget);
     expect(find.text('Torrent interdit'), findsOneWidget);
     expect(find.text('Connecter'), findsNothing);
+    await tester.scrollUntilVisible(find.text('J’accepte'), 300, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('J’accepte'));
     await tester.pumpAndSettle();
     expect(find.text('MON FORFAIT INTERNET'), findsOneWidget);
