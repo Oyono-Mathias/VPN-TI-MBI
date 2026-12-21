@@ -50,3 +50,26 @@ Les cases [x] indiquent uniquement un travail effectué ; elles ne signifient pa
 
 ## Règle de sécurité
 Les chiffres et interactions de la maquette ne sont pas des données réelles. Les opérations d'argent/Go devront être vérifiées par Cloud Functions et enregistrées dans Firestore avec transactions. Aucun test métier n'est considéré réussi avant son exécution réelle.
+
+
+## 4. Gardien et protection anti-Torrent — tests avant production
+
+- [ ] BitTorrent de test reconnu et bloqué côté serveur.
+- [ ] Navigation HTTPS, messagerie, appels et usages normaux toujours fonctionnels.
+- [ ] Domaines trackers de test bloqués par la liste active.
+- [ ] Mise à jour valide appliquée ; liste invalide rejetée ; retour arrière fonctionnel.
+- [ ] Changement d'IP normal ne bloque pas seul le compte.
+- [ ] Trop de sessions déclenche le niveau prévu.
+- [ ] Plusieurs IP inhabituelles avec autres signaux créent une alerte.
+- [ ] Envoi anormal répété déclenche ralentissement puis suspension.
+- [ ] L'Admin reçoit l'alerte et peut examiner/lever la sanction.
+- [ ] Suspension ferme réellement les sessions Xray.
+- [ ] Quota nul coupe le VPN ; aucun solde négatif ni double déduction.
+- [ ] Règles User et Revendeur obligatoires avant accès, acceptation versionnée.
+- [ ] Compte Admin affiche le Revendeur créateur initial.
+- [ ] Sanction Revendeur bloque le panneau et gèle le stock sans supprimer les soldes.
+- [ ] Quotas déjà attribués aux clients et historiques restent intacts.
+- [ ] Panne agent, redémarrage VPS, perte de réseau et faux positifs testés.
+- [ ] Accès aux journaux et durée de conservation vérifiés.
+
+La procédure détaillée est dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md). Ces tests sont à faire sur le vrai serveur avant toute vente ; ils ne sont pas validés par les tests de maquette Flutter.
