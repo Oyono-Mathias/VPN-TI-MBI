@@ -39,9 +39,9 @@ def main() -> None:
     app_groovy = ROOT / "android" / "app" / "build.gradle"
 
     if settings_kts.exists():
-        plugin_block(settings_kts, 'id("com.google.gms.google-services") version "4.4.4" apply false')
+        plugin_block(settings_kts, 'id("com.google.gms.google-services") version "4.6.0" apply false')
     elif settings_groovy.exists():
-        plugin_block(settings_groovy, "id 'com.google.gms.google-services' version '4.4.4' apply false")
+        plugin_block(settings_groovy, "id 'com.google.gms.google-services' version '4.6.0' apply false")
     else:
         raise RuntimeError("Fichier settings.gradle(.kts) introuvable.")
 

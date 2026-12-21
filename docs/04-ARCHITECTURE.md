@@ -219,7 +219,7 @@ Un backend sur VPS est une alternative, mais exige un serveur payant et sa maint
 
 ## 16. Phase 1 — première livraison technique
 - `firebase/google-services.json` est la copie source de configuration Firebase. Le workflow l'installe dans `android/app/google-services.json` après génération du dossier Android.
-- `tool/configure_android_firebase.py` ajoute Google Services Gradle, règle le minimum Android à API 23 pour le stockage sécurisé et vérifie projet/package.
+- `tool/configure_android_firebase.py` ajoute Google Services Gradle 4.6.0, règle le minimum Android à API 23 pour le stockage sécurisé et vérifie projet/package.
 - `lib/services/app_startup.dart` initialise Firebase puis ouvre Firebase Authentication anonyme.
 - `lib/services/hwid_service.dart` crée et conserve le HWID dans le stockage sécurisé Android.
 - L'onboarding affiche le HWID, permet Copier/Partager, explique l'envoi au Revendeur et recueille nom/code promo facultatif.

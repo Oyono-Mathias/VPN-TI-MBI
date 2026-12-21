@@ -136,3 +136,10 @@ Cette configuration client Firebase n'est pas une clé privée serveur. Aucun co
 - Les opérations de stock, quotas, codes, recharges et VPN restent bloquées sans backend sécurisé.
 - La preuve signée par clé privée Android, l'association HWID/UID côté serveur et l'écriture Firestore sont des étapes distinctes qui restent à faire.
 - Aucun achat ni passage à Blaze n'est autorisé sans prix et accord explicite.
+
+
+## 10. Correction de compatibilité des dépendances — 21/12/2026
+- Le run 54 a révélé un conflit de résolution entre `share_plus 11.1.0` (win32 5.x) et `flutter_secure_storage 11.2.0` (win32 6.x via le sous-package Windows).
+- Décision technique sans changement fonctionnel : utiliser `share_plus 13.3.1`, qui accepte win32 6.x et reste compatible avec le Flutter stable du workflow.
+- Le plugin Google Services Gradle est porté à 4.6.0 selon la documentation Firebase Android actuelle.
+- Aucun test n'est supprimé ou réduit. Le build complet doit être relancé.

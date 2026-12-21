@@ -69,6 +69,20 @@
 - Nouveau lancement automatique après le commit de correction. APK non disponible tant que les tests et la compilation ne réussissent pas.
 
 
+## Diagnostic du run GitHub Actions n° 54 — résolution des dépendances
+
+- Commit : `69e1b44c1160e6e76e23704186e45d61e954f524`.
+- L'installation Flutter stable a réussi : Flutter 3.50.3.
+- Échec à l'étape `flutter create`, pendant la résolution automatique des dépendances.
+- Première erreur réelle :
+  `Because share_plus >=10.0.3 <13.0.0 depends on win32 ^5.5.3 and flutter_secure_storage_windows >=4.2.0 depends on win32 ^6.0.1, share_plus >=10.0.3 <13.0.0 is incompatible with flutter_secure_storage >=11.0.0-beta.1.`
+- Le résolveur confirme que `vpn_ti_mbi` dépendait de `flutter_secure_storage ^11.2.0` et `share_plus ^11.1.0`, puis termine par `version solving failed`.
+- Aucun test ni compilation n'a été lancé. Aucun APK du run 54.
+- Cause : versions incompatibles de la dépendance transitive `win32`.
+- Correction ciblée : passer `share_plus` à `^13.3.1`, version compatible avec `win32 ^6`. Flutter 3.50.3 fournit les outils Android requis par cette version.
+- Mise à jour du plugin Google Services Gradle à la version officielle actuelle `4.6.0`.
+- Aucun test supprimé, désactivé ou affaibli.
+
 ## Historique du diagnostic GitHub Actions — run n° 43
 - Échec à l'étape `flutter analyze` (« Vérifier le code »), avant les tests Flutter.
 - Erreurs exactes dans `test/widget_test.dart` : `Undefined name 'Scrollable'` aux lignes 12, 36 et 37 du commit `4e1a06e`.
