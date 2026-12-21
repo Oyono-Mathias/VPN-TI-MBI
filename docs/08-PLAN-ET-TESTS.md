@@ -64,3 +64,15 @@ Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPre
 - Correction unique : importer `Scrollable` avec `import 'package:flutter/widgets.dart' show Scrollable;` (commit `3d63eb3`).
 - Ne pas traiter les avertissements Node.js 20 / `setup-java@v4` deprecated comme cause de cet échec.
 - Attendre et lire le résultat du build déclenché par la correction avant toute nouvelle modification.
+
+
+## Analyse précise du run GitHub Actions n° 46
+- Étape « Vérifier le code » (`flutter analyze`) réussie : `No issues found!`.
+- Étape en échec : « Lancer le test de l'écran d'accueil » (`flutter test`).
+- Test échoué n° 1 : « le Revendeur accepte ses règles avant accès » (`test/widget_test.dart:91`). Message exact : `Bad state: No element`. Pile : `WidgetController.ensureVisible` puis `openRolePicker` à la ligne 21.
+- Test échoué n° 2 : « le panneau Admin affiche le créateur et les alertes du Gardien » (`test/widget_test.dart:106`). Même message et même pile, dans `openRolePicker` ligne 21.
+- Cause confirmée dans le code : après acceptation des règles User, l'écran Réglages ne proposait aucun bouton pour changer d'espace. Le test cherchait donc une commande qui manquait réellement à l'application.
+- Correction de l'application : ajout dans les Réglages User d'une section « ESPACE DE DÉMONSTRATION » avec une ligne « Changer d’espace », qui ouvre le sélecteur User / Revendeur / Admin.
+- Aucun test supprimé ni affaibli. Les deux tests conservent leurs vérifications d'accès aux espaces Revendeur et Admin.
+- `flutter analyze` a réussi; les étapes de fabrication et publication de l'APK ont été ignorées car les tests ont échoué. Aucun APK du run 46.
+- Correction poussée dans `lib/main.dart` au commit `a7ccb47`. Le nouveau run doit confirmer que les deux parcours passent avant de considérer la correction validée.
