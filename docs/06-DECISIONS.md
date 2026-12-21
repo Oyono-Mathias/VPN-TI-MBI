@@ -1,7 +1,7 @@
 # Décisions du projet
 
 **But du fichier :** conserver les choix validés, les choix non retenus et les questions encore ouvertes.
-**Dernière mise à jour : 17 décembre 2026**
+**Dernière mise à jour : 21 décembre 2026**
 
 ## 1. Décisions validées
 
@@ -53,7 +53,7 @@
 - Telegram, support et DNS.
 - Montants et durées initiales autorisés.
 - Effet du blocage d'un Revendeur sur ses clients existants.
-- Région Firebase.
+- Région Firebase : eur3 (projet réel créé).
 - Moyens de paiement OVH et vérification d'identité disponibles depuis le pays du propriétaire.
 - Fréquence et rétention des sauvegardes.
 - Nom exact du workflow GitHub Actions et de l'artefact APK.
@@ -64,7 +64,7 @@
 - Budget de départ : VALIDÉ comme estimation le 17/12/2026.
 - VPS : NON ACHETÉ.
 - Services Firebase payants : NON ACTIVÉS volontairement à ce stade.
-- Développement de l'application : NON COMMENCÉ.
+- Phase 1 : INTÉGRATION EN COURS ; build et test téléphone à confirmer.
 
 ## Prochaine étape
 
@@ -107,3 +107,32 @@ Voir [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
 | VPN | VLESS/REALITY signée côté serveur ; hors Phase 1 |
 
 Sans backend de confiance, les recharges, stocks, changements de quotas, réservations HWID et suspensions financières restent désactivés. Ne jamais afficher une opération comme réussie sans exécution serveur.
+
+
+## 8. Configuration Firebase fournie et vérifiée — 21/12/2026
+
+| Sujet | Valeur |
+|---|---|
+| Projet Firebase | vpn-ti-mbi-facf5 |
+| Numéro de projet | 819124874646 |
+| Application Android | VPN TI MBI Android |
+| Package Android | com.vpntimbi.vpn_ti_mbi |
+| Plan | Spark gratuit, sans carte bancaire |
+| Firestore | (default), eur3, Production |
+| Auth User | Anonyme activée |
+| Auth Revendeur/Admin | E-mail + mot de passe activés |
+| Configuration source dans GitHub | firebase/google-services.json |
+
+Le fichier de configuration a été contrôlé : le project_id et le package correspondent. Il est copié par GitHub Actions vers android/app/google-services.json après génération des fichiers Android, et le plugin Google Services est appliqué par le script de configuration.
+
+Cette configuration client Firebase n'est pas une clé privée serveur. Aucun compte de service, mot de passe, jeton privé ou clé de signature serveur n'est stocké dans le dépôt.
+
+## 9. Phase 1 — état du code en cours
+- Firebase Core et Firebase Authentication sont branchés dans l'application Flutter.
+- L'application doit ouvrir automatiquement une session anonyme User.
+- Le HWID est un UUID aléatoire stable par installation, protégé par flutter_secure_storage / Android Keystore.
+- Copier et Partager le HWID sont prévus dans l'onboarding.
+- Le nom et le code promo facultatif sont enregistrés localement, pas dans Firestore.
+- Les opérations de stock, quotas, codes, recharges et VPN restent bloquées sans backend sécurisé.
+- La preuve signée par clé privée Android, l'association HWID/UID côté serveur et l'écriture Firestore sont des étapes distinctes qui restent à faire.
+- Aucun achat ni passage à Blaze n'est autorisé sans prix et accord explicite.

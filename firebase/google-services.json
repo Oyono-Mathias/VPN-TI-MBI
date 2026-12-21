@@ -1,0 +1,28 @@
+{
+  "project_info": {
+    "project_number": "819124874646",
+    "project_id": "vpn-ti-mbi-facf5",
+    "storage_bucket": "vpn-ti-mbi-facf5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:819124874646:android:303c721dafc2135cc181b7",
+        "android_client_info": {
+          "package_name": "com.vpntimbi.vpn_ti_mbi"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnruLIGpgRxYw7iQUDQ33Qpwp7cZMCe8I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -2,54 +2,66 @@
 
 **Dernière mise à jour : 21 décembre 2026**
 
-## 1. Maquette User, Revendeur et Admin
+## 1. Phase 1 — Firebase et identité User
 
-- [x] Conserver les cinq onglets User : Accueil, Compte, Partage, Logs, Réglages.
-- [x] Afficher les règles User au premier lancement.
-- [x] Bloquer l'accès User tant que « J’accepte » n'a pas été appuyé.
-- [x] Mémoriser localement l'acceptation User.
-- [x] Afficher les règles Revendeur avant l'accès au panneau de démonstration.
-- [x] Mémoriser localement l'acceptation Revendeur.
-- [x] Afficher les interdictions Revendeur : annonces publiques, boost, noms des opérateurs, « illimité », « gratuit », « faille » ; vente privée uniquement.
-- [x] Ajouter le sélecteur des espaces User, Revendeur et Admin.
-- [x] Ajouter une liste Admin avec l'origine du client et le Revendeur créateur.
-- [x] Ajouter les quatre exemples d'alertes du Gardien.
-- [x] Conserver le design sombre bleu nuit et mobile-first.
+- [x] Créer le projet Firebase sur Spark, sans carte bancaire.
+- [x] Enregistrer l'application Android avec le package `com.vpntimbi.vpn_ti_mbi`.
+- [x] Créer Firestore Production en région `eur3`.
+- [x] Activer Firebase Authentication anonyme et e-mail/mot de passe.
+- [x] Recevoir et contrôler `google-services.json` : project_id et package exacts.
+- [x] Ajouter le fichier source `firebase/google-services.json` au dépôt.
+- [x] Préparer le workflow pour copier le JSON vers `android/app/google-services.json` et ajouter le plugin Google Services Gradle.
+- [x] Ajouter Firebase Core et Firebase Authentication dans Flutter.
+- [x] Ajouter la création automatique d'une session anonyme au démarrage.
+- [x] Ajouter la création d'un HWID aléatoire `TMBI-...` conservé dans le stockage sécurisé Android.
+- [x] Ajouter les actions Copier et Partager dans l'onboarding.
+- [x] Ajouter l'onboarding en quatre étapes.
+- [x] Garder le nom et le code promo localement sans les écrire dans Firestore.
+- [x] Retirer les faux quotas du parcours User ; afficher 0 Go et activation en attente.
 - [ ] Vérifier `flutter analyze` dans GitHub Actions.
-- [ ] Vérifier `flutter test` dans GitHub Actions.
-- [ ] Construire et publier le nouvel APK.
-- [ ] Installer le nouvel APK sur Android et tester les trois espaces.
+- [ ] Vérifier tous les tests `flutter test`.
+- [ ] Construire l'APK Release et confirmer l'artefact.
+- [ ] Installer l'APK sur le téléphone et confirmer la session anonyme.
+- [ ] Fermer/réouvrir l'application et vérifier que le HWID ne change pas.
+- [ ] Tester Copier et Partager sur le téléphone.
 
-## 2. Tests sur téléphone à effectuer
+## 2. Limites explicites de cette livraison
 
-- [ ] Au premier lancement, seul l'écran Règles User apparaît avant l'espace client.
-- [ ] Sans accepter, impossible d'ouvrir Accueil ou les autres fonctions User.
-- [ ] Après acceptation, les cinq onglets User fonctionnent.
-- [ ] Fermer et rouvrir l'application : l'acceptation locale est conservée.
-- [ ] Depuis Réglages, choisir Revendeur : ses règles apparaissent avant son panneau.
-- [ ] Sans accepter, le panneau Revendeur reste inaccessible.
-- [ ] Après acceptation, le panneau Revendeur de démonstration s'affiche.
-- [ ] Dans Admin > Clients, chaque ligne indique le créateur.
-- [ ] Dans Admin > Alertes du Gardien, les quatre exemples s'affichent.
-- [ ] Vérifier l'affichage sur petit écran Android et le défilement.
+- [ ] Associer HWID et UID avec preuve signée vérifiée par backend.
+- [ ] Créer la paire de clés dans Android Keystore et signer un défi serveur.
+- [ ] Écrire le profil User dans Firestore avec règles strictes.
+- [ ] Enregistrer les règles acceptées côté serveur.
+- [ ] Réserver le HWID dans une transaction backend anti-double attribution.
+- [ ] Déployer les fonctions de sécurité (Cloud Functions sur Blaze ou backend privé approuvé).
+- [ ] Aucun quota, code, recharge, transfert ou stock ne doit être activé avant backend de confiance.
+- [ ] Aucun tunnel Xray/VLESS, comptage d'octets ou coupure automatique n'est encore présent.
 
-## 3. Limites de la maquette
+## 3. Tests automatisés attendus
 
-Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPreferences. Les clients, revendeurs et alertes sont fictifs. Les règles ne sont pas encore enregistrées dans Firestore et les alertes ne viennent pas du Gardien réel. Aucun blocage Torrent, ralentissement, suspension ou gel de stock réel n'est effectué.
+- [ ] Les règles User apparaissent avant l'onboarding.
+- [ ] L'onboarding affiche le HWID et les actions Copier/Partager.
+- [ ] Les quatre étapes s'enchaînent dans le bon ordre.
+- [ ] Le nom est obligatoire et le code promo facultatif.
+- [ ] Après l'onboarding, les cinq onglets sont accessibles.
+- [ ] L'accueil affiche 0 Go et activation en attente.
+- [ ] Aucun bouton Connecter ni faux quota n'est affiché.
+- [ ] Le profil local est conservé après redémarrage.
+- [ ] Le test n'a pas besoin d'un accès Internet Firebase : il injecte des données de démarrage contrôlées.
 
-## 4. Tests métier et sécurité avant production
+## 4. Tests obligatoires avant production
 
-- [ ] BitTorrent de test bloqué côté serveur et trafic normal fonctionnel.
-- [ ] Liste trackers actualisée, vérifiée et retour arrière fonctionnel.
-- [ ] Gardien : observation, ralentissement, suspension et alerte Admin.
-- [ ] Quota nul, compte expiré ou bloqué : VPN réellement coupé.
-- [ ] Transactions Firestore pour toutes les opérations de Go et de stock.
-- [ ] Règles Firestore strictes et tests d'accès entre comptes.
-- [ ] Acceptations des règles stockées côté serveur avec version, compte et date.
-- [ ] Origine du client conservée dans le backend.
-- [ ] Sanctions Revendeur historisées ; stock gelé sans suppression du solde.
-- [ ] Aucun secret dans GitHub ou dans l'application.
-
+- [ ] Règles Firestore strictes et tests d'accès entre User.
+- [ ] Revendeur A ne lit jamais les clients de B.
+- [ ] User ne lit jamais les données d'un autre User.
+- [ ] Toutes les mutations de Go/stock passent par transactions backend.
+- [ ] Idempotence : répétition d'une requête ne double jamais une opération.
+- [ ] Un code ne fonctionne qu'une fois ; stock gelé/restauré correctement.
+- [ ] Quota nul, expiration ou blocage coupe réellement le VPN.
+- [ ] Test anti-Torrent et Gardien côté serveur.
+- [ ] Partage HTTP 44355 et SOCKS 10808.
+- [ ] Test du VPS indisponible et mode Auto.
+- [ ] TOTP activé avant les stocks d'argent et ventes réelles.
+- [ ] Aucun secret serveur dans l'application ou GitHub.
 
 ## Dernière vérification automatisée
 - Le run GitHub Actions n° 38 a échoué pendant les tests Flutter : l'écran des règles n'était pas encore affiché lorsque le test cherchait le bouton « J’accepte ».
@@ -104,49 +116,18 @@ Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPre
 - APK non fabriqué sur le run 51. Refaire le cycle complet jusqu'à la réussite des tests et à la publication de l'APK.
 
 
-## 5. Phase 1 réelle — ordre et tests obligatoires
 
-### Préparation Firebase sur Spark
-- [ ] Créer le projet Firebase sans carte bancaire.
-- [ ] Enregistrer Android avec le nom de paquet exact com.vpntimbi.vpn_ti_mbi.
-- [ ] Choisir Firestore Production et europe-west1 si proposé.
-- [ ] Activer Authentication anonyme pour User et e-mail/mot de passe pour Revendeur/Admin.
-- [ ] Ajouter la configuration Firebase sans publier de clé privée ni de secret serveur.
 
-### User / HWID
-- [ ] Générer un HWID aléatoire fort une fois par installation ; vérifier sa stabilité après redémarrage.
-- [ ] Tester Copier et Partager.
-- [ ] Créer la clé Android Keystore et vérifier que la clé privée n'est pas exportable.
-- [ ] Associer Firebase Auth anonyme, HWID et clé publique via backend de confiance.
-- [ ] Tester l'accueil quatre étapes, nom et code promo facultatif.
-- [ ] Tester perte de données/réinstallation et transfert Admin ; aucun compte doublé.
+## 5. Test sur téléphone — Phase 1
+1. Installer l'APK obtenu après le build vert.
+2. Ouvrir l'application avec Internet actif.
+3. Accepter les règles User.
+4. Vérifier l'identifiant qui commence par `TMBI-`.
+5. Copier le HWID puis le coller dans une note pour vérifier qu'il est complet.
+6. Utiliser Partager et vérifier que le texte contient le même HWID.
+7. Avancer dans les quatre étapes et saisir un nom ; le code promo peut rester vide.
+8. Fermer complètement l'application et la rouvrir.
+9. Vérifier que le HWID et le nom sont identiques.
+10. Vérifier que l'accueil affiche toujours 0 Go et Activation en attente.
 
-### Revendeur / Admin
-- [ ] Connexion e-mail/mot de passe.
-- [ ] Rôle attribué uniquement côté serveur, pas par auto-inscription.
-- [ ] Vérifier que Revendeur A ne lit pas les clients de B et que User ne lit pas les autres.
-- [ ] Préparer TOTP ; activation obligatoire avant stock d'argent et lancement commercial.
-
-### Stock et anti-double attribution
-- [ ] Refuser écritures directes User/Revendeur sur quota, stock, statut et historique.
-- [ ] Réserver HWID dans une transaction backend.
-- [ ] Deux Revendeurs chargent le même HWID simultanément : une seule demande réussit.
-- [ ] Répéter une requête : aucune double attribution/déduction.
-- [ ] Tester stock insuffisant, Revendeur gelé et suspendu.
-
-### Limites Spark
-- [ ] Tester Auth, Firestore et règles dans les quotas gratuits.
-- [ ] Ne pas déployer Cloud Functions ni activer Blaze sans prix et accord.
-- [ ] Sans backend de confiance, bloquer les opérations financières ; aucune simulation présentée comme réelle.
-
-### App Check
-- [ ] Préparer App Check / Play Integrity sans enforcement.
-- [ ] Tester APK hors Play Store sur téléphone réel.
-- [ ] Activer enforcement uniquement après résultat concluant et accord.
-
-### Hors Phase 1
-- [ ] Tunnel Xray/VLESS/REALITY réel.
-- [ ] Configuration serveur signée et vérification côté application.
-- [ ] Comptage trafic réel et coupure à quota nul.
-- [ ] Partage HTTP 44355 / SOCKS 10808.
-- [ ] Gardien anti-Torrent opérationnel.
+Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tunnel ne sont encore attribués.

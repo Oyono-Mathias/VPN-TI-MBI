@@ -38,13 +38,16 @@ jobs:
       - name: Créer les fichiers Android standards
         run: flutter create --platforms=android --project-name vpn_ti_mbi --org com.vpntimbi .
 
+      - name: Brancher Firebase sur Android
+        run: python3 tool/configure_android_firebase.py
+
       - name: Télécharger les dépendances
         run: flutter pub get
 
       - name: Vérifier le code
         run: flutter analyze
 
-      - name: Lancer le test de l'écran d'accueil
+      - name: Lancer les tests Flutter
         run: flutter test
 
       - name: Construire l'APK

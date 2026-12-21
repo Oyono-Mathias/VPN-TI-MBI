@@ -1,7 +1,7 @@
 # Architecture technique validée
 
 **But du fichier :** décrire les composants techniques, leurs échanges et les données de VPN TI MBI.
-**Dernière mise à jour : 17 décembre 2026**
+**Dernière mise à jour : 21 décembre 2026**
 
 ## 1. Schéma général
 
@@ -65,7 +65,7 @@ Cinq secondes est une cible de conception, pas une garantie de coupure au dernie
 
 ## 5. HWID logique
 
-Android limite l'accès aux identifiants matériels permanents. Le système crée donc un UUID aléatoire à la première installation, conservé dans le stockage sécurisé Android et lié à Firebase Authentication. Il s'agit d'un identifiant d'installation, pas d'un numéro matériel physique inaltérable. La procédure de récupération après réinstallation ou changement de téléphone est À DÉCIDER.
+Android limite l'accès aux identifiants matériels permanents. Le système crée donc un UUID aléatoire à la première installation, conservé dans le stockage sécurisé Android et lié à Firebase Authentication. Il s'agit d'un identifiant d'installation, pas d'un numéro matériel physique inaltérable. La procédure de récupération après réinstallation ou changement de téléphone doit être un transfert Admin contrôlé et historisé.
 
 ## 6. Collections Firestore et champs
 
@@ -209,8 +209,19 @@ Firestore Spark comprend notamment 1 Gio de stockage, 20 000 écritures/jour et 
 Un backend sur VPS est une alternative, mais exige un serveur payant et sa maintenance. Aucun achat sans prix et accord.
 
 ## 15. État réel au début de Phase 1
-- Flutter : maquette existante, Firebase non connecté.
-- Projet Firebase : non créé ou non communiqué à ce jour.
-- Authentication/Firestore : non connectés ; règles à écrire et tester.
+- Flutter : code Phase 1 en cours d'intégration ; build et essai téléphone à confirmer.
+- Projet Firebase : vpn-ti-mbi-facf5, numéro 819124874646.
+- Android : applicationId com.vpntimbi.vpn_ti_mbi ; configuration reçue et vérifiée.
+- Firestore : base (default), région eur3, Production ; aucune écriture client ajoutée dans cette étape.
+- Authentication : session anonyme intégrée au démarrage ; activation réelle à confirmer sur téléphone.
 - Cloud Functions : non déployées ; Blaze non autorisé.
-- VPS/Xray/VLESS, configuration signée, comptage et coupure quota : non implémentés.
+- VPS/Xray/VLESS, configuration signée, preuve cryptographique, comptage et coupure quota : non implémentés.
+
+## 16. Phase 1 — première livraison technique
+- `firebase/google-services.json` est la copie source de configuration Firebase. Le workflow l'installe dans `android/app/google-services.json` après génération du dossier Android.
+- `tool/configure_android_firebase.py` ajoute Google Services Gradle, règle le minimum Android à API 23 pour le stockage sécurisé et vérifie projet/package.
+- `lib/services/app_startup.dart` initialise Firebase puis ouvre Firebase Authentication anonyme.
+- `lib/services/hwid_service.dart` crée et conserve le HWID dans le stockage sécurisé Android.
+- L'onboarding affiche le HWID, permet Copier/Partager, explique l'envoi au Revendeur et recueille nom/code promo facultatif.
+- Nom et promo restent locaux à ce stade. Pas de document Firestore, pas de quota, pas d'activation VPN.
+- Le résultat reste EN COURS jusqu'au build vert, à l'artefact APK et à l'essai sur le téléphone.

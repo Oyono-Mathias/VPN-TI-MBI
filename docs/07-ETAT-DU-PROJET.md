@@ -3,46 +3,55 @@
 **Dernière mise à jour : 21 décembre 2026**
 
 ## FAIT
-- Les cinq écrans User restent présents : Accueil, Compte, Partage, Logs et Réglages.
-- L'application affiche maintenant les règles User au premier lancement. Sans appuyer sur « J’accepte », l'espace client reste inaccessible.
-- L'acceptation User est mémorisée localement sur le téléphone avec SharedPreferences.
-- Un espace Revendeur de démonstration affiche ses propres règles avant l'accès. L'acceptation est également mémorisée localement.
-- Les règles Revendeur affichent la vente privée seulement, l'interdiction de publicité publique, de publication boostée, de noms d'opérateurs et des mots « illimité », « gratuit », « faille ».
-- Un sélecteur permet de passer entre les espaces User, Revendeur et Admin pour tester la maquette.
-- Le panneau Admin de démonstration contient une liste de clients avec leur Revendeur créateur (ou « Créé par Admin »).
-- L'Admin possède un onglet « Alertes du Gardien » avec quatre exemples : compte suspect Torrent, compte ralenti, compte suspendu et Revendeur sanctionné avec stock gelé.
-- Le thème sombre bleu nuit et les cartes arrondies sont conservés.
-- Les exemples Revendeur/Admin sont des données fictives et sont clairement présentés comme une maquette.
-- Aucun secret n'a été ajouté au dépôt.
+- Architecture HWID validée.
+- Projet Firebase créé par le propriétaire : `vpn-ti-mbi-facf5`, numéro `819124874646`.
+- Application Android Firebase enregistrée avec le package exact `com.vpntimbi.vpn_ti_mbi`.
+- Firestore créé en Production dans la région `eur3`.
+- Authentification anonyme User activée dans Firebase.
+- Le fichier `google-services.json` reçu a été vérifié : projet et package correspondent.
+- Code Phase 1 préparé : Firebase Core/Auth, connexion anonyme au démarrage, création HWID aléatoire protégé, Copier/Partager et onboarding en quatre étapes.
+- Les cinq onglets User sont conservés avec un état honnête : 0 Go, activation en attente, aucun serveur connecté.
+- Les données de démonstration Revendeur/Admin et les faux quotas ne sont plus affichés dans le parcours User.
 
 ## EN COURS
-- Vérification automatique Flutter (analyse, tests et fabrication de l'APK) par GitHub Actions pour la version 0.4.0+4.
+- Intégration dans GitHub et vérification par GitHub Actions : analyse, tests, génération APK.
+- Validation sur le téléphone : connexion Firebase anonyme et stabilité du HWID à vérifier.
 
 ## RESTE À FAIRE
-- Installer le nouvel APK et tester les écrans sur téléphone.
-- Relier l'acceptation des règles à Firebase pour qu'elle soit enregistrée sur le compte et non seulement sur ce téléphone.
-- Construire les vrais panneaux Revendeur/Admin et relier les alertes aux données réelles du Gardien.
-- Développer les protections Xray, le filtrage Torrent et les suspensions réelles sur VPS après validation des coûts.
-- Aucun VPS ni service payant ne doit être acheté sans accord explicite.
+- Vérifier sur téléphone que la session anonyme Firebase se crée réellement.
+- Vérifier que le HWID reste identique après fermeture et redémarrage.
+- Tester Copier et Partager.
+- Vérifier le comportement après effacement des données/réinstallation ; une récupération Admin sera nécessaire.
+- Écrire et tester les règles Firestore avant toute lecture/écriture de données.
+- Ajouter plus tard la preuve cryptographique avec clé Android Keystore et l'association HWID/UID côté serveur.
+- Ajouter le profil Firestore et la validation Revendeur seulement avec backend de confiance.
+- Construire les panneaux Revendeur/Admin authentifiés.
+- Développer Xray/VLESS, comptage octets, quota et coupure réelle après validation des coûts.
 
-## Limites importantes
-- L'acceptation actuelle est locale à l'application et au téléphone. Elle ne constitue pas une preuve serveur.
-- Le tableau clients, les Revendeurs et les alertes du Gardien sont des exemples fictifs.
-- Aucun blocage Torrent, ralentissement, suspension ou gel de stock réel n'est exécuté.
-- Le VPN, Firebase et les transactions de Go ne sont pas connectés.
-- Les règles de remboursement devront être conformes au droit applicable.
+## Limites actuelles — importantes
+- Firebase Authentication anonyme est codé ; sa réussite sur le téléphone doit encore être testée.
+- Le HWID est conservé localement dans le stockage sécurisé Android. Il n'est pas encore prouvé au serveur.
+- Le nom et le code promo sont conservés localement sur le téléphone, pas envoyés dans Firestore.
+- Firestore existe mais cette étape ne crée aucun document User et ne modifie aucun quota.
+- Cloud Functions ne sont pas disponibles sur Spark. Aucun Blaze n'est activé.
+- Aucune recharge, aucun code, aucun transfert, aucun stock et aucun quota réel.
+- Aucun tunnel VPN, aucune connexion Xray, aucun comptage de trafic, aucun proxy HTTP/SOCKS.
+- La clé de preuve signée, les panneaux Revendeur/Admin et le Gardien restent à développer.
+- Le fichier Firebase dans GitHub est une configuration client publique, pas un secret serveur. Aucun compte de service ni clé privée n'a été ajouté.
 
 ## Fichiers principaux
-- `lib/main.dart` : écrans User, règles, sélection des rôles, maquette Revendeur et panneau Admin.
-- `test/widget_test.dart` : tests de l'acceptation, des cinq onglets et des vues Revendeur/Admin.
-- `pubspec.yaml` : dépendance SharedPreferences pour mémoriser l'acceptation sur le téléphone.
-- `.github/workflows/android-apk.yml` : analyse, tests et fabrication de l'APK Android.
+- `firebase/google-services.json` : configuration Firebase Android fournie.
+- `tool/configure_android_firebase.py` : copie la configuration vers `android/app` et ajoute le plugin Gradle.
+- `lib/services/app_startup.dart` : Firebase et connexion anonyme.
+- `lib/services/hwid_service.dart` : création et conservation sécurisée du HWID.
+- `lib/main.dart` : règles User, onboarding quatre étapes et cinq onglets.
+- `test/widget_test.dart` : tests de l'onboarding et de l'absence de faux quotas.
+- `.github/workflows/android-apk.yml` : analyse, tests, APK et artefact.
 
 ## Résultats
-- Ancienne APK 0.4.0+4 : compilation et tests GitHub Actions réussis.
-- Nouvelle version avec règles et Gardien : en attente du résultat GitHub Actions.
-- Test sur téléphone de la nouvelle version : à faire.
-
+- Build 53 : succès confirmé sur le commit précédent, APK d'architecture disponible.
+- Build de cette intégration Firebase : EN ATTENTE.
+- Essai sur le téléphone de cette nouvelle version : À FAIRE.
 
 ## Dernière vérification automatisée
 - Le run GitHub Actions n° 38 a échoué pendant les tests Flutter : l'écran des règles n'était pas encore affiché lorsque le test cherchait le bouton « J’accepte ».
@@ -100,28 +109,11 @@
 - Aucun test supprimé ou affaibli. L'APK du run 51 n'a pas été fabriqué, car le test Revendeur a échoué.
 
 
-## Transition vers la Phase 1 réelle — décision validée le 21 décembre 2026
 
-Le propriétaire a validé l'architecture HWID et le démarrage Firebase sur Spark sans carte bancaire. Cette validation ne signifie pas que Firebase est créé, connecté ou que les fonctions sont déjà réelles. Le dépôt contient toujours la maquette Flutter.
 
-### Architecture validée
-- User : HWID aléatoire stable, Firebase Authentication anonyme, clé privée de preuve dans Android Keystore ; accueil en quatre étapes.
-- Revendeur/Admin : e-mail + mot de passe Firebase Authentication au départ.
-- TOTP/Google Authenticator obligatoire avant vrais stocks d'argent et lancement commercial ; non implémenté maintenant.
-- App Check / Play Integrity préparé sans enforcement jusqu'aux essais de l'APK distribué hors Play Store.
-- Firestore Production, région souhaitée europe-west1 si proposée.
-- Android applicationId vérifié : com.vpntimbi.vpn_ti_mbi.
-
-### Limite Spark
-- Authentification anonyme et e-mail/mot de passe disponibles sans Blaze.
-- Firestore disponible dans les quotas gratuits ; règles de sécurité possibles.
-- Cloud Functions non déployables sur Spark ; nécessite Blaze.
-- Aucun mouvement réel de stock ou quota sans Cloud Functions ou backend privé équivalent. Aucune carte à fournir maintenant.
-
-### État honnête au début de Phase 1
-- FAIT : architecture HWID validée ; nom de paquet vérifié ; règles de travail conservées.
-- EN COURS : création du projet Firebase par le propriétaire ; préparation de la Phase 1.
-- PAS ENCORE RÉEL : code Flutter toujours maquette ; Firebase non connecté ; aucun compte ou document Firestore réel ; aucun panneau connecté ; aucune opération de stock ; aucune preuve cryptographique serveur ; App Check non bloquant/non validé.
-- HORS PHASE 1 : tunnel Xray/VLESS/REALITY, configuration signée, comptage octets, coupure automatique, partage HTTP/SOCKS et Gardien anti-Torrent.
-
-La Phase 1 sera terminée uniquement après implémentation, tests automatisés, connexion à un vrai projet Firebase et essais sur le téléphone.
+## Phase 1 réelle — état mis à jour après réception Firebase
+- Projet confirmé : vpn-ti-mbi-facf5.
+- Région Firestore confirmée : eur3 (et non europe-west1).
+- Code Flutter Firebase/HWID intégré dans le changement en cours.
+- Le code n'est déclaré validé qu'après build vert et essai sur le téléphone.
+- Le VPN, la preuve signée, les opérations financières et les écritures Firestore restent désactivés.

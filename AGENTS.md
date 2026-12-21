@@ -108,5 +108,19 @@ Cette section remplace toute ancienne indication contradictoire sur la connexion
 - Firestore Security Rules refusent par défaut les écritures clients sur les champs sensibles. Les règles seules ne remplacent pas le backend transactionnel privilégié.
 - Aucune carte ni activation Blaze sans prix et accord explicite.
 
-## 12. Phase 1 réelle — périmètre documentaire validé
-La Phase 1 est autorisée comme prochaine phase de développement, mais le dépôt contient encore une maquette et Firebase n'est pas connecté. Distinguer spécifié, codé, déployé et testé. Ne jamais dire « réel » pour une fonction simplement décrite.
+## 12. Phase 1 réelle — périmètre autorisé
+La Phase 1 est autorisée. Distinguer toujours spécifié, codé, construit, déployé et testé. Ne jamais dire « réel » pour une fonction simplement décrite.
+
+## 13. Configuration Firebase réellement intégrée — 21/12/2026
+- Projet Firebase : `vpn-ti-mbi-facf5`, numéro `819124874646`.
+- Application Android : `com.vpntimbi.vpn_ti_mbi`.
+- Firestore : base `(default)`, région `eur3`, mode Production.
+- Plan : Spark gratuit ; aucune carte bancaire et aucun Blaze.
+- Le fichier fourni par le propriétaire est conservé dans `firebase/google-services.json`. Le workflow le copie après `flutter create` vers le chemin Android standard `android/app/google-services.json`, puis applique le plugin Google Services Gradle.
+- Ce fichier est la configuration publique de l'application Android. Il ne contient pas de compte de service ni de clé privée serveur. Ne jamais y ajouter de secret.
+- Le code démarre Firebase Authentication et ouvre une session anonyme User si aucune session n'existe.
+- Le HWID est un UUID aléatoire préfixé `TMBI-`, conservé dans `flutter_secure_storage` (chiffrement Android adossé au Keystore). Une réinstallation ou l'effacement des données peut le faire perdre.
+- Le nom et le code promo sont gardés localement avec SharedPreferences. Ils ne sont pas encore écrits dans Firestore.
+- Aucun rôle Revendeur/Admin n'est sélectionnable dans l'application User. Les anciennes données de maquette ne doivent pas être présentées comme réelles.
+- Aucune preuve signée par clé privée Android, association serveur HWID/UID, réservation transactionnelle, écriture Firestore, recharge, quota ou tunnel VPN n'est implémenté dans cette étape.
+- Sans backend de confiance, les actions financières et l'accès VPN restent bloqués. Cloud Functions attend Blaze ou un backend privé avec prix et accord préalable.
