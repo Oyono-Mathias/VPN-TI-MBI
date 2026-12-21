@@ -126,3 +126,12 @@ Le champ d'origine initiale `created_by_reseller_id` est conservé et ne doit pa
 - Toute décision, motif, durée, auteur Admin et éventuelle levée de sanction est historisé.
 
 La définition détaillée du Gardien, du filtrage Torrent et des tests est dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
+
+
+## 20. Maquette mobile de consultation Admin
+
+La maquette Android comporte un espace Admin de démonstration avec deux onglets :
+- **Clients :** afficher le nom du client et le Revendeur créateur initial ; afficher « Créé par Admin » pour les clients créés par l'administration.
+- **Alertes du Gardien :** présenter des exemples de compte suspect Torrent, compte ralenti, compte suspendu et Revendeur sanctionné avec stock gelé.
+
+Ces éléments sont des exemples visuels uniquement. Le futur panneau Admin réel sera un site mobile-first et devra lire les données sécurisées du backend. Aucun faux exemple ne doit être présenté comme une alerte réelle.
