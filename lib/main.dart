@@ -555,6 +555,15 @@ class _UserShellState extends State<UserShell> {
       const Divider(height: 8),
       ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.info_outline, color: _muted), title: const Text('À propos'), subtitle: const Text('VPN TI MBI • Version 0.3.0 (maquette)'), onTap: () => _notice('Application de démonstration VPN TI MBI.')),
     ])),
+    const SizedBox(height: 14), _sectionLabel('ESPACE DE DÉMONSTRATION'), const SizedBox(height: 8),
+    _card(ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.swap_horiz_rounded, color: _blue),
+      title: const Text('Changer d’espace'),
+      subtitle: const Text('Passer à User, Revendeur ou Admin pour tester la maquette.'),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: widget.onSwitchRole,
+    )),
     const SizedBox(height: 12), const _DemoNote(),
   ]);
 
