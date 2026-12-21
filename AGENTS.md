@@ -1,7 +1,7 @@
 # Instructions obligatoires pour toute IA codeuse
 
 **But du fichier :** fixer les règles de travail, de sécurité et de communication pour toute IA qui intervient sur VPN TI MBI.
-**Dernière mise à jour : 17 décembre 2026**
+**Dernière mise à jour : 21 décembre 2026**
 
 ## 1. Avant de travailler
 
@@ -73,3 +73,17 @@ Inspecter avant d'écrire. Ne pas écraser le travail existant sans vérificatio
 ## Prochaine étape
 
 Après validation de la mémoire documentaire, attendre l'accord du propriétaire avant de commencer le développement de l'application.
+
+## 9. Règle permanente : échec GitHub Actions / fabrication APK
+
+Cette règle est obligatoire à chaque échec d'un build, sans attendre que le propriétaire fournisse la correction.
+
+1. Ouvrir et lire les logs complets du run et du job en échec.
+2. Identifier l'étape en rouge, la première vraie erreur, son fichier et sa ligne ou le test concerné. Ne jamais deviner.
+3. Corriger la cause réelle dans le code ou la configuration. Ne jamais supprimer un test, désactiver une vérification ou affaiblir une assertion pour obtenir un résultat vert.
+4. Mettre dans le même changement le code corrigé et les documents concernés, notamment le présent fichier et `docs/07-ETAT-DU-PROJET.md` / `docs/08-PLAN-ET-TESTS.md`.
+5. Envoyer un seul commit atomique contenant tous ces changements. Ne jamais envoyer le code et la documentation dans des commits séparés.
+6. Attendre le résultat du nouveau run, puis lire ses logs si nécessaire. Si un autre échec apparaît, reprendre depuis l'étape 1 sans demander au propriétaire de diagnostiquer ou de proposer une correction.
+7. Continuer cette boucle jusqu'à ce que l'analyse, tous les tests, la fabrication de l'APK et la publication de l'artefact soient confirmées réussies.
+8. Ne jamais annoncer « build vert » ni « APK prêt » avant d'avoir vérifié le succès du run et la présence de l'artefact APK téléchargeable.
+9. Si un blocage réel empêche de poursuivre (accès GitHub indisponible, service externe en panne, limite technique non contournable), expliquer clairement le blocage et citer l'erreur exacte observée dans les logs ou l'outil. Ne pas présenter un run simplement « en attente » comme un résultat final.

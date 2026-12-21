@@ -80,3 +80,13 @@
 - Correction du test : utiliser `scrollUntilVisible` sur le dernier `Scrollable` de l'`IndexedStack` (page Réglages), puis toucher le bouton. Les deux tests et leurs assertions restent présents et inchangés dans leur objectif; aucun test n'est supprimé ou affaibli.
 - Le code et les deux documents sont regroupés dans un seul commit GitHub atomique pour déclencher un seul nouveau workflow.
 - Aucun APK du run 49 : fabrication et publication ignorées après l'échec des tests.
+
+## Diagnostic du run GitHub Actions n° 50
+
+- Run 50, commit `2eb1e04761004bc71eeaf9c0f17fc499a8dbc845` : `flutter analyze` réussi (`No issues found!`), puis tests Flutter échoués (5 réussis, 2 échoués). La fabrication et la publication de l'APK ont donc été ignorées.
+- Test Revendeur : `test/widget_test.dart:101`, erreur exacte : `Expected: exactly one matching candidate` / `Found 0 widgets with text containing illimité`. Le texte « illimité » est dans la dernière partie des règles Revendeur, mais la page utilise une liste déroulante qui ne construit pas les éléments hors écran tant qu'on ne les a pas atteints. Le test cherchait le texte avant de faire défiler l'écran.
+- Débordement d'affichage observé dans les deux parcours de changement de rôle : `A RenderFlex overflowed by 3.0 pixels on the bottom`. Les contraintes des logs sont `BoxConstraints(0.0<=w<=756.0, 0.0<=h<=556.0)`. La cause est le sélecteur de rôle : sa colonne fixe utilisait un espaceur (`Spacer`) et dépassait légèrement la hauteur disponible.
+- Correction de l'application : rendre le sélecteur de rôle défilable avec `SingleChildScrollView`, remplacer `Spacer` par un espacement normal. Le contenu reste entier et accessible sur les petits écrans.
+- Correction du test Revendeur : faire défiler la page des règles jusqu'au texte « illimité » avant de vérifier sa présence. L'assertion est conservée; aucun test ni contrôle n'est supprimé ou affaibli.
+- La règle permanente de diagnostic, correction autonome, commit unique code + documentation et répétition jusqu'à l'APK vérifié est ajoutée dans `AGENTS.md`.
+- La nouvelle exécution doit confirmer tous les tests, la fabrication et la présence de l'artefact APK avant toute annonce de réussite.

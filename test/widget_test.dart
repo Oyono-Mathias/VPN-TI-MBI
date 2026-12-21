@@ -98,6 +98,11 @@ void main() {
     expect(find.text('Règles revendeur'), findsOneWidget);
     expect(find.text('Vente en privé seulement'), findsOneWidget);
     expect(find.text('Pas de publication boostée'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('illimité'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('illimité'), findsOneWidget);
     expect(find.text('Mon stock restant'), findsNothing);
     await tester.tap(find.text('J’accepte'));

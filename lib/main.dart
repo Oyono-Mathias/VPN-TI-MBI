@@ -124,9 +124,9 @@ class RolePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: _navy,
-    body: SafeArea(child: Padding(
+    body: SafeArea(child: SingleChildScrollView(child: Padding(
       padding: const EdgeInsets.all(22),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         const SizedBox(height: 24),
         const Icon(Icons.shield_rounded, color: _blue, size: 46),
         const SizedBox(height: 18),
@@ -139,10 +139,10 @@ class RolePicker extends StatelessWidget {
         _roleButton(context, Icons.store, 'Revendeur', 'Espace revendeur', 'reseller'),
         const SizedBox(height: 12),
         _roleButton(context, Icons.admin_panel_settings, 'Admin', 'Panneau de démonstration', 'admin'),
-        const Spacer(),
+        const SizedBox(height: 20),
         const _DemoNote(),
       ]),
-    )),
+    ))),
   );
 
   Widget _roleButton(BuildContext context, IconData icon, String title, String detail, String role) =>

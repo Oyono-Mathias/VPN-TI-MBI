@@ -87,3 +87,11 @@ Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPre
 - Correction du test : utiliser `scrollUntilVisible` sur le dernier `Scrollable` de l'`IndexedStack` (page Réglages), puis toucher le bouton. Les deux tests et leurs assertions restent présents et inchangés dans leur objectif; aucun test n'est supprimé ou affaibli.
 - Le code et les deux documents sont regroupés dans un seul commit GitHub atomique pour déclencher un seul nouveau workflow.
 - Aucun APK du run 49 : fabrication et publication ignorées après l'échec des tests.
+
+## Diagnostic du run GitHub Actions n° 50
+
+- `flutter analyze` est passé. Les tests ont donné 5 réussites et 2 échecs; l'APK n'a pas été fabriqué.
+- Cause du test Revendeur : la phrase « illimité » était dans la partie basse d'une liste déroulante et n'était pas encore construite. Le test doit faire défiler cette liste jusqu'à la phrase avant de vérifier qu'elle est présente.
+- Cause du débordement de 3 pixels : le sélecteur User / Revendeur / Admin avait une colonne fixe avec `Spacer`; elle dépassait la hauteur disponible. Le sélecteur est maintenant défilable et conserve tous ses éléments.
+- Aucun test n'est supprimé ni affaibli.
+- Règle permanente : à chaque échec, lire les logs complets, corriger la cause, regrouper code et documentation dans un seul commit, puis répéter jusqu'à la réussite complète et à la présence de l'APK. Cette règle est également inscrite dans `AGENTS.md`.
