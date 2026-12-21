@@ -87,3 +87,26 @@ Cette règle est obligatoire à chaque échec d'un build, sans attendre que le p
 7. Continuer cette boucle jusqu'à ce que l'analyse, tous les tests, la fabrication de l'APK et la publication de l'artefact soient confirmées réussies.
 8. Ne jamais annoncer « build vert » ni « APK prêt » avant d'avoir vérifié le succès du run et la présence de l'artefact APK téléchargeable.
 9. Si un blocage réel empêche de poursuivre (accès GitHub indisponible, service externe en panne, limite technique non contournable), expliquer clairement le blocage et citer l'erreur exacte observée dans les logs ou l'outil. Ne pas présenter un run simplement « en attente » comme un résultat final.
+
+
+## 10. Architecture HWID validée — 21/12/2026
+
+Cette section remplace toute ancienne indication contradictoire sur la connexion User.
+- User : aucun e-mail ni mot de passe. L'application crée un HWID aléatoire stable pour l'installation, le conserve de façon protégée et l'affiche avec Copier/Partager. Le HWID est lié à une identité Firebase Authentication anonyme.
+- Le téléphone crée une paire de clés avec clé privée conservée dans Android Keystore. La clé privée ne quitte jamais le téléphone. Le serveur vérifie une preuve signée avant de délivrer une autorisation. Une réinstallation peut perdre cette clé : une procédure Admin de transfert/récupération vers un nouveau HWID est obligatoire.
+- Parcours User : génération HWID, envoi au Revendeur, connexion sécurisée, saisie du nom et code promo facultatif.
+- Revendeur et Admin : Firebase Authentication par e-mail et mot de passe pour commencer. TOTP/Google Authenticator devient obligatoire avant les stocks d'argent et les ventes réelles.
+- Les rôles ne sont jamais choisis depuis l'application ; ils sont attribués par un mécanisme de confiance côté serveur.
+- Un HWID ne peut avoir qu'une activation concurrente : réservation dans une transaction Firestore côté serveur. Deux Revendeurs ne peuvent pas charger simultanément le même HWID.
+- App Check / Play Integrity : préparer l'intégration sans blocage dur. Activer le blocage seulement après tests réels sur APK distribué hors Play Store et accord du propriétaire.
+- VLESS/REALITY : aucune configuration VPN n'est fabriquée dans l'application. Le serveur signe la configuration ; l'application vérifie avec une clé publique. La clé privée reste sur le serveur.
+
+## 11. Limite obligatoire du forfait Firebase gratuit
+- Démarrer sur Spark, sans carte bancaire ni compte de facturation lié.
+- Spark permet Firebase Authentication (anonyme et e-mail/mot de passe), Firestore dans ses quotas gratuits, règles Firestore et App Check non bloquant.
+- Cloud Functions ne peut pas être déployé sur Spark. Sans Cloud Functions après accord Blaze ou serveur privé équivalent, mutations sensibles de quotas, stocks, recharges, suspensions financières, réservations HWID et signatures VPN restent désactivées.
+- Firestore Security Rules refusent par défaut les écritures clients sur les champs sensibles. Les règles seules ne remplacent pas le backend transactionnel privilégié.
+- Aucune carte ni activation Blaze sans prix et accord explicite.
+
+## 12. Phase 1 réelle — périmètre documentaire validé
+La Phase 1 est autorisée comme prochaine phase de développement, mais le dépôt contient encore une maquette et Firebase n'est pas connecté. Distinguer spécifié, codé, déployé et testé. Ne jamais dire « réel » pour une fonction simplement décrite.

@@ -169,3 +169,48 @@ La spécification complète est dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIE
 - Les événements, acceptations des règles et sanctions sont historisés dans Firestore. Les actions sensibles passent par Cloud Functions.
 
 Le filtrage de protocole et de domaines n'est pas infaillible. La surveillance et le traitement des plaintes restent nécessaires. Aucun secret ne doit être placé dans GitHub.
+
+
+## 13. Architecture HWID validée — Phase 1 (21 décembre 2026)
+
+### 13.1 User sans mot de passe
+1. Flutter génère un identifiant aléatoire fort pour l'installation, affiché comme HWID avec Copier et Partager.
+2. Le HWID est conservé dans le stockage protégé Android. Ce n'est pas un IMEI ni un numéro matériel permanent.
+3. Firebase Authentication anonyme fournit l'identité du téléphone ; l'UID est associé au HWID par le backend.
+4. Android Keystore crée une paire de clés. La clé privée n'est pas exportée. Le serveur vérifie la clé publique et exige une preuve signée.
+5. Accueil en quatre étapes : génération HWID ; envoi au Revendeur ; connexion sécurisée ; nom et code promo facultatif.
+6. Une réinstallation ou un effacement peut faire perdre HWID/clé. Prévoir transfert Admin contrôlé et historisé.
+
+### 13.2 Revendeur et Admin
+- Connexion initiale Firebase Authentication e-mail + mot de passe.
+- Rôles attribués par processus de confiance côté serveur, jamais par auto-inscription.
+- TOTP/Google Authenticator obligatoire avant tout stock d'argent, vente réelle ou lancement commercial ; pas activé pendant la préparation initiale.
+
+### 13.3 Anti-double attribution HWID
+- Une transaction backend vérifie l'absence d'attribution concurrente, réserve le HWID, contrôle le stock, crée le compte et écrit l'audit.
+- Deux Revendeurs ne peuvent pas réussir simultanément pour le même HWID.
+- Les requêtes répétées utilisent une clé d'idempotence.
+- Cette opération reste désactivée tant qu'aucun backend de confiance n'est déployé.
+
+### 13.4 App Check / Play Integrity
+Préparer App Check sans enforcement. L'APK est distribué hors Play Store : tester le fournisseur et les réglages sur le téléphone réel avant tout blocage. Activation seulement après accord du propriétaire et avec retour arrière prévu.
+
+### 13.5 Configuration VPN signée
+Le serveur prépare la configuration liée au compte, la signe avec une clé privée conservée côté serveur et la transmet par HTTPS. L'application vérifie avec une clé publique. Signature personnalisée et authentification VLESS/REALITY sont deux mécanismes distincts. Rien de cela n'est encore codé ; tunnel hors Phase 1.
+
+## 14. Limites Spark / Blaze
+
+Sur Spark sans carte bancaire : Authentication anonyme et e-mail/mot de passe, Firestore dans les quotas gratuits, règles Firestore, lectures autorisées et préparation App Check non bloquante.
+
+Cloud Functions ne peut pas être déployé sur Spark. Donc aucune recharge/gestion de stock réelle, réservation anti-concurrence HWID, attribution de rôle privilégié, suspension financière ou signature serveur tant qu'aucun autre backend de confiance n'existe. Les règles Firestore bloquent les écritures sensibles côté client.
+
+Firestore Spark comprend notamment 1 Gio de stockage, 20 000 écritures/jour et 50 000 lectures/jour selon les quotas publiés ; revérifier avant usage.
+
+Un backend sur VPS est une alternative, mais exige un serveur payant et sa maintenance. Aucun achat sans prix et accord.
+
+## 15. État réel au début de Phase 1
+- Flutter : maquette existante, Firebase non connecté.
+- Projet Firebase : non créé ou non communiqué à ce jour.
+- Authentication/Firestore : non connectés ; règles à écrire et tester.
+- Cloud Functions : non déployées ; Blaze non autorisé.
+- VPS/Xray/VLESS, configuration signée, comptage et coupure quota : non implémentés.

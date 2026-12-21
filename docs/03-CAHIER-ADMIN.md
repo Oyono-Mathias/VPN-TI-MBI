@@ -135,3 +135,13 @@ La maquette Android comporte un espace Admin de démonstration avec deux onglets
 - **Alertes du Gardien :** présenter des exemples de compte suspect Torrent, compte ralenti, compte suspendu et Revendeur sanctionné avec stock gelé.
 
 Ces éléments sont des exemples visuels uniquement. Le futur panneau Admin réel sera un site mobile-first et devra lire les données sécurisées du backend. Aucun faux exemple ne doit être présenté comme une alerte réelle.
+
+
+## 21. Connexion Admin et contrôle HWID — architecture validée (21/12/2026)
+
+- Connexion Admin par e-mail et mot de passe Firebase Authentication pour commencer.
+- TOTP/Google Authenticator obligatoire avant les stocks d'argent et le lancement commercial ; à développer avant cette étape.
+- L'Admin voit tous les HWID et les associations client/Revendeur, peut suspendre un compte, recharger, geler le stock d'un Revendeur et transférer un compte vers un nouveau HWID. Chaque opération doit être exécutée côté serveur et historisée.
+- Le transfert HWID invalide l'ancienne association après vérification et conserve l'historique complet ; pas de double accès concurrent.
+- Les rôles Admin sont attribués uniquement par un processus de confiance, jamais par auto-inscription ou champ modifiable côté navigateur.
+- Sans backend de confiance, les opérations de stock, rechargement, suspension financière et transfert restent désactivées.

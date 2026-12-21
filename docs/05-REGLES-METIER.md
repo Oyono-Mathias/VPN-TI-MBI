@@ -105,3 +105,17 @@ Implémenter les transactions une par une et tester les scénarios de stock, cod
 - Les quotas déjà remis aux clients ne sont pas effacés automatiquement. Chaque sanction et décision financière est tracée.
 
 Voir la procédure et les tests dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
+
+
+## 14. Identification HWID et anti-double chargement — décision validée (21/12/2026)
+
+- User est identifié par un HWID aléatoire stable d'installation, associé à Firebase Authentication anonyme et à une clé de preuve protégée dans Android Keystore. Pas de mail ni mot de passe User.
+- Revendeur et Admin se connectent par e-mail et mot de passe au démarrage. TOTP devient obligatoire avant les vrais stocks d'argent et le lancement commercial.
+- Un HWID ne peut avoir qu'une seule attribution active. Vérification, réservation, recharge et historique doivent être exécutés dans une transaction backend de confiance.
+- Deux Revendeurs ne peuvent pas charger simultanément le même HWID. Les demandes répétées doivent être idempotentes.
+- Un changement de HWID par Admin révoque l'ancienne association, crée la nouvelle et conserve l'historique sans créer/perdre de Go.
+- L'application ne fabrique jamais les paramètres ou signatures VLESS/REALITY ; seule une configuration signée par le serveur pourra être acceptée.
+
+## 15. Limite avant backend
+
+Sur Firebase Spark, les authentifications et Firestore dans les quotas gratuits peuvent être utilisés, mais Cloud Functions ne peut pas être déployé. Sans Cloud Functions sous Blaze ou backend privé équivalent, les opérations de stock et de quota restent interdites. Les règles Firestore bloquent les écritures sensibles venant des applications. Ne jamais remplacer cette protection par une transaction exécutée directement par le client.

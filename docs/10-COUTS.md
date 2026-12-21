@@ -58,3 +58,32 @@ Le VPS n'est pas acheté. Ne pas l'acheter sans nouvelle autorisation. Aucun ser
 ## Prochaine étape
 
 Revérifier les tarifs officiels au moment où le propriétaire décidera de lancer les services payants.
+
+
+## 8. Démarrage Firebase sans carte — forfait Spark (vérifié le 21/12/2026)
+
+Le projet commence sur Spark, sans liaison à un compte de facturation.
+
+### Fonctions utilisables sans Blaze
+- Firebase Authentication : connexion anonyme et e-mail/mot de passe, dans les limites applicables.
+- Firestore : quotas gratuits, notamment 1 Gio de stockage, 20 000 écritures/jour et 50 000 lectures/jour selon les limites publiées ; vérifier les tarifs officiels avant usage.
+- Règles Firestore : écriture, déploiement et tests possibles.
+- App Check : préparation possible, enforcement désactivé.
+- Firebase Hosting : usage gratuit dans les limites Spark applicables.
+
+### Fonctions bloquées sans Blaze
+- Déploiement Cloud Functions Firebase : nécessite Blaze.
+- Services Google Cloud payants associés : non disponibles sur Spark.
+- Pour utiliser Cloud Functions, présenter les coûts et obtenir l'accord avant de lier un compte de facturation.
+
+### Conséquence sécurité
+Sur Spark, nous pouvons développer les connexions, la structure Firestore, les règles et les écrans de lecture autorisée. Une recharge, un mouvement de stock, une réservation anti-double HWID, un changement de rôle privilégié ou une suspension financière exige un backend de confiance. Sans Cloud Functions ou serveur privé équivalent, ces opérations restent désactivées. Ne jamais les remplacer par des écritures client directes.
+
+Un backend sur VPS est une alternative, mais implique un serveur payant et sa maintenance. Ne pas l'acheter sans prix détaillé et accord.
+
+Références officielles à revérifier :
+- https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+- https://firebase.google.com/docs/auth
+- https://firebase.google.com/docs/firestore/pricing
+
+Les quotas et tarifs peuvent changer. Aucun achat ni carte demandés dans la Phase 1 initiale.

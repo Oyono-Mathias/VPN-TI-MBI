@@ -73,3 +73,17 @@ Aucun téléphone ni panneau ne modifie directement les quotas ou les stocks. Le
 ## Prochaine étape
 
 Vérifier que GitHub Actions construit correctement l'APK de test, puis le faire installer et tester sur Android.
+
+
+## État et architecture validée — Phase 1 réelle (21/12/2026)
+
+Le dépôt est en transition de la maquette vers la Phase 1 réelle. Le code actuellement présent reste une maquette Flutter : Firebase n'est pas connecté et les données d'exemple ne sont pas réelles.
+
+- User : HWID aléatoire stable + Firebase Authentication anonyme + preuve par clé privée Android Keystore.
+- Revendeur/Admin : Firebase Authentication e-mail + mot de passe au départ. TOTP sera obligatoire avant les stocks d'argent et le lancement commercial.
+- Firestore : comptes liés au HWID, quotas, dates, statuts, origine Revendeur et historique.
+- Démarrage Firebase sur Spark sans carte bancaire. Cloud Functions et opérations sensibles attendent Blaze ou un backend privé sécurisé. Aucune recharge réelle sans backend de confiance.
+- App Check préparé sans blocage dur au départ pour APK hors Play Store.
+- Nom de paquet Android vérifié : com.vpntimbi.vpn_ti_mbi.
+
+Voir AGENTS.md et docs/04-ARCHITECTURE.md. Le vrai tunnel VLESS/REALITY, la configuration signée et le comptage réel des Go ne sont pas implémentés.

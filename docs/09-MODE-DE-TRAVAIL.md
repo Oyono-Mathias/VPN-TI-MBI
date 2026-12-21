@@ -41,3 +41,13 @@ Aucun achat, activation payante ou abonnement sans prix présenté et accord exp
 ## Prochaine étape
 
 Appliquer ce mode de travail à toutes les étapes suivantes.
+
+
+## 7. Règles spécifiques à la Phase 1 HWID
+
+- User sans e-mail/mot de passe : HWID aléatoire stable, Firebase Auth anonyme, preuve cryptographique par clé Android Keystore.
+- Revendeur/Admin : e-mail + mot de passe au départ. TOTP obligatoire avant stocks d'argent et lancement commercial.
+- Firebase commence sur Spark sans carte bancaire. Ne jamais demander de carte ni activer Blaze sans prix et accord.
+- App Check / Play Integrity est préparé mais non bloquant tant que l'APK hors Play Store n'a pas été testé sur le téléphone et que le propriétaire n'a pas validé.
+- Sans backend de confiance, ne jamais permettre les opérations de stock/quota ni les afficher comme réussies.
+- Nom de paquet Android vérifié : com.vpntimbi.vpn_ti_mbi.

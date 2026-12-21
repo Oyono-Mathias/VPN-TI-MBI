@@ -102,3 +102,51 @@ Les acceptations sont enregistrées uniquement sur le téléphone avec SharedPre
 - Le seul échec est dans le test Revendeur : après avoir fait défiler la page jusqu'à la règle contenant « illimité », le test appuie sur « J’accepte » alors que ce bouton est plus bas et n'est plus visible.
 - Correction du test : faire défiler jusqu'à « J’accepte » avant le clic. Les assertions métier sont conservées et le test n'est pas affaibli.
 - APK non fabriqué sur le run 51. Refaire le cycle complet jusqu'à la réussite des tests et à la publication de l'APK.
+
+
+## 5. Phase 1 réelle — ordre et tests obligatoires
+
+### Préparation Firebase sur Spark
+- [ ] Créer le projet Firebase sans carte bancaire.
+- [ ] Enregistrer Android avec le nom de paquet exact com.vpntimbi.vpn_ti_mbi.
+- [ ] Choisir Firestore Production et europe-west1 si proposé.
+- [ ] Activer Authentication anonyme pour User et e-mail/mot de passe pour Revendeur/Admin.
+- [ ] Ajouter la configuration Firebase sans publier de clé privée ni de secret serveur.
+
+### User / HWID
+- [ ] Générer un HWID aléatoire fort une fois par installation ; vérifier sa stabilité après redémarrage.
+- [ ] Tester Copier et Partager.
+- [ ] Créer la clé Android Keystore et vérifier que la clé privée n'est pas exportable.
+- [ ] Associer Firebase Auth anonyme, HWID et clé publique via backend de confiance.
+- [ ] Tester l'accueil quatre étapes, nom et code promo facultatif.
+- [ ] Tester perte de données/réinstallation et transfert Admin ; aucun compte doublé.
+
+### Revendeur / Admin
+- [ ] Connexion e-mail/mot de passe.
+- [ ] Rôle attribué uniquement côté serveur, pas par auto-inscription.
+- [ ] Vérifier que Revendeur A ne lit pas les clients de B et que User ne lit pas les autres.
+- [ ] Préparer TOTP ; activation obligatoire avant stock d'argent et lancement commercial.
+
+### Stock et anti-double attribution
+- [ ] Refuser écritures directes User/Revendeur sur quota, stock, statut et historique.
+- [ ] Réserver HWID dans une transaction backend.
+- [ ] Deux Revendeurs chargent le même HWID simultanément : une seule demande réussit.
+- [ ] Répéter une requête : aucune double attribution/déduction.
+- [ ] Tester stock insuffisant, Revendeur gelé et suspendu.
+
+### Limites Spark
+- [ ] Tester Auth, Firestore et règles dans les quotas gratuits.
+- [ ] Ne pas déployer Cloud Functions ni activer Blaze sans prix et accord.
+- [ ] Sans backend de confiance, bloquer les opérations financières ; aucune simulation présentée comme réelle.
+
+### App Check
+- [ ] Préparer App Check / Play Integrity sans enforcement.
+- [ ] Tester APK hors Play Store sur téléphone réel.
+- [ ] Activer enforcement uniquement après résultat concluant et accord.
+
+### Hors Phase 1
+- [ ] Tunnel Xray/VLESS/REALITY réel.
+- [ ] Configuration serveur signée et vérification côté application.
+- [ ] Comptage trafic réel et coupure à quota nul.
+- [ ] Partage HTTP 44355 / SOCKS 10808.
+- [ ] Gardien anti-Torrent opérationnel.

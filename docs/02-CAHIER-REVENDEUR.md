@@ -100,3 +100,13 @@ Avant d'ouvrir son panneau, le Revendeur doit lire et accepter la version active
 ## 12. Sanction en cas de non-respect
 
 Après vérification, l'Admin peut suspendre le panneau Revendeur, bloquer les nouvelles ventes et geler le stock disponible/non distribué. Le solde reste conservé et visible dans l'historique : le gel n'est pas une suppression. Les codes non utilisés sont traités selon une procédure tracée. Les quotas déjà attribués aux clients ne sont pas effacés automatiquement.
+
+
+## 13. Connexion et recharge par HWID — architecture validée (21/12/2026)
+
+- Connexion Revendeur par e-mail et mot de passe Firebase Authentication au démarrage.
+- Authentification à deux facteurs TOTP (ex. Google Authenticator) obligatoire avant les vrais stocks d'argent et les ventes commerciales. Pas activée pendant la préparation initiale.
+- Pour créer/activer un client, le Revendeur colle le HWID communiqué par le client, choisit les Go et la durée, puis demande l'opération au backend.
+- Le serveur vérifie le rôle, le statut du Revendeur, son stock disponible, le HWID et l'absence d'une attribution concurrente. Il enregistre recharge et lien Revendeur/client dans une transaction atomique.
+- Le Revendeur ne voit que ses propres clients via des règles Firestore strictes.
+- Sur Spark sans Cloud Functions ni autre backend de confiance, la recharge réelle et la mutation du stock restent désactivées. Aucun faux solde ne doit être présenté comme réel.

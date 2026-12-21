@@ -112,3 +112,17 @@ Vérifier ce cahier avec le document source User avant de commencer les écrans 
 - Afficher une explication simple en cas de refus ou de nouvelle version à accepter.
 
 Le serveur applique aussi le blocage technique ; une simple case à cocher dans l'application ne suffit pas.
+
+
+## 12. Architecture HWID validée — Phase 1 (21/12/2026)
+
+- Aucun mail ni mot de passe pour User.
+- À la première ouverture, générer un identifiant aléatoire fort pour l'installation (HWID), stable tant que les données sécurisées de l'application sont conservées. Afficher Copier et Partager.
+- Créer une identité Firebase Authentication anonyme et l'associer au HWID.
+- Créer une paire de clés dans Android Keystore ; la clé privée reste sur le téléphone. Envoyer une preuve signée au serveur.
+- Parcours d'accueil en quatre étapes : génération HWID ; envoi au Revendeur ; connexion sécurisée ; nom du client et code promo facultatif.
+- Le compte est activé par le serveur après vérification du HWID, de son attribution, du statut, de la période et du quota.
+- Une réinstallation ou perte de clé peut nécessiter un nouveau HWID et un transfert Admin historisé.
+- L'application ne crée ni ne signe elle-même la configuration VLESS/REALITY. Elle vérifiera la signature d'une configuration fournie par le serveur lorsque le tunnel sera développé.
+
+Ces exigences sont validées mais pas encore implémentées ni connectées à Firebase. Le tunnel VPN reste hors Phase 1.

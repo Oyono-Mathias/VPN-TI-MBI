@@ -98,3 +98,30 @@
 - Cause : le test fait maintenant défiler les règles jusqu'au mot « illimité » pour vérifier cette règle. Le bouton « J’accepte », situé plus bas, sort alors de la zone construite/visible.
 - Correction : faire défiler une deuxième fois jusqu'au bouton « J’accepte » avant de le toucher. Les vérifications des règles et de l'accès après acceptation restent intactes.
 - Aucun test supprimé ou affaibli. L'APK du run 51 n'a pas été fabriqué, car le test Revendeur a échoué.
+
+
+## Transition vers la Phase 1 réelle — décision validée le 21 décembre 2026
+
+Le propriétaire a validé l'architecture HWID et le démarrage Firebase sur Spark sans carte bancaire. Cette validation ne signifie pas que Firebase est créé, connecté ou que les fonctions sont déjà réelles. Le dépôt contient toujours la maquette Flutter.
+
+### Architecture validée
+- User : HWID aléatoire stable, Firebase Authentication anonyme, clé privée de preuve dans Android Keystore ; accueil en quatre étapes.
+- Revendeur/Admin : e-mail + mot de passe Firebase Authentication au départ.
+- TOTP/Google Authenticator obligatoire avant vrais stocks d'argent et lancement commercial ; non implémenté maintenant.
+- App Check / Play Integrity préparé sans enforcement jusqu'aux essais de l'APK distribué hors Play Store.
+- Firestore Production, région souhaitée europe-west1 si proposée.
+- Android applicationId vérifié : com.vpntimbi.vpn_ti_mbi.
+
+### Limite Spark
+- Authentification anonyme et e-mail/mot de passe disponibles sans Blaze.
+- Firestore disponible dans les quotas gratuits ; règles de sécurité possibles.
+- Cloud Functions non déployables sur Spark ; nécessite Blaze.
+- Aucun mouvement réel de stock ou quota sans Cloud Functions ou backend privé équivalent. Aucune carte à fournir maintenant.
+
+### État honnête au début de Phase 1
+- FAIT : architecture HWID validée ; nom de paquet vérifié ; règles de travail conservées.
+- EN COURS : création du projet Firebase par le propriétaire ; préparation de la Phase 1.
+- PAS ENCORE RÉEL : code Flutter toujours maquette ; Firebase non connecté ; aucun compte ou document Firestore réel ; aucun panneau connecté ; aucune opération de stock ; aucune preuve cryptographique serveur ; App Check non bloquant/non validé.
+- HORS PHASE 1 : tunnel Xray/VLESS/REALITY, configuration signée, comptage octets, coupure automatique, partage HTTP/SOCKS et Gardien anti-Torrent.
+
+La Phase 1 sera terminée uniquement après implémentation, tests automatisés, connexion à un vrai projet Firebase et essais sur le téléphone.

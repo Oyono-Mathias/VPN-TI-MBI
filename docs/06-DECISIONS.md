@@ -87,3 +87,23 @@ Les points suivants sont ajoutés à la spécification et devront être dévelop
 Ces règles sont une spécification, pas une protection déjà déployée. Les seuils du Gardien et la durée de conservation des données restent à calibrer et valider avant production. Une clause de non-remboursement ne s'applique que dans les limites autorisées par la loi.
 
 Voir [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIEN-ANTI-TORRENT.md).
+
+
+## 7. Architecture Phase 1 réelle validée — 21/12/2026
+
+| Sujet | Décision |
+|---|---|
+| User | HWID aléatoire stable, sans e-mail ni mot de passe |
+| Identité User | Firebase Authentication anonyme, liée au HWID |
+| Preuve téléphone | Clé privée Android Keystore ; preuve signée vérifiée serveur |
+| Parcours User | 4 étapes : HWID, partage au Revendeur, connexion, nom + code promo facultatif |
+| Revendeur/Admin | Firebase Authentication e-mail + mot de passe au départ |
+| TOTP | Obligatoire avant stocks d'argent et lancement commercial ; pas maintenant |
+| Firebase | Spark, sans carte bancaire ni Blaze |
+| Cloud Functions | Attendent accord Blaze ou backend privé approuvé |
+| App Check | Préparation sans enforcement ; tester APK hors Play Store avant blocage |
+| Android applicationId | com.vpntimbi.vpn_ti_mbi, vérifié dans le workflow Flutter |
+| Anti-double HWID | Réservation atomique backend, aucune écriture client directe |
+| VPN | VLESS/REALITY signée côté serveur ; hors Phase 1 |
+
+Sans backend de confiance, les recharges, stocks, changements de quotas, réservations HWID et suspensions financières restent désactivés. Ne jamais afficher une opération comme réussie sans exécution serveur.
