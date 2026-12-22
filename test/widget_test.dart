@@ -27,7 +27,10 @@ Future<void> finishOnboarding(WidgetTester tester) async {
   await tester.pumpAndSettle();
   expect(find.text('Ton profil'), findsOneWidget);
   await tester.enterText(find.byKey(const ValueKey('clientNameField')), 'Mathias');
-  await tester.tap(find.text('Terminer'));
+  final finishButton = find.text('Terminer');
+  await tester.ensureVisible(finishButton);
+  await tester.pumpAndSettle();
+  await tester.tap(finishButton);
   await tester.pumpAndSettle();
 }
 

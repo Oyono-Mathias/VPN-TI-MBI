@@ -176,3 +176,13 @@
 - Code Flutter Firebase/HWID intégré dans le changement en cours.
 - Le code n'est déclaré validé qu'après build vert et essai sur le téléphone.
 - Le VPN, la preuve signée, les opérations financières et les écritures Firestore restent désactivés.
+
+
+## Diagnostic du run GitHub Actions n° 58 — régression du test d'onboarding
+- Commit testé : `52aaf91a31116544e8f41c6fef8230d656079bc6`.
+- Java 21, génération Android, configuration Firebase et `flutter analyze` : réussis (`No issues found!`).
+- Les tests Flutter ont donné 2 réussites et 3 échecs. La compilation et la publication APK ont été ignorées.
+- Première erreur exacte : `Expected: exactly one matching candidate` / `Actual: Found 0 widgets with text "Activation en attente"` dans `test/widget_test.dart:67`. Les deux autres tests échouent ensuite car l'onboarding n'a pas été terminé.
+- Cause vérifiée dans le diff du commit 52aaf91 : ce commit a supprimé par erreur `tester.ensureVisible(finishButton)` et `tester.pumpAndSettle()` ajoutés dans le commit précédent. Le test appuyait donc sur « Terminer » sans faire défiler la page jusqu'au bouton; l'onboarding restait ouvert. Java 21 n'est pas la cause.
+- Correction : restaurer le défilement du test avant le clic sur « Terminer ». Aucun test ni aucune assertion n'est supprimé ou affaibli.
+- Aucun APK ni artefact n'a été publié par le run 58.

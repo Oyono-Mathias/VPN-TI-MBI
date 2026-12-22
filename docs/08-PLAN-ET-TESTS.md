@@ -187,3 +187,11 @@
 10. Vérifier que l'accueil affiche toujours 0 Go et Activation en attente.
 
 Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tunnel ne sont encore attribués.
+
+
+## Diagnostic du run GitHub Actions n° 58
+- `flutter analyze` réussi; tests : 2 réussites, 3 échecs.
+- Première erreur : le texte « Activation en attente » est absent après le parcours, car le test n'a pas atteint le bouton « Terminer ».
+- Le diff du commit testé montre que `tester.ensureVisible` et `pumpAndSettle` avaient été retirés par erreur du helper `finishOnboarding`.
+- Correction : rétablir le défilement avant de cliquer sur « Terminer ». Les cinq tests et leurs assertions restent intacts.
+- La compilation APK a été ignorée; aucun APK du run 58.
