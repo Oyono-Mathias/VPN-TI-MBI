@@ -124,3 +124,9 @@ La Phase 1 est autorisée. Distinguer toujours spécifié, codé, construit, dé
 - Aucun rôle Revendeur/Admin n'est sélectionnable dans l'application User. Les anciennes données de maquette ne doivent pas être présentées comme réelles.
 - Aucune preuve signée par clé privée Android, association serveur HWID/UID, réservation transactionnelle, écriture Firestore, recharge, quota ou tunnel VPN n'est implémenté dans cette étape.
 - Sans backend de confiance, les actions financières et l'accès VPN restent bloqués. Cloud Functions attend Blaze ou un backend privé avec prix et accord préalable.
+
+
+## 14. Compatibilité de compilation Android — Java 21
+- Le workflow Android Release utilise Temurin Java 21 pour Gradle et Android Lint.
+- Ne pas revenir à Java 17 sans avoir confirmé que la version Android Lint utilisée est compatible : le run 57 a échoué avec `NoSuchMethodError: java.util.List.removeLast()` pendant `:firebase_core:lintVitalAnalyzeRelease` sous Java 17.
+- Ne jamais contourner ce problème en désactivant Lint ou en supprimant la tâche de vérification.

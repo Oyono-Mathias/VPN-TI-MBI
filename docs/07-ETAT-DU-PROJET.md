@@ -90,6 +90,20 @@
 - Les cinq assertions de fin d'onboarding et les tests des cinq onglets restent présents. Aucun test n'est supprimé ni affaibli.
 - Aucun APK du run 56 : la fabrication a été ignorée après l'échec des tests.
 
+
+
+## Diagnostic du run GitHub Actions n° 57 — incompatibilité Java / Android Lint
+
+- Commit : `d946df837934b1c2d9f2499889da3829d10b2abc`.
+- Étapes Firebase, téléchargement des dépendances, `flutter analyze` et tests Flutter : réussies.
+- Résultat des tests : `5 tests passed`.
+- Échec pendant `flutter build apk --release`, à la tâche Gradle `:firebase_core:lintVitalAnalyzeRelease`.
+- Première erreur exacte : `Unexpected failure during lint analysis of FlutterFirebaseCorePlugin.kt`.
+- Cause technique observée dans la pile : `NoSuchMethodError: 'java.lang.Object java.util.List.removeLast()'`. Cette méthode de la bibliothèque Java standard est disponible à partir de Java 21, alors que le workflow lançait Gradle avec Java 17. L'analyseur Android Lint chargé pendant la compilation Release appelle cette méthode et s'arrête.
+- Ce n'est pas une erreur Dart, Firebase de configuration, ni un échec des tests fonctionnels. Aucun APK ni artefact n'a été publié par le run 57.
+- Correction ciblée : utiliser Temurin Java 21 dans GitHub Actions pour exécuter Gradle et Android Lint. Ne pas désactiver Lint, ne pas retirer `lintVitalAnalyzeRelease`, ne pas changer les tests.
+- Le prochain run doit refaire analyse, les cinq tests, compilation Release et publication de l'APK.
+
 ## Résultats
 - Build 53 : succès confirmé sur le commit précédent, APK d'architecture disponible.
 - Run 54 : échec à la résolution des dépendances ; correction ciblée préparée dans le commit suivant.
