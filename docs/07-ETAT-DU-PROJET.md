@@ -302,3 +302,13 @@
 - Correction ciblée : mettre à jour uniquement l'attente de version vers `0.8.0+9`. Le test conserve toutes ses autres vérifications.
 - Les nouveaux tests du délai Firebase, de l'erreur Firebase, de la session valide et du parcours hors ligne ont réussi dans ce run.
 - Aucun test supprimé ou affaibli. Le prochain run doit refaire analyse, tous les tests, APK Release et publication.
+
+
+## Run 69 — démarrage Firebase et parcours client à venir
+
+- Run 69 : succès, commit `a6342f876970a1d93219b6950c68a220817ef0de`, analyse Flutter réussie, 13 tests réussis, APK Release construit et publié.
+- Version de l'APK : `0.8.0+9`. Artefact : `17718195803`, taille 24 107 128 octets, SHA256 `3f9e1c05edd89465327cd72e3b769630b4df6b53f24a756cb488297123b9794e`, expiration 30/12/2026.
+- Le parcours Firebase ne doit plus retenir l'écran d'accueil indéfiniment : délai de 15 secondes, écran de reprise et mode hors ligne sont ajoutés et testés automatiquement.
+- Test physique du run 69 encore attendu : démarrage normal, coupure Internet, délai, affichage HWID, Réessayer, Continuer hors ligne.
+- La stabilité du HWID entre builds n'est pas encore garantie : le workflow ne possède pas encore de signature Android permanente. Le calcul du HWID n'a pas été changé ; il utilise Android ID haché. La continuité après réinstallation du même APK doit être testée sur téléphone.
+- Le nouveau parcours client en quatre écrans, activation et accueil est consigné dans `docs/12-PARCOURS-CLIENT.md`. Il ne doit pas être codé avant validation physique de la correction Firebase et de la stabilité HWID.

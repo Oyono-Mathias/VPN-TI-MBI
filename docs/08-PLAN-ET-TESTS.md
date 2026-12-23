@@ -311,3 +311,17 @@ ANDROID_ID est lié au contexte de signature de l'application, au profil Android
 - [x] Identifier l'ancienne version `0.7.1+8` dans l'assertion de version.
 - [x] Corriger l'attente vers `0.8.0+9` sans retirer le test.
 - [ ] Confirmer le nouveau run complet, l'APK et l'artefact.
+
+
+## Run 69 et prochaine validation physique
+- [x] Analyse Flutter réussie.
+- [x] 13 tests automatisés réussis.
+- [x] APK Release 0.8.0+9 publié.
+- [ ] Installer le run 69 et vérifier la version affichée.
+- [ ] Vérifier que le HWID s'affiche après ouverture normale.
+- [ ] Couper Internet au démarrage et vérifier que l'application ne reste pas bloquée au-delà de 15 secondes.
+- [ ] Vérifier le message clair, le bouton Réessayer et l'accès hors ligne avec HWID visible.
+- [ ] Effacer les données, relancer et comparer le HWID.
+- [ ] Désinstaller puis réinstaller exactement le même APK et comparer le HWID.
+- [ ] Préparer une signature Android permanente pour stabiliser le HWID entre versions avant distribution commerciale.
+- [ ] Après ces validations seulement, développer le parcours détaillé dans `docs/12-PARCOURS-CLIENT.md`.

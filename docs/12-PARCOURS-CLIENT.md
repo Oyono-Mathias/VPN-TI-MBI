@@ -1,0 +1,119 @@
+# Parcours client VPN TI MBI
+
+> Spécification à appliquer après validation sur téléphone de la correction du démarrage Firebase et de la stabilité HWID. Ce document décrit le résultat attendu ; il ne signifie pas que les écrans sont déjà développés.
+
+## 1. Identité visuelle
+
+- Fond : `#0a0e27`
+- Cartes : `#141a3d`
+- Violet principal : `#6c5ce7`
+- Bleu : `#00b4d8`
+- Vert : `#00d68f`
+- Texte clair, contrastes lisibles, boutons adaptés au toucher.
+- Android-first et mobile-first.
+- S'inspirer de l'enchaînement du parcours MX2RAY uniquement. Ne copier ni logo, ni couleurs, ni images, ni textes de MX2RAY.
+
+## 2. Bienvenue : quatre écrans
+
+Règles communes :
+- Bouton « Passer » en haut à droite.
+- Quatre petits points en bas, l'étape courante mise en évidence.
+- Grand bouton « Suivant ».
+- Navigation simple, possibilité de passer l'introduction.
+- Aucun e-mail et aucun mot de passe demandé au client.
+
+### Écran 1 — Bienvenue sur VPN TI MBI
+
+- Étape 1 sur 4.
+- Expliquer simplement que le téléphone reçoit son numéro unique appelé HWID.
+- Le HWID doit être celui fourni par le service Android stable, jamais un identifiant aléatoire de secours.
+
+### Écran 2 — Activer ton compte
+
+- Étape 2 sur 4.
+- Expliquer : « Copie ton HWID et envoie-le à ton revendeur pour charger tes Go. »
+- Afficher le HWID complet sur cet écran, en grand, format `TI-XXXX-XXXX-XXXX-XXXX`.
+- Boutons « Copier » et « Partager ».
+- Ne pas cacher le HWID derrière une action de copie.
+
+### Écran 3 — Connexion sécurisée
+
+- Étape 3 sur 4.
+- Expliquer en français simple que la connexion passe dans un tunnel protégé VLESS/REALITY.
+- La connexion ne peut être lancée qu'avec une configuration créée côté serveur, signée et vérifiée par l'application.
+- Aucune clé privée ou information secrète de serveur dans l'application.
+
+### Écran 4 — Ton nom
+
+- Étape 4 sur 4.
+- Champ « Votre nom ».
+- Champ « Code promo » facultatif.
+- Texte : « Le code d'un ami, vous recevez tous les deux un bonus. »
+- Bouton « Commencer ».
+- Le nom et le code promo sont demandés uniquement sur cet écran, jamais au début.
+- Aucun e-mail et aucun mot de passe pour le client.
+- Le bonus promo n'est appliqué que par le backend après validation des règles métier ; ne jamais créditer les Go depuis le téléphone.
+
+## 3. Écran Activation de ton compte
+
+Après « Commencer », afficher un écran d'activation.
+
+- Titre : « Activation de ton compte ».
+- Afficher le HWID complet en grand, format `TI-XXXX-XXXX-XXXX-XXXX`.
+- Boutons « Copier » et « Partager ».
+
+États d'activation :
+1. **En attente** — orange : « Ton revendeur n'a pas encore chargé tes Go. »
+2. **Compte actif** — vert : afficher que le compte est actif. L'accès VPN dépend aussi du quota, de la date et de l'état du compte vérifiés côté serveur.
+3. **Compte suspendu** — rouge : afficher un message clair demandant de contacter le revendeur.
+
+Bloc « Si l'activation tarde » :
+1. « Active tes données mobiles ou connecte-toi au Wi-Fi. »
+2. « L'application réessaie toute seule dès que la connexion revient. »
+3. « Besoin d'aide ? Copie ton HWID et envoie-le à ton revendeur. »
+
+### Règle absolue : aucun écran de chargement bloquant
+
+- Lire et afficher le HWID localement avant de contacter Firebase.
+- La vérification Firebase/backend se fait en arrière-plan.
+- Délai maximal de 15 secondes par tentative.
+- Si le service ne répond pas : afficher un message simple, conserver le HWID visible, proposer « Réessayer » et laisser entrer dans l'application en mode hors ligne/en attente.
+- Les nouvelles tentatives automatiques doivent être espacées et ne pas bloquer l'interface.
+- Hors ligne, aucune opération financière ou sensible ne doit être simulée : aucun Go ajouté/retiré, aucun code créé/utilisé, aucun stock modifié, aucun compte serveur créé, aucun accès VPN autorisé sur la base d'une réponse locale.
+- Une réponse tardive du serveur doit actualiser l'état sans perdre le HWID ni le nom saisi.
+- Si le HWID ne peut pas être lu depuis Android, afficher une vraie erreur ; ne jamais fabriquer un HWID aléatoire.
+
+## 4. Écran Accueil
+
+- Nom du client en haut.
+- Cloche de notifications à droite.
+- Grand bouton rond central : « Appuyer pour connecter ».
+- Carte « Serveur » : choix « Auto » par défaut, bouton « Changer ».
+- Carte « Débit » : entrant, sortant, total et petit graphique.
+- Carte « Trafic depuis la connexion ».
+- Carte « Durée de connexion ».
+- Menu bas avec cinq onglets : « Accueil », « Compte », « Partage », « Logs », « Réglages ».
+
+Les valeurs de quota, trafic et état de connexion doivent provenir de données réelles ou être explicitement indiquées comme indisponibles. Ne pas présenter de fausses valeurs comme réelles.
+
+## 5. Sécurité et règles métier
+
+- Le HWID doit rester identique après effacement des données et après désinstallation/réinstallation sur le même téléphone et le même profil Android, dans les limites du mécanisme Android et de la signature de l'application.
+- Pour garantir la continuité entre versions, utiliser une signature de publication permanente et protégée. Ne jamais committer le fichier de signature ni son mot de passe ; utiliser les secrets sécurisés du système de build.
+- Ne pas stocker de clé privée VPN dans l'application ou dans GitHub.
+- Toute création/attribution de Go, recharge, code, transfert, suspension ou activation financière est décidée par le backend de confiance et enregistrée par transaction.
+- Les règles de sécurité Firestore doivent limiter chaque rôle à ses données.
+- Les données existantes et l'historique ne doivent pas être effacés pendant l'implémentation.
+
+## 6. Ordre de réalisation
+
+Ne pas commencer ces écrans tant que le test physique du démarrage Firebase et le test HWID ne sont pas validés.
+
+Après validation :
+1. Définir les maquettes et le parcours complet.
+2. Implémenter les quatre écrans de bienvenue et leurs tests.
+3. Implémenter Activation, ses trois états et les tentatives en arrière-plan.
+4. Implémenter l'Accueil et les cinq onglets.
+5. Tester chaque étape sur téléphone avant de passer à la suivante.
+
+Chaque modification de code doit être livrée avec les tests et la documentation correspondante dans un seul commit atomique. Ne supprimer ni affaiblir aucun test.

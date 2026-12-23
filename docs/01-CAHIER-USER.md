@@ -126,3 +126,8 @@ Le serveur applique aussi le blocage technique ; une simple case à cocher dans 
 - L'application ne crée ni ne signe elle-même la configuration VLESS/REALITY. Elle vérifiera la signature d'une configuration fournie par le serveur lorsque le tunnel sera développé.
 
 Ces exigences sont validées mais pas encore implémentées ni connectées à Firebase. Le tunnel VPN reste hors Phase 1.
+
+
+## Parcours client visuel
+
+La spécification détaillée du parcours de bienvenue, de l'activation et de l'écran Accueil est dans [docs/12-PARCOURS-CLIENT.md](12-PARCOURS-CLIENT.md). Ce parcours sera développé seulement après validation physique de la correction Firebase et du HWID.

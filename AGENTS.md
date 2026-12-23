@@ -168,3 +168,8 @@ Un HWID peut être copié. Toute opération d'activation, de recharge ou d'accè
 - Si une carte affiche un libellé et une valeur dans deux widgets distincts, vérifier chacun séparément avec son texte exact. Ne pas chercher une phrase fusionnée qui n'existe pas dans l'interface.
 - Ne pas retirer l'assertion : la corriger pour qu'elle vérifie précisément l'interface réelle.
 - Après une correction de test, conserver le test de bout en bout et toutes ses autres assertions.
+
+
+## Parcours client à développer après validation du démarrage
+
+La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`. Ne pas commencer son développement avant validation sur téléphone du délai Firebase, du mode hors ligne et du HWID. À l'implémentation, livrer code, tests et docs dans un seul commit atomique ; ne supprimer ou affaiblir aucun test.
