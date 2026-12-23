@@ -19,6 +19,19 @@ void main() {
     expect(calls, 2);
   });
 
+  test('ne fabrique aucun HWID de secours si Android ne répond pas', () async {
+    var calls = 0;
+    final service = HwidService(
+      deviceHwidReader: () async {
+        calls++;
+        throw StateError('ANDROID_ID indisponible');
+      },
+    );
+
+    await expectLater(service.getOrCreate(), throwsA(isA<StateError>()));
+    expect(calls, 1);
+  });
+
   test('refuse un HWID qui ne respecte pas le format officiel', () async {
     final service = HwidService(
       deviceHwidReader: () async => 'TMBI-IDENTIFIANT-ALEATOIRE',

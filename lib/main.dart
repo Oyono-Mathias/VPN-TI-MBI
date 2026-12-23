@@ -11,6 +11,7 @@ const _blue = Color(0xFF617DFF);
 const _muted = Color(0xFF9AABC0);
 const _green = Color(0xFF36D995);
 const _orange = Color(0xFFFFB454);
+const _appVersion = '0.7.0+7';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -744,6 +745,8 @@ class _UserHomeState extends State<UserHome> {
         _metricCard('Code promo saisi', widget.promo.isEmpty ? 'Aucun' : widget.promo,
             Icons.card_giftcard_outlined),
         const SizedBox(height: 12),
+        _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
+        const SizedBox(height: 12),
         const _Notice(
           text:
               'La session Firebase est anonyme. Aucun e-mail ni mot de passe n’est demandé au User.',
@@ -779,7 +782,7 @@ class _UserHomeState extends State<UserHome> {
               Text('VPN TI MBI',
                   style: TextStyle(fontWeight: FontWeight.w900)),
               SizedBox(height: 6),
-              Text('Version 0.5.0 • Phase 1',
+              Text('Version $_appVersion • Phase 1',
                   style: TextStyle(color: _muted, fontSize: 11)),
               SizedBox(height: 10),
               Text('Projet Firebase : vpn-ti-mbi-facf5',

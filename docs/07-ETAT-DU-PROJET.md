@@ -257,3 +257,14 @@
 - FAIT : analyse Flutter, 7 tests, compilation APK Release et publication de l'artefact confirmées.
 - EN COURS : installation et test physique de l'APK 0.6.0+6, notamment effacement des données et réinstallation.
 - RESTE À FAIRE : test réel HWID, restrictions de la clé API Firebase, audit de l'historique Git avant toute diffusion durable en public, puis backend sécurisé et fonctions VPN selon l'architecture approuvée.
+
+
+## Résultat du test HWID réel — 23 décembre 2026
+- Première installation : `TI-3CB2-468D-14BE-BF93`.
+- Après effacement des données : `TI-3CB2-468D-14BE-BF93` (identique, test réussi).
+- Après désinstallation/réinstallation : `TMBI-17553E3B-772A-4614-96AD-2211C6E295F5` (différent, format ancien).
+- Diagnostic du code du commit run 64 : le service Flutter ne génère aucun identifiant aléatoire; il appelle le pont Android et rejette tout format autre que `TI-...`. L'activité Kotlin générée par `tool/configure_android_firebase.py` ne génère pas `TMBI-`. Le seul `TMBI-` repéré côté tests était une valeur factice de `testStartup`, désormais supprimée du test.
+- Conclusion prudente : le HWID `TMBI-` observé ne peut pas venir du code de production du run 64 tel qu'il est dans GitHub; l'hypothèse la plus probable est l'installation d'un APK ancien ou différent. Le profil affichait en outre une version codée en dur `0.5.0`, alors que le package était `0.6.0+6`, ce qui empêchait de vérifier la version réelle.
+- Correction engagée dans le commit de cette étape : version `0.7.0+7`; affichage dans Compte/Profil et Réglages; tests pour le HWID unique sur les deux écrans; test explicite confirmant qu'une erreur Android ne déclenche aucun HWID aléatoire.
+- Aucun changement des autres fonctions. Aucun secret serveur ajouté.
+- La stabilité du HWID après réinstallation doit être retestée avec le nouvel APK exact et sa version affichée. La signature de l'APK fait partie du contexte Android ID; une signature différente peut donner un autre identifiant.

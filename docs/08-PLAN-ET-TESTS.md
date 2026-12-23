@@ -263,3 +263,21 @@ Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tun
 - Ne pas acheter de Go, ne pas demander d'activation réelle et ne pas considérer le VPN comme opérationnel : aucun backend de validation, quota ni tunnel VPN n'est encore actif.
 - La clé API présente dans `firebase/google-services.json` est une configuration cliente publique, pas une clé privée serveur. Elle doit néanmoins être restreinte aux API Firebase nécessaires et à l'application Android.
 - Le dépôt étant temporairement public, aucun secret ou donnée personnelle ne doit être ajouté. Audit complet de l'historique Git à effectuer avant diffusion durable.
+
+
+## Régression HWID après réinstallation et version visible — 23 décembre 2026
+- [x] Résultat réel enregistré : HWID `TI-3CB2-468D-14BE-BF93` stable après effacement des données.
+- [x] Résultat réel enregistré : après réinstallation, l'utilisateur a observé un ancien format `TMBI-...`.
+- [x] Vérification du code de production : aucun générateur aléatoire ni fallback dans `HwidService` ou l'activité Kotlin injectée par le script CI.
+- [x] Ancienne donnée de test `TMBI-TEST-0001` remplacée par un HWID `TI-` de test.
+- [x] Test ajouté : erreur du lecteur Android propagée, aucun HWID de secours fabriqué.
+- [x] Test maintenu : tout format `TMBI-` est refusé.
+- [x] Version portée à `0.7.0+7`, affichée dans Compte/Profil et Réglages.
+- [ ] Build GitHub Actions de la version 0.7.0+7 : vérifier analyse, tous les tests, APK et artefact.
+- [ ] Installer uniquement l'APK du nouveau run et confirmer que l'écran Compte affiche `0.7.0+7`.
+- [ ] Vérifier que le HWID commence par `TI-` sur onboarding et Compte.
+- [ ] Avec ce même APK, effacer les données puis comparer le HWID.
+- [ ] Avec exactement le même fichier APK, désinstaller puis réinstaller, puis comparer le HWID.
+
+### Précision sur la signature Android
+ANDROID_ID est lié au contexte de signature de l'application, au profil Android et à l'appareil. Le test de réinstallation doit utiliser exactement le même fichier APK signé. Un autre APK signé avec un autre certificat peut produire un identifiant différent. Ne jamais présenter le test d'un ancien APK comme validation du nouveau.

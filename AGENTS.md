@@ -92,7 +92,7 @@ Cette règle est obligatoire à chaque échec d'un build, sans attendre que le p
 ## 10. Architecture HWID validée — 21/12/2026
 
 Cette section remplace toute ancienne indication contradictoire sur la connexion User.
-- User : aucun e-mail ni mot de passe. L'application crée un HWID aléatoire stable pour l'installation, le conserve de façon protégée et l'affiche avec Copier/Partager. Le HWID est lié à une identité Firebase Authentication anonyme.
+- User : aucun e-mail ni mot de passe. L'application calcule le HWID dans Android à partir de `Settings.Secure.ANDROID_ID`, puis SHA-256; elle ne génère jamais de valeur aléatoire de secours. Le HWID est lié à une identité Firebase Authentication anonyme.
 - Le téléphone crée une paire de clés avec clé privée conservée dans Android Keystore. La clé privée ne quitte jamais le téléphone. Le serveur vérifie une preuve signée avant de délivrer une autorisation. Une réinstallation peut perdre cette clé : une procédure Admin de transfert/récupération vers un nouveau HWID est obligatoire.
 - Parcours User : génération HWID, envoi au Revendeur, connexion sécurisée, saisie du nom et code promo facultatif.
 - Revendeur et Admin : Firebase Authentication par e-mail et mot de passe pour commencer. TOTP/Google Authenticator devient obligatoire avant les stocks d'argent et les ventes réelles.
@@ -119,7 +119,7 @@ La Phase 1 est autorisée. Distinguer toujours spécifié, codé, construit, dé
 - Le fichier fourni par le propriétaire est conservé dans `firebase/google-services.json`. Le workflow le copie après `flutter create` vers le chemin Android standard `android/app/google-services.json`, puis applique le plugin Google Services Gradle.
 - Ce fichier est la configuration publique de l'application Android. Il ne contient pas de compte de service ni de clé privée serveur. Ne jamais y ajouter de secret.
 - Le code démarre Firebase Authentication et ouvre une session anonyme User si aucune session n'existe.
-- Le HWID est un UUID aléatoire préfixé `TMBI-`, conservé dans `flutter_secure_storage` (chiffrement Android adossé au Keystore). Une réinstallation ou l'effacement des données peut le faire perdre.
+- Le HWID actuel est calculé nativement à partir de `Settings.Secure.ANDROID_ID` puis SHA-256, format `TI-XXXX-XXXX-XXXX-XXXX` (voir section 16). Aucun UUID aléatoire `TMBI-` ne doit être généré ni utilisé en secours.
 - Le nom et le code promo sont gardés localement avec SharedPreferences. Ils ne sont pas encore écrits dans Firestore.
 - Aucun rôle Revendeur/Admin n'est sélectionnable dans l'application User. Les anciennes données de maquette ne doivent pas être présentées comme réelles.
 - Aucune preuve signée par clé privée Android, association serveur HWID/UID, réservation transactionnelle, écriture Firestore, recharge, quota ou tunnel VPN n'est implémenté dans cette étape.
@@ -149,3 +149,15 @@ La Phase 1 est autorisée. Distinguer toujours spécifié, codé, construit, dé
 
 ## 17. Règle permanente — aucun HWID n'est un secret
 Un HWID peut être copié. Toute opération d'activation, de recharge ou d'accès VPN doit vérifier une preuve indépendante côté serveur. Si la clé de preuve a disparu, appliquer la procédure de récupération contrôlée, jamais une simple comparaison du HWID.
+
+
+## 18. Test réel HWID du propriétaire et correction version — 23/12/2026
+- Résultat communiqué : première installation `TI-3CB2-468D-14BE-BF93`; après effacement des données, même valeur; après désinstallation/réinstallation, `TMBI-17553E3B-772A-4614-96AD-2211C6E295F5`.
+- Inspection du code `main` : `lib/services/hwid_service.dart` appelle uniquement le lecteur Android natif et valide strictement `^TI-(?:[0-9A-F]{4}-){3}[0-9A-F]{4}$`. Il ne contient aucun UUID, générateur aléatoire ni fallback. Une erreur de lecture Android est propagée comme erreur de démarrage, jamais remplacée par un identifiant.
+- `tool/configure_android_firebase.py` écrit `MainActivity.kt` à chaque build CI. Cette activité lit `Settings.Secure.ANDROID_ID`, rejette une valeur absente/invalide et calcule SHA-256; elle ne contient aucun chemin `TMBI-`.
+- L'ancien format `TMBI-` figurait seulement dans une donnée de test Flutter `testStartup`, et non dans le service exécuté en production. La donnée de test est remplacée par un HWID `TI-` valide. L'ancien écran Réglages affichait en dur `0.5.0`, alors que `pubspec.yaml` indiquait `0.6.0+6`; l'affichage de version était donc trompeur et ne permettait pas de confirmer l'APK installé.
+- Conclusion : le résultat `TMBI-` ne peut pas être produit par le code de production présent dans le commit du run 64. Il indique très probablement qu'un APK différent/ancien a été installé, ou que l'APK testé n'était pas celui de l'artefact du run 64. Le code seul ne permet pas de prouver quel fichier a été installé sur le téléphone.
+- Correction limitée : version de l'application portée à `0.7.0+7`; version affichée dans l'onglet Compte (Profil) et Réglages; tests mis à jour pour vérifier le même HWID `TI-` dans l'onboarding et le profil, ainsi que la version affichée.
+- Test de non-repli ajouté : si Android ne fournit pas d'identifiant, le service échoue explicitement et ne fabrique aucune valeur aléatoire. Le test existant continue de rejeter le format `TMBI-`.
+- Rappel Android : `ANDROID_ID` dépend notamment de la signature de l'application. Réinstaller exactement le même APK signé sur le même profil Android doit conserver le contexte de signature. Des APK construits avec des certificats différents peuvent produire un autre ANDROID_ID; ne pas prétendre garantir l'identité entre certificats différents.
+- Aucun mot de passe, jeton, clé privée ou secret serveur ajouté. Aucun autre écran ou règle métier modifié.

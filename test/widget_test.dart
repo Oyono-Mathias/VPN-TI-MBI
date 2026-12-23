@@ -6,7 +6,7 @@ import 'package:vpn_ti_mbi/services/app_startup.dart';
 
 const testStartup = StartupData(
   uid: 'test-anonymous-uid',
-  hwid: 'TMBI-TEST-0001',
+  hwid: 'TI-1234-ABCD-5678-EF90',
 );
 
 Future<void> acceptRules(WidgetTester tester) async {
@@ -55,7 +55,7 @@ void main() {
     await acceptRules(tester);
 
     expect(find.text('Ton identifiant'), findsOneWidget);
-    expect(find.text('TMBI-TEST-0001'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Copier'), findsOneWidget);
     expect(find.text('Partager'), findsOneWidget);
     expect(find.text('Étape 1 sur 4'), findsOneWidget);
@@ -86,6 +86,8 @@ void main() {
     await tester.tap(find.text('Compte'));
     await tester.pumpAndSettle();
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
+    expect(find.text('Version 0.7.0+7'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
