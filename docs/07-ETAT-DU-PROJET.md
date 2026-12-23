@@ -222,3 +222,38 @@
 - Implémenter la clé de preuve Android Keystore et le défi signé.
 - Construire le backend de récupération sécurisé, avec vérification et historique.
 - Tester reset usine et changement de téléphone dans la procédure de transfert ; ne pas demander au propriétaire de réinitialiser son téléphone pour le test courant.
+
+
+## Mise à jour — dépôt public temporaire et run 64 — 23 décembre 2026
+
+### Visibilité GitHub et cause des runs 61 à 63
+- Le propriétaire confirme avoir temporairement rendu le dépôt `Oyono-Mathias/VPN-TI-MBI` public pour pouvoir continuer les builds.
+- Les runs 61, 62 et 63 ont échoué en environ 10 secondes lorsque le dépôt était privé. Les métadonnées des tentatives du run 61 montraient `runner_id=0`, aucun nom de runner et aucune étape exécutée : le travail n'avait jamais démarré.
+- Le propriétaire confirme que le quota de minutes GitHub Actions disponible pour le dépôt privé était épuisé. Le passage temporaire en public a permis de lancer le run 64. Cette cause est consignée selon la confirmation du propriétaire et concorde avec les symptômes observés.
+- Le dépôt est public au moment de cette mise à jour. Il doit être considéré comme entièrement visible par tout internaute. Ne jamais y déposer mot de passe, jeton, clé privée, fichier de compte de service ou donnée personnelle.
+- Avant de repasser le dépôt en privé, vérifier les limites et la facturation GitHub Actions du compte. Ne pas supposer que le quota privé sera rétabli automatiquement.
+
+### Run GitHub Actions n° 64 — succès complet
+- URL : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51444596764
+- Déclenchement manuel (`workflow_dispatch`), branche `main`, commit testé `6e6da61b670cbba7d24640279e981e8d1b96105e`.
+- Résultat : `success`; durée observée environ 6 min 30 s; job `158970432032`.
+- Les 11 étapes principales sont réussies : récupération du code, Java 21, Flutter stable 3.50.4, génération Android, configuration Firebase, dépendances, analyse, tests, compilation Release et publication.
+- `flutter analyze` : `No issues found!`.
+- `flutter test` : 7 tests réussis, dont 2 tests du service HWID et 5 tests de parcours User.
+- Compilation confirmée dans les logs : `Built build/app/outputs/flutter-apk/app-release.apk (50.3MB)`.
+- Artefact confirmé : `vpn-ti-mbi-test-apk`, ID `17708989504`, archive 24 089 496 octets, SHA-256 `3cfad25fe870af5b5a52a09b3ac3616f0d8584f7c04330dfebdf9261a8cc056d`, expiration le 30 décembre 2026.
+- Téléchargement : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51444596764/artifacts/17708989504
+- La réussite de compilation ne remplace pas le test sur le téléphone. La stabilité après effacement des données et réinstallation reste à confirmer physiquement.
+
+### Contrôle de sécurité du dépôt public
+- Inspection des fichiers source principaux, du workflow et de `firebase/google-services.json` : aucun mot de passe utilisateur, jeton d'accès GitHub, compte de service Firebase ou clé privée serveur n'a été identifié dans les fichiers examinés.
+- `firebase/google-services.json` contient une clé API Firebase de configuration client Android. Cette clé n'est pas une clé privée serveur et sa présence dans l'application est normale, mais elle est visible publiquement. Restreindre son utilisation aux API nécessaires et à l'application Android dans Google Cloud Console; ne pas la confondre avec un secret.
+- Ce contrôle ciblé ne constitue pas un audit exhaustif de tout l'historique Git. Si un vrai secret a déjà été publié dans un commit passé, le révoquer/renouveler immédiatement; supprimer le fichier dans le commit courant ne suffit pas à effacer l'historique.
+- Ne jamais ajouter de service-account JSON, clé privée Xray/REALITY, mot de passe, jeton personnel ou clé backend au dépôt public.
+- Le code HWID n'utilise aucun secret : le préfixe `VPN_TI_MBI_HWID_V1|` est public et sert seulement à séparer le calcul de cette application. Il ne prouve pas l'identité du téléphone.
+- La clé de preuve Android Keystore et sa vérification serveur ne sont toujours pas implémentées.
+
+### État après le run 64
+- FAIT : analyse Flutter, 7 tests, compilation APK Release et publication de l'artefact confirmées.
+- EN COURS : installation et test physique de l'APK 0.6.0+6, notamment effacement des données et réinstallation.
+- RESTE À FAIRE : test réel HWID, restrictions de la clé API Firebase, audit de l'historique Git avant toute diffusion durable en public, puis backend sécurisé et fonctions VPN selon l'architecture approuvée.

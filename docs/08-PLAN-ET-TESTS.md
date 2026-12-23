@@ -225,3 +225,41 @@ Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tun
 - Un reset usine ou un changement de téléphone produit normalement un autre ANDROID_ID, donc un nouveau HWID. Le transfert doit être validé par Admin ou Revendeur avec contrôle et historique.
 - Effacer les données peut perdre la clé de preuve Android Keystore et la session Firebase anonyme. Cette livraison ne contient pas encore le système serveur de récupération. Le HWID seul ne doit jamais suffire à restaurer le compte ou les Go.
 - La clé de preuve Android Keystore, la signature de défi et le rattachement serveur restent à développer avant toute activation réelle.
+
+
+## Run 64 — tests automatisés et test téléphone HWID — 23 décembre 2026
+
+### Résultats automatisés confirmés
+- [x] `flutter analyze` : `No issues found!`.
+- [x] Test `retourne le HWID stable fourni par Android`.
+- [x] Test `refuse un HWID qui ne respecte pas le format officiel`.
+- [x] Test des règles User avant le parcours HWID.
+- [x] Test d'affichage du HWID dès la première étape.
+- [x] Test des quatre étapes sans attribution de Go.
+- [x] Test des cinq onglets User.
+- [x] Test de conservation locale du profil après redémarrage.
+- [x] APK Release construit : `app-release.apk`, environ 50,3 Mo.
+- [x] Artefact `vpn-ti-mbi-test-apk` publié, ID `17708989504`, run 64, expiration le 30 décembre 2026.
+- [ ] Test de stabilité du HWID sur le vrai téléphone après effacement des données.
+- [ ] Test de stabilité après désinstallation et réinstallation du même APK signé.
+- [ ] Vérifier Copier et Partager sur le vrai téléphone.
+
+### Procédure téléphone à exécuter
+1. Ouvrir le run 64 : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51444596764
+2. Télécharger l'artefact `vpn-ti-mbi-test-apk`, puis extraire le fichier ZIP sur le téléphone.
+3. Installer `app-release.apk`. Si Android demande l'autorisation d'installer depuis cette source, l'autoriser uniquement pour l'application utilisée pour ouvrir le fichier.
+4. Ouvrir VPN TI MBI avec Internet actif et accepter les règles.
+5. Noter le HWID complet affiché à l'étape 1. Il doit respecter `TI-XXXX-XXXX-XXXX-XXXX`.
+6. Appuyer sur Copier, coller le résultat dans une note privée et vérifier qu'il est identique. Appuyer sur Partager et vérifier le même texte.
+7. Terminer l'onboarding avec un nom. Le code promo peut rester vide. Vérifier l'écran Accueil : 0 Go et activation en attente.
+8. Fermer l'application. La rouvrir : le HWID doit être identique.
+9. Android > Paramètres > Applications > VPN TI MBI > Stockage > Effacer les données. Rouvrir l'application, refaire l'accueil et comparer le HWID caractère par caractère.
+10. Désinstaller l'application, réinstaller le même APK du run 64, refaire l'accueil et comparer encore le HWID.
+11. Envoyer le résultat : HWID avant, après effacement, après réinstallation (ne pas publier ces identifiants dans un espace public), et préciser si Copier/Partager fonctionnent.
+
+### Sécurité et limites
+- Le run 64 valide la compilation du code Kotlin, mais les tests automatisés n'émulent pas le véritable ANDROID_ID d'un téléphone physique.
+- Effacer les données peut réinitialiser la session Firebase anonyme et supprimer toute future clé de preuve locale. Un HWID identique ne restaure pas l'UID ni un droit d'accès.
+- Ne pas acheter de Go, ne pas demander d'activation réelle et ne pas considérer le VPN comme opérationnel : aucun backend de validation, quota ni tunnel VPN n'est encore actif.
+- La clé API présente dans `firebase/google-services.json` est une configuration cliente publique, pas une clé privée serveur. Elle doit néanmoins être restreinte aux API Firebase nécessaires et à l'application Android.
+- Le dépôt étant temporairement public, aucun secret ou donnée personnelle ne doit être ajouté. Audit complet de l'historique Git à effectuer avant diffusion durable.
