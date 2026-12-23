@@ -279,3 +279,15 @@
 - Correction ciblée : tester séparément le libellé et la valeur réellement affichés. Aucun test ni aucune assertion fonctionnelle n'est supprimé.
 - Version augmentée à `0.7.1+8` pour identifier sans ambiguïté le prochain APK de correction.
 - Le prochain run doit confirmer analyse, totalité des tests, APK Release et artefact avant tout téléchargement.
+
+
+## Test téléphone run 67 et correction démarrage Firebase — 24 décembre 2026
+
+- Test utilisateur APK 0.7.1+8 : première installation HWID `TI-8440-8A97-86BC-478C`, différent du run 64 (`TI-3CB2-468D-14BE-BF93`). Après effacement des données, l'application reste sur « Connexion sécurisée à Firebase… ». Après réinstallation du même APK, même blocage.
+- Code réellement exécuté au démarrage : `Firebase.initializeApp()`, puis session Firebase Authentication anonyme (session existante ou `signInAnonymously()`), puis lecture du HWID. Aucun appel Firestore et aucun appel App Check dans ce parcours. Les règles Firestore ne sont donc pas la cause du blocage observé.
+- Le chargement de `lib/main.dart` attendait la fin du Future sans délai maximal. Après effacement des données, la session anonyme locale est perdue et une nouvelle connexion doit être ouverte ; si cette requête ne termine pas, l'écran restait bloqué.
+- Le fichier de configuration confirme le projet `vpn-ti-mbi-facf5` et le package `com.vpntimbi.vpn_ti_mbi`. Le script de configuration vérifie aussi ces valeurs. L'état de la console précédemment vérifié le 21/12/2026 indique que l'authentification anonyme est activée ; la connexion GitHub ne donne pas accès à une lecture directe de la console Firebase pendant cette vérification.
+- Le calcul HWID Kotlin n'a pas changé entre run 64 et run 67 : ANDROID_ID + préfixe `VPN_TI_MBI_HWID_V1|` + SHA-256. ANDROID_ID dépend aussi du certificat de signature. Le workflow ne configure pas de certificat persistant et recrée le projet Android à chaque build ; une signature CI différente est la cause la plus probable du HWID différent entre ces deux versions. Même APK signé doit garder son HWID lors de la réinstallation sur le même profil Android.
+- Correction 0.8.0+9 : HWID lu avant Firebase ; délai Firebase de 15 secondes ; écran d'erreur clair avec HWID visible, bouton Réessayer et bouton Continuer hors ligne. Le mode hors ligne ne crée aucun UID, quota, recharge, stock, code ni accès VPN. Échec de lecture HWID reste une erreur réelle, sans identifiant aléatoire de secours.
+- Tests ajoutés : Firebase qui ne répond pas, erreur Firebase, session valide, affichage HWID et poursuite hors ligne, répétition du même HWID retourné par Android. Les tests physiques restent obligatoires pour prouver le comportement du téléphone et la stabilité avec le certificat de signature.
+- Aucun secret serveur ajouté. La configuration Firebase cliente ne constitue pas une clé privée serveur.

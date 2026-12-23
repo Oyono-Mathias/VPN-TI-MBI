@@ -4,10 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 import 'package:vpn_ti_mbi/services/app_startup.dart';
 
-const testStartup = StartupData(
-  uid: 'test-anonymous-uid',
-  hwid: 'TI-1234-ABCD-5678-EF90',
-);
+const testStartup = StartupData(uid: 'test-anonymous-uid', hwid: 'TI-1234-ABCD-5678-EF90');
+const offlineStartup = StartupData(uid: null, hwid: 'TI-1234-ABCD-5678-EF90', firebaseConnected: false);
 
 Future<void> acceptRules(WidgetTester tester) async {
   await tester.tap(find.text('J’accepte'));
@@ -95,6 +93,20 @@ void main() {
     await tester.tap(find.text('Logs'));
     await tester.pumpAndSettle();
     expect(find.text('Événements de l’application'), findsOneWidget);
+  });
+
+  testWidgets('le HWID reste visible et le User peut continuer hors ligne', (tester) async {
+    await tester.pumpWidget(const VpnTiMbiApp(initialData: offlineStartup));
+    await tester.pumpAndSettle();
+    expect(find.text('Connexion impossible'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
+    expect(find.text('Réessayer'), findsOneWidget);
+    await tester.tap(find.text('Continuer hors ligne'));
+    await tester.pumpAndSettle();
+    expect(find.text('Règles d’utilisation'), findsOneWidget);
+    await acceptRules(tester);
+    expect(find.text('Ton identifiant'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
   });
 
   testWidgets('le profil est conservé localement après redémarrage',

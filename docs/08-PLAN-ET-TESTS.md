@@ -291,3 +291,15 @@ ANDROID_ID est lié au contexte de signature de l'application, au profil Android
 - [ ] Confirmer que le nouveau workflow passe l'analyse et tous les tests.
 - [ ] Confirmer la compilation Release et la présence de l'artefact APK.
 - [ ] Installer le nouvel APK exact et vérifier version + HWID sur téléphone.
+
+
+## Vérification démarrage hors ligne — version 0.8.0+9
+- [ ] Délai Firebase limité à 15 secondes.
+- [ ] HWID visible après délai ou erreur Firebase.
+- [ ] Bouton Réessayer relance la connexion.
+- [ ] Bouton Continuer hors ligne ouvre le parcours User local.
+- [ ] Aucun quota, recharge, stock, code ni accès VPN n'est créé hors ligne.
+- [ ] Session anonyme valide : parcours normal.
+- [ ] HWID identique après effacement des données sur téléphone réel.
+- [ ] HWID identique après désinstallation/réinstallation du même APK signé.
+- [ ] Vérifier la stabilité entre versions uniquement après configuration d'un certificat de signature persistant.

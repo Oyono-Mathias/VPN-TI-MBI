@@ -11,7 +11,7 @@ const _blue = Color(0xFF617DFF);
 const _muted = Color(0xFF9AABC0);
 const _green = Color(0xFF36D995);
 const _orange = Color(0xFFFFB454);
-const _appVersion = '0.7.1+8';
+const _appVersion = '0.8.0+9';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +30,7 @@ class VpnTiMbiApp extends StatefulWidget {
 
 class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
   late Future<StartupData> _startup;
+  bool _continueOffline = false;
 
   @override
   void initState() {
@@ -40,7 +41,14 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
   }
 
   void _retry() {
-    setState(() => _startup = initializeVpnTiMbi());
+    setState(() {
+      _continueOffline = false;
+      _startup = initializeVpnTiMbi();
+    });
+  }
+
+  void _continueWithoutFirebase() {
+    setState(() => _continueOffline = true);
   }
 
   @override
@@ -65,8 +73,52 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
             if (snapshot.hasError || !snapshot.hasData) {
               return _StartupErrorScreen(onRetry: _retry);
             }
-            return _UserGate(data: snapshot.data!);
+            final data = snapshot.data!;
+            if (!data.firebaseConnected && !_continueOffline) {
+              return _StartupOfflineScreen(
+                data: data,
+                onRetry: _retry,
+                onContinue: _continueWithoutFirebase,
+              );
+            }
+            return _UserGate(data: data);
           },
+        ),
+      );
+}
+
+class _StartupOfflineScreen extends StatelessWidget {
+  const _StartupOfflineScreen({required this.data, required this.onRetry, required this.onContinue});
+  final StartupData data;
+  final VoidCallback onRetry;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.cloud_off_rounded, color: _orange, size: 48),
+                  const SizedBox(height: 18),
+                  const Text('Connexion impossible', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 9),
+                  const Text('Après 15 secondes, Firebase ne répond pas. Vérifie ta connexion Internet. Tu peux réessayer ou continuer hors ligne.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5)),
+                  const SizedBox(height: 18),
+                  _HwidCard(hwid: data.hwid),
+                  const SizedBox(height: 18),
+                  SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: const Text('Réessayer'))),
+                  const SizedBox(height: 8),
+                  SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: onContinue, icon: const Icon(Icons.arrow_forward_rounded), label: const Text('Continuer hors ligne'))),
+                  const SizedBox(height: 10),
+                  const Text('Hors ligne, aucun compte Firebase, quota, recharge ou accès VPN n’est créé.', textAlign: TextAlign.center, style: TextStyle(color: _orange, fontSize: 11, height: 1.4)),
+                ],
+              ),
+            ),
+          ),
         ),
       );
 }
@@ -113,7 +165,7 @@ class _StartupErrorScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 9),
                   const Text(
-                    'VPN TI MBI n’a pas pu ouvrir ta session Firebase. Vérifie Internet puis réessaie. Aucun quota ni accès VPN ne sera créé hors connexion.',
+                    'Impossible de lire le HWID de ce téléphone. Ferme puis rouvre l’application. Si le problème continue, envoie-nous une capture.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: _muted, height: 1.5),
                   ),
@@ -211,6 +263,7 @@ class _UserGateState extends State<_UserGate> {
       hwid: widget.data.hwid,
       name: _name,
       promo: _promo,
+      firebaseConnected: widget.data.firebaseConnected,
     );
   }
 }
@@ -579,12 +632,14 @@ class UserHome extends StatefulWidget {
     required this.hwid,
     required this.name,
     required this.promo,
+    this.firebaseConnected = true,
     super.key,
   });
 
   final String hwid;
   final String name;
   final String promo;
+  final bool firebaseConnected;
 
   @override
   State<UserHome> createState() => _UserHomeState();
@@ -666,6 +721,10 @@ class _UserHomeState extends State<UserHome> {
 
   Widget _homeTab() => _page([
         _header('Espace utilisateur'),
+        if (!widget.firebaseConnected) ...[
+          const SizedBox(height: 12),
+          const _Notice(text: 'Mode hors ligne : ton HWID reste visible, mais Firebase n’a pas ouvert de session. Les quotas, recharges et connexions VPN restent désactivés.', color: _orange),
+        ],
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.all(20),
@@ -747,11 +806,9 @@ class _UserHomeState extends State<UserHome> {
         const SizedBox(height: 12),
         _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
         const SizedBox(height: 12),
-        const _Notice(
-          text:
-              'La session Firebase est anonyme. Aucun e-mail ni mot de passe n’est demandé au User.',
-          color: _green,
-        ),
+        widget.firebaseConnected
+            ? const _Notice(text: 'Session Firebase anonyme ouverte. Aucun e-mail ni mot de passe n’est demandé au User.', color: _green)
+            : const _Notice(text: 'Aucune session Firebase active. Le profil affiché est conservé localement sur ce téléphone.', color: _orange),
       ]);
 
   Widget _shareTab() => _page([
@@ -767,7 +824,7 @@ class _UserHomeState extends State<UserHome> {
   Widget _logsTab() => _page([
         _header('Événements de l’application'),
         const SizedBox(height: 18),
-        _logLine('Session Firebase anonyme ouverte', 'Identité User créée par Firebase Authentication.'),
+        _logLine(widget.firebaseConnected ? 'Session Firebase anonyme ouverte' : 'Mode hors ligne', widget.firebaseConnected ? 'Identité User créée par Firebase Authentication.' : 'Firebase n’a pas répondu ; aucun compte serveur n’est ouvert.'),
         _logLine('HWID local prêt', 'Identifiant calculé par Android depuis son identifiant système, puis haché.'),
         _logLine('Activation en attente', 'Aucune attribution de Go ni connexion VPN.'),
       ]);
