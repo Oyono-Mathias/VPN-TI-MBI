@@ -291,3 +291,14 @@
 - Correction 0.8.0+9 : HWID lu avant Firebase ; délai Firebase de 15 secondes ; écran d'erreur clair avec HWID visible, bouton Réessayer et bouton Continuer hors ligne. Le mode hors ligne ne crée aucun UID, quota, recharge, stock, code ni accès VPN. Échec de lecture HWID reste une erreur réelle, sans identifiant aléatoire de secours.
 - Tests ajoutés : Firebase qui ne répond pas, erreur Firebase, session valide, affichage HWID et poursuite hors ligne, répétition du même HWID retourné par Android. Les tests physiques restent obligatoires pour prouver le comportement du téléphone et la stabilité avec le certificat de signature.
 - Aucun secret serveur ajouté. La configuration Firebase cliente ne constitue pas une clé privée serveur.
+
+
+## Diagnostic run 68 — assertion de version obsolète — 24 décembre 2026
+- Commit testé : `326314d40cb8daef23b765fb6ef3610ff98b9dff`.
+- `flutter analyze` : réussi, `No issues found!`.
+- Tests : 12 réussis, 1 échoué. Aucun APK construit.
+- Première erreur exacte : `Expected: exactly one matching candidate / Actual: Found 0 widgets with text "0.7.1+8"` dans `test/widget_test.dart:89`.
+- Cause : le test de l'onglet Compte vérifiait encore la version précédente après le passage à `0.8.0+9`.
+- Correction ciblée : mettre à jour uniquement l'attente de version vers `0.8.0+9`. Le test conserve toutes ses autres vérifications.
+- Les nouveaux tests du délai Firebase, de l'erreur Firebase, de la session valide et du parcours hors ligne ont réussi dans ce run.
+- Aucun test supprimé ou affaibli. Le prochain run doit refaire analyse, tous les tests, APK Release et publication.

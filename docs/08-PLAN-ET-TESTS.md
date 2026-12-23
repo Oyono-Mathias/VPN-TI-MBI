@@ -303,3 +303,11 @@ ANDROID_ID est lié au contexte de signature de l'application, au profil Android
 - [ ] HWID identique après effacement des données sur téléphone réel.
 - [ ] HWID identique après désinstallation/réinstallation du même APK signé.
 - [ ] Vérifier la stabilité entre versions uniquement après configuration d'un certificat de signature persistant.
+
+
+## Correction run 68
+- [x] Analyse Flutter réussie.
+- [x] Tests ajoutés au démarrage Firebase et au mode hors ligne exécutés avec succès.
+- [x] Identifier l'ancienne version `0.7.1+8` dans l'assertion de version.
+- [x] Corriger l'attente vers `0.8.0+9` sans retirer le test.
+- [ ] Confirmer le nouveau run complet, l'APK et l'artefact.
