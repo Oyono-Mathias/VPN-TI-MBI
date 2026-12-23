@@ -1,0 +1,29 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vpn_ti_mbi/services/hwid_service.dart';
+
+void main() {
+  test('retourne le HWID stable fourni par Android', () async {
+    var calls = 0;
+    final service = HwidService(
+      deviceHwidReader: () async {
+        calls++;
+        return 'TI-1234-ABCD-5678-EF90';
+      },
+    );
+
+    final first = await service.getOrCreate();
+    final second = await service.getOrCreate();
+
+    expect(first, 'TI-1234-ABCD-5678-EF90');
+    expect(second, first);
+    expect(calls, 2);
+  });
+
+  test('refuse un HWID qui ne respecte pas le format officiel', () async {
+    final service = HwidService(
+      deviceHwidReader: () async => 'TMBI-IDENTIFIANT-ALEATOIRE',
+    );
+
+    expect(service.getOrCreate(), throwsA(isA<StateError>()));
+  });
+}

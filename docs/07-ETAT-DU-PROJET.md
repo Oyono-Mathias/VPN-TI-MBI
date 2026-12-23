@@ -194,3 +194,31 @@
 - Java 21, Firebase Android, dépendances, analyse Flutter, cinq tests Flutter, compilation APK Release et publication : toutes les étapes réussies.
 - Artefact confirmé : `vpn-ti-mbi-test-apk`, environ 24 Mo, disponible jusqu'au 29 décembre 2026.
 - L'APK est un APK de test; son succès de compilation ne remplace pas le test d'installation et de fonctionnement sur téléphone.
+
+
+## Correction du HWID après le test réel du run 59 — 23 décembre 2026
+
+### FAIT dans le code de cette livraison
+- Cause confirmée : l'ancien HWID était un UUID aléatoire rangé dans le stockage de l'application ; « Effacer les données » le supprimait.
+- Nouveau calcul natif Kotlin : lecture de `Settings.Secure.ANDROID_ID`, ajout du préfixe de domaine `VPN_TI_MBI_HWID_V1|`, calcul SHA-256, puis format `TI-XXXX-XXXX-XXXX-XXXX`.
+- ANDROID_ID brut reste dans le code Android natif ; seul le résultat haché arrive dans Flutter. Affichage, Copier et Partager utilisent la même chaîne.
+- Le script de préparation Android écrit l'activité Kotlin à chaque build, car le dossier Android est généré par `flutter create` dans GitHub Actions.
+- Tests Flutter ajoutés pour le format accepté et le rejet d'un ancien format aléatoire.
+- Aucun secret n'est ajouté au dépôt. Le préfixe SHA-256 est public et n'est pas une clé secrète.
+
+### Limites et sécurité
+- Sur Android 8+, ANDROID_ID est lié à l'application/signature, au profil utilisateur Android et à l'appareil. Même signature et même profil : valeur normalement stable après effacement des données et réinstallation.
+- Réinitialisation usine, changement de téléphone, changement de profil ou de certificat : nouveau HWID possible/attendu. Transfert Admin ou Revendeur contrôlé et historisé.
+- Un HWID peut être copié. Il ne prouve pas la possession du téléphone et ne donne jamais seul accès aux Go.
+- La clé de preuve privée Android Keystore n'était pas encore présente dans le code précédent ; elle n'est donc pas prétendue « conservée » ou « opérationnelle » par cette correction. Sa création, la signature de défi et la vérification serveur restent à développer.
+- Effacer les données peut supprimer la clé de preuve et la session Firebase anonyme. Le HWID identique ne restaure ni l'ancien UID ni l'ancienne preuve. Le serveur devra exiger une récupération contrôlée, révoquer l'ancienne clé et historiser le rattachement avant toute restauration d'accès.
+- Firebase Spark ne fournit pas Cloud Functions. Aucun rattachement serveur, transfert de compte ni mouvement de Go n'est activé dans cette livraison.
+
+### EN COURS
+- Build GitHub Actions de cette correction et vérification de l'artefact.
+- Test physique de stabilité après effacement et réinstallation.
+
+### RESTE À FAIRE
+- Implémenter la clé de preuve Android Keystore et le défi signé.
+- Construire le backend de récupération sécurisé, avec vérification et historique.
+- Tester reset usine et changement de téléphone dans la procédure de transfert ; ne pas demander au propriétaire de réinitialiser son téléphone pour le test courant.

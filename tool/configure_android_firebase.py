@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Configure le plugin Google Services après la génération Android de Flutter."""
+"""Configure Firebase et l'identité native Android après la génération Flutter."""
 
 from pathlib import Path
 import json
@@ -7,6 +7,61 @@ import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
+KOTLIN_MAIN_ACTIVITY = r"""package com.vpntimbi.vpn_ti_mbi
+
+import android.provider.Settings
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+import java.security.MessageDigest
+import java.util.Locale
+
+class MainActivity : FlutterActivity() {
+    private val channelName = "vpn_ti_mbi/device_identity"
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getStableHwid" -> {
+                        try {
+                            result.success(createStableHwid())
+                        } catch (error: Exception) {
+                            result.error(
+                                "HWID_UNAVAILABLE",
+                                "Impossible de lire l'identifiant Android de cet appareil.",
+                                null
+                            )
+                        }
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun createStableHwid(): String {
+        val androidId = Settings.Secure.getString(
+            applicationContext.contentResolver,
+            Settings.Secure.ANDROID_ID
+        )?.trim()?.lowercase(Locale.ROOT)
+
+        if (androidId.isNullOrEmpty() || androidId == "9774d56d682e549c") {
+            throw IllegalStateException("ANDROID_ID absent ou invalide")
+        }
+
+        // Préfixe propre à l'application : ce n'est pas un secret cryptographique.
+        // L'ANDROID_ID brut reste dans le processus Android et n'est jamais transmis.
+        val input = "VPN_TI_MBI_HWID_V1|$androidId"
+        val digest = MessageDigest.getInstance("SHA-256")
+            .digest(input.toByteArray(Charsets.UTF_8))
+        val hex = digest.joinToString("") {
+            "%02X".format(Locale.ROOT, it.toInt() and 0xFF)
+        }
+        return "TI-" + hex.take(16).chunked(4).joinToString("-")
+    }
+}
+"""
 CONFIG = ROOT / "firebase" / "google-services.json"
 APP_CONFIG = ROOT / "android" / "app" / "google-services.json"
 
@@ -61,11 +116,6 @@ def main() -> None:
     manifest = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
     manifest_text = manifest.read_text(encoding="utf-8")
     if "android.permission.INTERNET" not in manifest_text:
-        manifest_text = manifest_text.replace(
-            "<manifest",
-            '<manifest',
-            1,
-        )
         manifest_text = re.sub(
             r"(<manifest[^>]*>)",
             r'\1\n    <uses-permission android:name="android.permission.INTERNET" />',
@@ -76,8 +126,16 @@ def main() -> None:
 
     APP_CONFIG.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(CONFIG, APP_CONFIG)
+
+    # Le projet Android est généré par flutter create à chaque build CI.
+    kotlin_main = (
+        ROOT / "android" / "app" / "src" / "main" / "kotlin"
+        / "com" / "vpntimbi" / "vpn_ti_mbi" / "MainActivity.kt"
+    )
+    kotlin_main.parent.mkdir(parents=True, exist_ok=True)
+    kotlin_main.write_text(KOTLIN_MAIN_ACTIVITY, encoding="utf-8")
+    print(f"Activité Android HWID installée : {kotlin_main.relative_to(ROOT)}")
     print(f"Firebase Android configuré : {project_id} / {package_name}")
-    print(f"Fichier installé : {APP_CONFIG.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

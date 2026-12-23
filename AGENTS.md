@@ -135,3 +135,17 @@ La Phase 1 est autorisée. Distinguer toujours spécifié, codé, construit, dé
 ## 15. Ne pas retirer les défilements nécessaires aux tests
 - Si un bouton de fin d'écran est dans une liste déroulante, le test doit le rendre visible avec `tester.ensureVisible`, attendre `pumpAndSettle`, puis cliquer.
 - Ne jamais simplifier un test en supprimant le défilement qui permet réellement d'atteindre le contrôle. Conserver les assertions et leur parcours utilisateur.
+
+
+## 16. HWID stable par téléphone — correction après test réel du run 59
+- Le HWID User est calculé dans Kotlin natif à partir de `Settings.Secure.ANDROID_ID`, avec le préfixe de domaine applicatif `VPN_TI_MBI_HWID_V1|`, puis SHA-256.
+- Format affiché : `TI-XXXX-XXXX-XXXX-XXXX`. Affichage, copie et partage utilisent exactement la même valeur.
+- L'ANDROID_ID brut ne quitte pas le code natif et n'est jamais envoyé à Firebase ni au serveur.
+- Le préfixe est un sel de séparation propre à l'application, pas un secret. Ne jamais présenter le hachage comme une preuve d'identité ou une protection contre la copie.
+- Android 8 et versions ultérieures limitent ANDROID_ID à la combinaison application/signature, utilisateur Android et appareil. Il reste normalement identique après effacement des données et réinstallation de la même application signée avec le même certificat. Une réinitialisation usine, un changement de téléphone, de profil Android ou de signature peut produire un autre HWID.
+- Le HWID est un identifiant de rapprochement, jamais une preuve d'accès. La clé privée de preuve doit être créée séparément dans Android Keystore et ne jamais être exportée. Si les données sont effacées et que cette clé est perdue, un serveur doit exiger une récupération contrôlée avant d'enregistrer une nouvelle clé. L'ancien lien doit être révoqué et l'action historisée. Ne jamais accepter le seul HWID comme autorisation.
+- La clé de preuve et sa vérification serveur ne sont pas encore implémentées dans cette livraison. Firebase Auth anonyme peut aussi recevoir un nouvel UID après effacement des données ; le rapprochement avec l'ancien compte exige donc le backend de récupération. Aucun quota ne doit être recrédité ni transféré automatiquement.
+- Ne pas réintroduire UUID aléatoire stocké comme source du HWID. Les tests de format Dart n'exemptent pas du test sur un vrai téléphone.
+
+## 17. Règle permanente — aucun HWID n'est un secret
+Un HWID peut être copié. Toute opération d'activation, de recharge ou d'accès VPN doit vérifier une preuve indépendante côté serveur. Si la clé de preuve a disparu, appliquer la procédure de récupération contrôlée, jamais une simple comparaison du HWID.

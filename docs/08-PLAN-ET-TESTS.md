@@ -203,3 +203,25 @@ Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tun
 - Compilation APK Release réussie.
 - Publication de l'artefact `vpn-ti-mbi-test-apk` réussie (environ 24 Mo; expiration le 29 décembre 2026).
 - Étape suivante : installer cet APK sur le téléphone Android et vérifier le parcours User/HWID.
+
+
+## 6. Tests spécifiques au HWID stable — 23 décembre 2026
+
+### Automatisés dans GitHub Actions
+- [x] Le service Flutter accepte uniquement le format `TI-XXXX-XXXX-XXXX-XXXX`.
+- [x] Le service Flutter rejette un ancien HWID aléatoire `TMBI-...`.
+- [ ] Confirmer que le code Kotlin est compilé dans l'APK Release.
+- [ ] Vérifier les logs complets si analyse, test ou compilation échoue ; corriger et relancer sans supprimer de test.
+
+### Obligatoirement sur un vrai téléphone Android
+1. Installer le nouvel APK et noter le HWID exact.
+2. Android > Paramètres > Applications > VPN TI MBI > Stockage > Effacer les données.
+3. Rouvrir l'application et refaire l'accueil ; comparer le HWID caractère par caractère. Il doit être identique.
+4. Désinstaller puis réinstaller le même APK signé ; refaire l'accueil et comparer encore.
+5. Utiliser Copier et Partager ; les deux doivent contenir exactement le HWID affiché.
+
+### Limites à ne pas masquer
+- Un test Flutter simulé ne peut pas valider le véritable ANDROID_ID d'un constructeur Android ni la stabilité entre effacement et réinstallation.
+- Un reset usine ou un changement de téléphone produit normalement un autre ANDROID_ID, donc un nouveau HWID. Le transfert doit être validé par Admin ou Revendeur avec contrôle et historique.
+- Effacer les données peut perdre la clé de preuve Android Keystore et la session Firebase anonyme. Cette livraison ne contient pas encore le système serveur de récupération. Le HWID seul ne doit jamais suffire à restaurer le compte ou les Go.
+- La clé de preuve Android Keystore, la signature de défi et le rattachement serveur restent à développer avant toute activation réelle.

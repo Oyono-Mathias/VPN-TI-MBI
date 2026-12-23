@@ -225,3 +225,14 @@ Un backend sur VPS est une alternative, mais exige un serveur payant et sa maint
 - L'onboarding affiche le HWID, permet Copier/Partager, explique l'envoi au Revendeur et recueille nom/code promo facultatif.
 - Nom et promo restent locaux à ce stade. Pas de document Firestore, pas de quota, pas d'activation VPN.
 - Le résultat reste EN COURS jusqu'au build vert, à l'artefact APK et à l'essai sur le téléphone.
+
+
+## 17. Test de stabilité HWID et limites de récupération — 23 décembre 2026
+
+Le HWID est lu depuis `Settings.Secure.ANDROID_ID` en Kotlin natif. L'application calcule SHA-256 sur la valeur préfixée par `VPN_TI_MBI_HWID_V1|`. Seul le résultat haché est renvoyé à Flutter et affiché sous la forme `TI-XXXX-XXXX-XXXX-XXXX`. L'ANDROID_ID brut n'est jamais envoyé au serveur.
+
+Ce préfixe est un sel de séparation propre à l'application, mais il est intégré à l'APK : ce n'est pas un secret. Le hachage donne un identifiant stable, pas une authentification. Android 8+ définit ANDROID_ID pour la combinaison application/signature, utilisateur Android et appareil. Avec la même application et la même signature, il reste normalement identique après effacement des données et réinstallation. Une réinitialisation usine, un changement de téléphone, de profil Android ou de signature peut produire un nouveau HWID.
+
+Le serveur ne doit jamais autoriser une connexion, un changement de compte ou un mouvement de Go sur le seul HWID, qui peut être copié. Une clé de preuve privée distincte doit être créée dans Android Keystore et vérifiée par défi signé côté serveur. Si l'effacement des données détruit cette clé, le client doit suivre une récupération contrôlée avant qu'une nouvelle clé soit liée au même HWID. Cette livraison ne met pas encore en œuvre la clé de preuve ni le backend de récupération. Firebase Authentication anonyme peut également recevoir un nouvel UID après effacement des données.
+
+Tests : les tests Flutter valident le format et le rejet d'une valeur invalide ; le workflow compile l'activité Kotlin. Seul un vrai téléphone peut valider ANDROID_ID après effacement des données et réinstallation. Après reset usine ou changement de téléphone, nouveau HWID attendu ; transfert Admin ou Revendeur contrôlé et historisé.

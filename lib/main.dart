@@ -403,7 +403,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             const SizedBox(height: 9),
             Text(
               [
-                'Cet identifiant aléatoire représente cette installation. Il ne s’agit pas de l’IMEI de ton téléphone.',
+                'Cet identifiant stable est calculé sur ce téléphone. Il ne s’agit pas de l’IMEI. Il reste normalement identique après effacement des données ou réinstallation.',
                 'Envoie ce code à ton revendeur pour qu’il puisse préparer ton activation.',
                 'Le revendeur devra vérifier ton HWID. Cette vérification serveur n’est pas encore disponible : le VPN reste donc désactivé.',
                 'Ajoute ton nom. Le code promo est facultatif.',
@@ -765,7 +765,7 @@ class _UserHomeState extends State<UserHome> {
         _header('Événements de l’application'),
         const SizedBox(height: 18),
         _logLine('Session Firebase anonyme ouverte', 'Identité User créée par Firebase Authentication.'),
-        _logLine('HWID local prêt', 'Identifiant conservé dans le stockage sécurisé Android.'),
+        _logLine('HWID local prêt', 'Identifiant calculé par Android depuis son identifiant système, puis haché.'),
         _logLine('Activation en attente', 'Aucune attribution de Go ni connexion VPN.'),
       ]);
 

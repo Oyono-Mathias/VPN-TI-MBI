@@ -149,3 +149,14 @@ Cette configuration client Firebase n'est pas une clé privée serveur. Aucun co
 - Flutter 3.50 déprécie `package:flutter/material.dart` au profit du package officiel autonome `material_ui`.
 - La Phase 1 migre l'import de l'application vers `package:material_ui/material_ui.dart` et ajoute `material_ui ^1.0.0`.
 - Cette migration conserve les composants Material et évite de laisser une dépendance sur l'ancienne bibliothèque intégrée au SDK.
+
+
+## 8. Correction HWID stable — 23/12/2026
+
+- Le test réel de l'APK run 59 a montré qu'effacer les données générait un nouvel UUID. La cause était le HWID aléatoire rangé dans le stockage de l'application.
+- Décision corrigée : calculer le HWID depuis ANDROID_ID dans Kotlin natif, SHA-256 avec le préfixe applicatif `VPN_TI_MBI_HWID_V1|`. Ne jamais transmettre ANDROID_ID brut.
+- Même valeur attendue après effacement des données et réinstallation de la même application signée avec le même certificat, sous réserve du comportement Android/OEM.
+- Reset usine, changement d'appareil, changement de profil Android ou de certificat : nouveau HWID possible/attendu ; transfert contrôlé Admin ou Revendeur.
+- Le préfixe SHA-256 est un sel de séparation public, pas un secret. HWID copiable, ne vaut pas preuve.
+- La clé de preuve Android Keystore n'est pas encore implémentée dans le code actuel. Après perte de cette clé, récupération serveur obligatoire avant rattachement d'une nouvelle clé. Le seul HWID ne donne jamais accès aux Go.
+- L'UID Firebase anonyme peut lui aussi changer après effacement des données. Le rattachement au compte antérieur attend le backend sécurisé ; aucune opération Go n'est activée.
