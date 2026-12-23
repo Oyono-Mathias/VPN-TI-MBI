@@ -281,3 +281,13 @@ Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tun
 
 ### Précision sur la signature Android
 ANDROID_ID est lié au contexte de signature de l'application, au profil Android et à l'appareil. Le test de réinstallation doit utiliser exactement le même fichier APK signé. Un autre APK signé avec un autre certificat peut produire un identifiant différent. Ne jamais présenter le test d'un ancien APK comme validation du nouveau.
+
+
+## Correction du test de version après run 66 — 23 décembre 2026
+- [x] Lire le log complet du job 66 et identifier le test fautif.
+- [x] Vérifier dans `lib/main.dart` que le libellé et la valeur de version sont deux widgets distincts.
+- [x] Conserver le test de version dans l'onglet Compte, en vérifiant séparément `Version application` et `0.7.1+8`.
+- [x] Augmenter la version de l'application à `0.7.1+8` pour distinguer le nouvel APK.
+- [ ] Confirmer que le nouveau workflow passe l'analyse et tous les tests.
+- [ ] Confirmer la compilation Release et la présence de l'artefact APK.
+- [ ] Installer le nouvel APK exact et vérifier version + HWID sur téléphone.

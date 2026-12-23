@@ -11,7 +11,7 @@ const _blue = Color(0xFF617DFF);
 const _muted = Color(0xFF9AABC0);
 const _green = Color(0xFF36D995);
 const _orange = Color(0xFFFFB454);
-const _appVersion = '0.7.0+7';
+const _appVersion = '0.7.1+8';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

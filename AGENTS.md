@@ -161,3 +161,10 @@ Un HWID peut être copié. Toute opération d'activation, de recharge ou d'accè
 - Test de non-repli ajouté : si Android ne fournit pas d'identifiant, le service échoue explicitement et ne fabrique aucune valeur aléatoire. Le test existant continue de rejeter le format `TMBI-`.
 - Rappel Android : `ANDROID_ID` dépend notamment de la signature de l'application. Réinstaller exactement le même APK signé sur le même profil Android doit conserver le contexte de signature. Des APK construits avec des certificats différents peuvent produire un autre ANDROID_ID; ne pas prétendre garantir l'identité entre certificats différents.
 - Aucun mot de passe, jeton, clé privée ou secret serveur ajouté. Aucun autre écran ou règle métier modifié.
+
+
+## 19. Vérifier les libellés et valeurs affichés dans les tests Flutter
+- Avant d'écrire une assertion de texte, inspecter le widget réel dans `lib/`.
+- Si une carte affiche un libellé et une valeur dans deux widgets distincts, vérifier chacun séparément avec son texte exact. Ne pas chercher une phrase fusionnée qui n'existe pas dans l'interface.
+- Ne pas retirer l'assertion : la corriger pour qu'elle vérifie précisément l'interface réelle.
+- Après une correction de test, conserver le test de bout en bout et toutes ses autres assertions.

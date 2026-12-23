@@ -268,3 +268,14 @@
 - Correction engagée dans le commit de cette étape : version `0.7.0+7`; affichage dans Compte/Profil et Réglages; tests pour le HWID unique sur les deux écrans; test explicite confirmant qu'une erreur Android ne déclenche aucun HWID aléatoire.
 - Aucun changement des autres fonctions. Aucun secret serveur ajouté.
 - La stabilité du HWID après réinstallation doit être retestée avec le nouvel APK exact et sa version affichée. La signature de l'APK fait partie du contexte Android ID; une signature différente peut donner un autre identifiant.
+
+
+## Diagnostic du run GitHub Actions n° 66 — assertion de version incorrecte — 23 décembre 2026
+- Commit testé : `73b4e7e8c41c55b0d992f76e7ebfbe74bf03914f`.
+- `flutter analyze` a réussi : `No issues found!`.
+- Tests : 7 réussis, 1 échoué. Aucun APK n'a été construit ni publié.
+- Première erreur exacte : `Expected: exactly one matching candidate / Actual: Found 0 widgets with text "Version 0.7.0+7"` dans `test/widget_test.dart:90`.
+- Cause vérifiée dans `lib/main.dart` : la carte Compte affiche le libellé `Version application` et la valeur de version dans deux widgets de texte séparés. Le test cherchait à tort une phrase fusionnée.
+- Correction ciblée : tester séparément le libellé et la valeur réellement affichés. Aucun test ni aucune assertion fonctionnelle n'est supprimé.
+- Version augmentée à `0.7.1+8` pour identifier sans ambiguïté le prochain APK de correction.
+- Le prochain run doit confirmer analyse, totalité des tests, APK Release et artefact avant tout téléchargement.
