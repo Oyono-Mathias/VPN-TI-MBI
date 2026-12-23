@@ -195,3 +195,11 @@ Ne pas confondre cette étape avec une activation VPN : aucun quota et aucun tun
 - Le diff du commit testé montre que `tester.ensureVisible` et `pumpAndSettle` avaient été retirés par erreur du helper `finishOnboarding`.
 - Correction : rétablir le défilement avant de cliquer sur « Terminer ». Les cinq tests et leurs assertions restent intacts.
 - La compilation APK a été ignorée; aucun APK du run 58.
+
+
+## Vérification run 59 — 22 décembre 2026
+- Cinq tests Flutter sur cinq réussis.
+- Analyse Flutter réussie.
+- Compilation APK Release réussie.
+- Publication de l'artefact `vpn-ti-mbi-test-apk` réussie (environ 24 Mo; expiration le 29 décembre 2026).
+- Étape suivante : installer cet APK sur le téléphone Android et vérifier le parcours User/HWID.

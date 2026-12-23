@@ -186,3 +186,11 @@
 - Cause vérifiée dans le diff du commit 52aaf91 : ce commit a supprimé par erreur `tester.ensureVisible(finishButton)` et `tester.pumpAndSettle()` ajoutés dans le commit précédent. Le test appuyait donc sur « Terminer » sans faire défiler la page jusqu'au bouton; l'onboarding restait ouvert. Java 21 n'est pas la cause.
 - Correction : restaurer le défilement du test avant le clic sur « Terminer ». Aucun test ni aucune assertion n'est supprimé ou affaibli.
 - Aucun APK ni artefact n'a été publié par le run 58.
+
+
+## Résultat du run 59 — 22 décembre 2026
+- Commit testé : `31e6ad806be142df0c7dd8feaa06c1ecd6b4162d`.
+- Résultat GitHub Actions : `success`.
+- Java 21, Firebase Android, dépendances, analyse Flutter, cinq tests Flutter, compilation APK Release et publication : toutes les étapes réussies.
+- Artefact confirmé : `vpn-ti-mbi-test-apk`, environ 24 Mo, disponible jusqu'au 29 décembre 2026.
+- L'APK est un APK de test; son succès de compilation ne remplace pas le test d'installation et de fonctionnement sur téléphone.
