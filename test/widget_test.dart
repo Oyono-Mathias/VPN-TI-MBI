@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart' show MaterialApp;
+import 'package:material_ui/material_ui.dart' show MaterialApp;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/widgets.dart' show SizedBox, ValueKey;
+import 'package:flutter/widgets.dart' show AnimatedContainer, SizedBox, ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 import 'package:vpn_ti_mbi/services/app_startup.dart';
@@ -145,7 +145,7 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.0+10'), findsOneWidget);
+    expect(find.text('0.9.1+11'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -154,7 +154,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.text('Version 0.9.0+10'), findsOneWidget);
+    expect(find.text('Version 0.9.1+11'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

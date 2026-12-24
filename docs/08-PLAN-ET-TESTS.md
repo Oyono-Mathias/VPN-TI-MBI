@@ -391,7 +391,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Empreintes SHA-1 et SHA-256 conformes au certificat permanent, confirmation du propriétaire.
 - [x] HWID définitif confirmé sur le téléphone de test.
 
-## Tests du parcours client — version 0.9.0+10
+## Tests du parcours client — version 0.9.1+11
 - [ ] Règles User avant bienvenue.
 - [ ] Quatre écrans, bouton Passer, quatre points et Suivant.
 - [ ] HWID visible seulement à partir de l'écran 2, Copier et Partager.
@@ -403,3 +403,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Profil local conservé après redémarrage.
 - [ ] APK signé avec certificat permanent et empreintes exactes.
 - [ ] Test physique écran par écran sur le téléphone du propriétaire.
+
+
+## Diagnostic run 75 et correction — 24 décembre 2026
+- [x] Lire le log complet du job 75.
+- [x] Identifier l'erreur bloquante : `Undefined name 'AnimatedContainer'` dans `test/widget_test.dart:67:24`.
+- [x] Corriger l'import manquant sans retirer l'assertion des quatre points.
+- [x] Remplacer l'import Flutter Material déprécié dans le test par `material_ui`.
+- [x] Corriger les remarques de style de l'analyseur.
+- [x] Augmenter la version APK de `0.9.0+10` à `0.9.1+11`.
+- [ ] Confirmer l'analyse, tous les tests, la compilation signée, les empreintes et l'artefact du nouveau run.

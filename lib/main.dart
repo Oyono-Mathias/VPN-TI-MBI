@@ -14,7 +14,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.0+10';
+const _appVersion = '0.9.1+11';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -68,8 +68,11 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
         _firebaseConnected = uid != null;
         _firebasePending = false;
       });
-      if (uid == null) _scheduleFirebaseRetry();
-      else _firebaseRetryTimer?.cancel();
+      if (uid == null) {
+        _scheduleFirebaseRetry();
+      } else {
+        _firebaseRetryTimer?.cancel();
+      }
     }).catchError((Object _) {
       if (!mounted || attempt != _firebaseAttempt) return;
       setState(() {
@@ -436,7 +439,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _shareHwid() async {
     await SharePlus.instance.share(ShareParams(
       title: 'Mon identifiant VPN TI MBI',
-      text: 'Bonjour, voici mon HWID VPN TI MBI :\n' + widget.hwid,
+      text: 'Bonjour, voici mon HWID VPN TI MBI :\n${widget.hwid}',
     ));
   }
 
@@ -486,7 +489,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               }),
             ),
             const SizedBox(height: 28),
-            Text('ÉTAPE ' + (_step + 1).toString() + ' SUR 4',
+            Text('ÉTAPE ${_step + 1} SUR 4',
                 style: const TextStyle(color: _blue, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
             const SizedBox(height: 10),
             Text(titles[_step], style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
@@ -602,7 +605,7 @@ class ActivationScreen extends StatelessWidget {
   Future<void> _share() async {
     await SharePlus.instance.share(ShareParams(
       title: 'Mon identifiant VPN TI MBI',
-      text: 'Bonjour, voici mon HWID VPN TI MBI :\n' + hwid,
+      text: 'Bonjour, voici mon HWID VPN TI MBI :\n$hwid',
     ));
   }
 

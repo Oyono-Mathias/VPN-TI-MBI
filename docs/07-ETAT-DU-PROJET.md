@@ -5,7 +5,7 @@
 ## FAIT
 - Test physique du premier APK signé run 74, version 0.8.0+9 : quatre lectures HWID identiques `TI-30E9-CFEC-D4CB-4FA7` (installation, effacement des données, désinstallation/réinstallation du même APK, deuxième effacement des données).
 - Signature permanente validée sur téléphone : empreintes SHA-1 et SHA-256 de l'APK conformes au certificat.
-- Parcours client UI version 0.9.0+10 codé : quatre écrans de bienvenue, activation, accueil et cinq onglets ; attente des tests GitHub Actions et du test physique de cette nouvelle version.
+- Parcours client UI version 0.9.1+11 codé : quatre écrans de bienvenue, activation, accueil et cinq onglets ; attente des tests GitHub Actions et du test physique de cette nouvelle version.
 - Architecture HWID validée.
 - Projet Firebase créé par le propriétaire : `vpn-ti-mbi-facf5`, numéro `819124874646`.
 - Application Android Firebase enregistrée avec le package exact `com.vpntimbi.vpn_ti_mbi`.
@@ -17,7 +17,7 @@
 - Les données de démonstration Revendeur/Admin et les faux quotas ne sont plus affichés dans le parcours User.
 
 ## EN COURS
-- Vérification GitHub Actions de l'interface 0.9.0+10 et test écran par écran sur le téléphone.
+- Vérification GitHub Actions de l'interface 0.9.1+11 et test écran par écran sur le téléphone.
 - Intégration dans GitHub et vérification par GitHub Actions : analyse, tests, génération APK.
 - Validation sur le téléphone : connexion Firebase anonyme et stabilité du HWID à vérifier.
 
@@ -401,8 +401,19 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Augmenter `version` dans `pubspec.yaml` pour chaque livraison, même pour une petite correction. Le numéro affiché dans l'application doit être identique.
 - Ne jamais publier deux APK différents sous la même version. Exemple : les runs 69 et 74 portaient tous deux `0.8.0+9` ; cette ambiguïté ne doit plus se reproduire.
 
-## Mission interface client — version candidate 0.9.0+10
+## Mission interface client — version candidate 0.9.1+11
 - Code prévu : quatre écrans de bienvenue, HWID sur l'écran 2, activation avec trois rendus, accueil avec cinq onglets et affichage honnête des données indisponibles.
 - Le HWID est lu avant Firebase ; Firebase est contrôlé en arrière-plan. Après 15 secondes, l'utilisateur garde l'accès au parcours avec un message et une action Réessayer ; une nouvelle tentative automatique est espacée de 30 secondes.
 - Le bouton VPN et le changement de serveur restent désactivés car le tunnel réel et son backend ne sont pas développés. Aucun Go n'est inventé.
 - Résultat CI et artefact : à confirmer après le run déclenché par le commit de cette mission.
+
+
+## Diagnostic du run GitHub Actions 75 — correction ciblée
+- Commit testé : `2a337a4f584d1185ce5056709987e609600b702e`.
+- Configuration Android, Firebase et dépendances : réussies.
+- Échec à `flutter analyze`, avant les tests et la compilation.
+- Première erreur bloquante exacte : `Undefined name 'AnimatedContainer'` dans `test/widget_test.dart:67:24`. Le test vérifiait les quatre points mais n'importait pas le widget utilisé dans cette assertion.
+- Corrections associées : importer `AnimatedContainer` depuis Flutter Widgets et `MaterialApp` depuis `material_ui` au lieu de l'ancien import Flutter déprécié. Corriger aussi les trois remarques de style signalées par l'analyseur (accolades et interpolation de chaînes).
+- Aucun test retiré ni affaibli. La vérification des quatre points est conservée.
+- Nouvelle version attribuée pour éviter de réutiliser un numéro : `0.9.1+11`.
+- Le run 75 n'a produit aucun APK ; les tests, la compilation et la publication ont été ignorés après l'échec de l'analyse.
