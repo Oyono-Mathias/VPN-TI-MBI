@@ -630,3 +630,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] 15 tests réussis, 1 test échoué sur un ancien libellé d'activation retiré du nouveau design.
 - [x] Assertion adaptée au nouveau libellé ; vérification positive du nouveau contrôle et négative de l'ancien texte.
 - [ ] Relancer l'ensemble des tests et la fabrication APK signée.
+
+
+## Diagnostic run 98 — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests réussis, 1 assertion de texte serveur devenue obsolète.
+- [x] Test ajusté pour vérifier exactement « Serveur · Auto ⚡ ».
+- [ ] Relancer les 16 tests et la fabrication APK signée.

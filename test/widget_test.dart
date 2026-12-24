@@ -174,7 +174,7 @@ void main() {
     expect(find.textContaining('backend'), findsNothing);
     expect(find.textContaining('quota'), findsNothing);
     expect(find.textContaining('tunnel'), findsNothing);
-    expect(find.text('Serveur · Auto'), findsOneWidget);
+    expect(find.text('Serveur · Auto ⚡'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text('Indisponible'), findsWidgets);
     expect(find.text('0 Go'), findsNothing);

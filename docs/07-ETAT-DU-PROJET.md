@@ -666,3 +666,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Première erreur exacte : `Expected: exactly one matching candidate; Actual: Found 0 widgets with text "En attente d’activation par ton revendeur"`, test/widget_test.dart:171.
 - [x] Correction ciblée : le test vérifie maintenant le nouveau libellé de commande « Glisser pour se connecter » et l'absence de l'ancien texte. Le test et ses contrôles sont conservés.
 - [ ] Relancer tous les tests, construire l'APK signé et confirmer les empreintes.
+
+
+## Diagnostic run 98 — libellé du serveur — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] Échec du test unique : le texte visible inclut maintenant l'icône éclair textuelle « Serveur · Auto ⚡ ».
+- [x] Première erreur exacte : `Expected: exactly one matching candidate; Actual: Found 0 widgets with text "Serveur · Auto"`, test/widget_test.dart:177.
+- [x] Assertion alignée sur le libellé réellement affiché, sans supprimer le contrôle du serveur Auto.
+- [ ] Relancer les tests complets, APK signé, empreintes et artefact.
