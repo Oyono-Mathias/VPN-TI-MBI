@@ -817,6 +817,8 @@ class UserHome extends StatefulWidget {
 
 class _UserHomeState extends State<UserHome> {
   int _tab = 0;
+  // Faux état interdit : reste false jusqu'au retour du vrai service VPN.
+  final bool _vpnConnected = false;
 
   @override
   Widget build(BuildContext context) {
