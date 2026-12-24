@@ -502,3 +502,9 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Correction du test : masquer le clavier puis vérifier le passage à l'activation.
 - Le bouton rond Connecter désactivé adopte aussi le violet principal et le texte blanc, comme les autres boutons principaux.
 - Aucun test retiré ni assoupli. Version maintenue `0.9.8+18` car aucun APK n'a été publié.
+
+
+## Diagnostic run 85 — appel de fermeture du clavier dans le test — 24/12/2026
+- Première erreur réelle dans `flutter analyze` : `This expression has a type of 'void' so its value can't be used` à `test/widget_test.dart:110:32` (`use_of_void_result`).
+- `tester.testTextInput.hide()` renvoie `void` ; l'appel ne doit pas être précédé de `await`.
+- Correction limitée au test, aucune assertion supprimée. Version toujours `0.9.8+18`, aucun APK produit par le run 85.

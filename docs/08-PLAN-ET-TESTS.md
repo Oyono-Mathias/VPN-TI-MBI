@@ -499,3 +499,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Le test ferme désormais le clavier avant de vérifier l'activation ; aucune assertion retirée.
 - [x] Le bouton Connecter désactivé respecte le violet principal `#6c5ce7` et le texte blanc.
 - [ ] Relancer les 16 tests, construire l'APK signé et vérifier les empreintes.
+
+
+## Correction du run 85 — 24/12/2026
+- [x] Cause de l'analyse rouge identifiée : `await` utilisé devant `tester.testTextInput.hide()`, méthode qui renvoie `void`.
+- [x] Retrait de `await` uniquement ; le test continue de fermer le clavier et de vérifier le nom obligatoire.
+- [ ] Relancer analyse et tests, construire l'APK signé et vérifier les empreintes.
