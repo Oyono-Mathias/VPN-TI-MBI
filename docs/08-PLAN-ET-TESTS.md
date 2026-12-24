@@ -550,3 +550,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Analyse bloquée uniquement par l'import Flutter `ListView` devenu inutilisé dans le test.
 - [x] Import nettoyé sans toucher aux tests.
 - [ ] Relancer l'ensemble de la chaîne.
+
+
+## Diagnostic run 91 — libellé du serveur — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] Assertion de test alignée sur le libellé exact « Serveur · Auto » ; aucune assertion retirée.
+- [ ] Relancer les tests et la fabrication signée.

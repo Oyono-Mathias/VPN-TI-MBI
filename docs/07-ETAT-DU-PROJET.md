@@ -557,3 +557,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Retirer uniquement le nom `ListView` de la liste d'import, devenu inutile après le passage de l'Accueil à un défilement unique.
 - [x] Aucun test ni contrôle modifié.
 - [ ] Relancer analyse, tous les tests, APK signé et vérification des empreintes.
+
+
+## Diagnostic du run 91 — libellé Serveur · Auto — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests réussis, 1 échoué ; aucun APK produit.
+- [x] Erreur exacte : `Expected: exactly one matching candidate / Found 0 widgets with text "Auto"` à `test/widget_test.dart:165`.
+- [x] La nouvelle maquette affiche le libellé complet « Serveur · Auto » dans un seul texte, contrairement à l'ancien widget qui séparait « Serveur » et « Auto ».
+- [x] Corriger l'assertion pour vérifier le libellé exact de la nouvelle maquette ; contrôle conservé.
+- [ ] Relancer les 16 tests, construire l'APK signé et vérifier les empreintes.
