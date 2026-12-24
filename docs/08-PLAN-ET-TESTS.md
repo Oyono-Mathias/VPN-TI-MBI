@@ -590,3 +590,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Vérifier que le menu actif reste violet plein, Telegram bleu, et titres en casse normale.
 - [ ] Analyse Flutter, tests complets, APK signé et empreintes à confirmer.
 - [ ] Test physique sur téléphone.
+
+
+## Diagnostic run 94 — analyse bloquée — 24/12/2026
+- [x] Erreur identifiée dans le log : paramètre facultatif key inutilisé dans le constructeur privé de la carte métrique.
+- [x] Retrait du paramètre non utilisé, sans supprimer ni affaiblir les tests.
+- [x] Version conservée à 0.9.11+21.
+- [ ] Relancer l'analyse, les tests complets et la fabrication APK signée.

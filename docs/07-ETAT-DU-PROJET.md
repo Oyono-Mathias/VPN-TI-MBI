@@ -612,3 +612,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Version 0.9.11+21 attribuée ; versions 0.9.9+19 et 0.9.10+20 non réutilisées.
 - [x] Aucun changement volontaire à la signature, au HWID, à Firebase ou aux données existantes.
 - [ ] Résultat du run CI, empreintes et artefact à confirmer.
+
+
+## Diagnostic du run 94 — paramètre key inutilisé — 24/12/2026
+- [x] Lire le log complet du job 159463543593.
+- [x] Première erreur exacte : "A value for optional parameter 'key' isn't ever given" dans lib/main.dart:1144:94.
+- [x] Cause : le constructeur privé des cartes métriques avait reçu un paramètre key facultatif, mais aucune carte ne lui transmettait de clé.
+- [x] Correction ciblée : retirer ce paramètre inutilisé. Aucun widget, test ou comportement retiré.
+- [x] Version conservée à 0.9.11+21, car aucun APK n'a été publié par le run 94.
+- [ ] Relancer analyse, tests, APK signé, empreintes et artefact.
