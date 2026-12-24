@@ -359,3 +359,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Conserver les quatre contrôles de présence des secrets.
 - [x] Nettoyer uniquement les espaces et retours à la ligne accidentels, puis comparer strictement l'alias.
 - [ ] Relancer analyse, tous les tests, compilation signée, vérification SHA-1/SHA-256 et publication.
+
+## Correction run 72 — alias Android — 24 décembre 2026
+
+- [x] Lire le log complet du run 72.
+- [x] Confirmer que le secret alias est présent mais sa valeur ne correspond pas à l'alias communiqué.
+- [x] Garder le contrôle de présence des quatre secrets.
+- [x] Utiliser l'alias public confirmé `vpn-ti-mbi-release` comme constante de configuration ; ne pas le traiter comme un mot de passe.
+- [ ] Confirmer compilation, lecture des deux empreintes depuis l'APK, puis publication.

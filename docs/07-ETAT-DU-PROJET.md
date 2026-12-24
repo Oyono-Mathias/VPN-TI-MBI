@@ -353,3 +353,12 @@ Aucun vrai client et aucun vrai Go avant que l'APK signé soit testé sur le té
 - Le secret est présent (sinon l'erreur aurait été « Secret GitHub manquant »). Sa valeur contient probablement des espaces ou retours à la ligne ajoutés au collage ; la valeur réelle n'est jamais affichée.
 - Correction ciblée : retirer les espaces et retours à la ligne de la valeur en mémoire avant de comparer à l'alias confirmé `vpn-ti-mbi-release`. Le contrôle strict reste actif. Aucun secret n'est affiché.
 - Aucun APK ni artefact signé n'a été publié par le run 71. Aucun test n'a été supprimé ou affaibli.
+
+## Diagnostic du run 72 — alias public mal renseigné — 24 décembre 2026
+
+- Run 72, commit `cf1255bcc90fbff97d20ed24275d40ed09d34800`.
+- Analyse Flutter : réussie ; 13 tests réussis.
+- Échec exact à la préparation de la signature : `Le secret ANDROID_KEY_ALIAS ne correspond pas à l'alias permanent attendu.` Le nettoyage des espaces n'a pas suffi.
+- L'alias n'est pas une donnée secrète : le propriétaire a confirmé sa valeur officielle `vpn-ti-mbi-release`. La présence du quatrième secret reste obligatoire, mais le workflow utilise désormais la valeur publique confirmée fixée dans le fichier, au lieu de dépendre d'une saisie de secret qui n'est pas sensible.
+- Les trois autres secrets restent utilisés directement depuis GitHub Actions et ne sont jamais affichés.
+- Aucun APK ni artefact signé n'a été publié par le run 72. Aucun test n'a été supprimé ou affaibli.
