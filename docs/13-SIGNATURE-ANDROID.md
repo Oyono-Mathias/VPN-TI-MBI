@@ -73,3 +73,13 @@ Le 24 décembre 2026, le workflow a construit et vérifié l'APK Release `0.8.0+
 - Après un deuxième effacement des données : `TI-30E9-CFEC-D4CB-4FA7`.
 - Les quatre valeurs sont identiques. Le propriétaire confirme que SHA-1 et SHA-256 lues sur l'APK correspondent au certificat permanent.
 - Ce HWID est le premier identifiant définitif confirmé sur le téléphone de test. Il ne doit pas être remplacé par un UUID ou une valeur aléatoire.
+
+
+## Vérification de signature — run 81 — 24 décembre 2026
+- APK : version `0.9.6+16`, artefact `17753735140`.
+- SHA-1 lue sur l'APK : `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3`.
+- SHA-256 lue sur l'APK : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+- Le workflow a comparé les deux empreintes à celles du certificat permanent ; résultat réussi.
+- Run : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51548791783
+- Artefact : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51548791783/artifacts/17753735140
+- La prochaine version attribuée pour la livraison après mise à jour des documents est `0.9.7+17`.

@@ -391,7 +391,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Empreintes SHA-1 et SHA-256 conformes au certificat permanent, confirmation du propriétaire.
 - [x] HWID définitif confirmé sur le téléphone de test.
 
-## Tests du parcours client — version 0.9.6+16
+## Tests du parcours client — version 0.9.7+17
 - [ ] Règles User avant bienvenue.
 - [ ] Quatre écrans, bouton Passer, quatre points et Suivant.
 - [ ] HWID visible seulement à partir de l'écran 2, Copier et Partager.
@@ -411,7 +411,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Corriger l'import manquant sans retirer l'assertion des quatre points.
 - [x] Remplacer l'import Flutter Material déprécié dans le test par `material_ui`.
 - [x] Corriger les remarques de style de l'analyseur.
-- [x] Augmenter la version APK de `0.9.0+10` à `0.9.6+16`.
+- [x] Augmenter la version APK de `0.9.0+10` à `0.9.7+17`.
 - [ ] Confirmer l'analyse, tous les tests, la compilation signée, les empreintes et l'artefact du nouveau run.
 
 
@@ -422,7 +422,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Déplacer le bouton principal dans la barre fixe inférieure de l'écran Activation.
 - [x] Corriger la séquence du test hors ligne pour contrôler le HWID sur l'écran 2 avant d'avancer à l'écran 3.
 - [x] Conserver les assertions et les parcours testés.
-- [x] Attribuer une nouvelle version : `0.9.6+16`.
+- [x] Attribuer une nouvelle version : `0.9.7+17`.
 - [ ] Confirmer tous les tests, l'APK signé, les empreintes et l'artefact du nouveau run.
 
 
@@ -431,7 +431,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Lire le log complet du job 77.
 - [x] Première erreur : le test cherchait « Indisponible » avant que la carte Débit située plus bas soit construite par la liste déroulante.
 - [x] Ajouter le défilement du test jusqu'à la première valeur sans retirer l'assertion.
-- [x] Version APK augmentée à `0.9.6+16`.
+- [x] Version APK augmentée à `0.9.7+17`.
 - [ ] Confirmer tous les tests, compilation signée, empreintes et artefact du prochain run.
 
 
@@ -441,7 +441,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Erreur exacte : `Bad state: No element` avec le sélecteur `Scrollable.first`.
 - [x] Remplacer ce sélecteur par un glissement direct sur le premier `ListView` de l'accueil.
 - [x] Conserver la vérification des valeurs de débit/traffic sans retirer d'assertion.
-- [x] Version APK augmentée à `0.9.6+16`.
+- [x] Version APK augmentée à `0.9.7+17`.
 - [ ] Confirmer tests complets, APK signé, empreintes et artefact du prochain run.
 
 
@@ -450,7 +450,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Lire le log complet du job 79.
 - [x] Erreur exacte : l'assertion attendait encore `0.9.2+12` dans le tableau de bord.
 - [x] Mettre l'assertion à jour sans modifier les contrôles fonctionnels.
-- [x] Attribuer une nouvelle version APK `0.9.6+16`.
+- [x] Attribuer une nouvelle version APK `0.9.7+17`.
 - [ ] Confirmer tous les tests, compilation signée, empreintes et artefact du prochain run.
 
 
@@ -459,5 +459,16 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Lire le log complet du job 80.
 - [x] Erreur exacte : le test cherchait `Version 0.9.5+15` alors que l'écran affiche `Version 0.9.5+15 • Phase 1`.
 - [x] Ajuster l'assertion pour vérifier la présence du numéro dans le libellé complet.
-- [x] Nouvelle version APK : `0.9.6+16`.
+- [x] Nouvelle version APK : `0.9.7+17`.
 - [ ] Confirmer tous les tests, compilation signée, empreintes et artefact du prochain run.
+
+
+## Résultat CI run 81 — 24 décembre 2026
+- [x] Analyse Flutter : `No issues found!`.
+- [x] 16 tests passés.
+- [x] APK Release construit (50,3 Mo).
+- [x] APK signé avec le certificat permanent.
+- [x] SHA-1 vérifiée : `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3`.
+- [x] SHA-256 vérifiée : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+- [x] Artefact publié : `17753735140`.
+- [ ] Test physique écran par écran de la nouvelle version sur le téléphone.
