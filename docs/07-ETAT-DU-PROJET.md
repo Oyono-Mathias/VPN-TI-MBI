@@ -674,3 +674,19 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Première erreur exacte : `Expected: exactly one matching candidate; Actual: Found 0 widgets with text "Serveur · Auto"`, test/widget_test.dart:177.
 - [x] Assertion alignée sur le libellé réellement affiché, sans supprimer le contrôle du serveur Auto.
 - [ ] Relancer les tests complets, APK signé, empreintes et artefact.
+
+
+## Livraison confirmée — run 99 — 24/12/2026
+- [x] Run 99 terminé avec succès sur le commit 6b40cd95fadd9b48656e12dce29c6cdbb586c516.
+- [x] Version publiée : 0.9.12+22.
+- [x] Analyse Flutter : `No issues found!`.
+- [x] Tests Flutter : 16 réussis.
+- [x] APK Release construit : 50,6 Mo.
+- [x] Signature permanente vérifiée sur l'APK.
+- [x] SHA-1 : 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3.
+- [x] SHA-256 : BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16.
+- [x] Artefact signé : `vpn-ti-mbi-signed-apk`, ID 17786177666, 24 223 975 octets, expiration 31/12/2026.
+- Téléchargement : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51630273691/artifacts/17786177666
+- Run : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51630273691
+- [x] Les échecs précédents ont été corrigés de façon ciblée ; aucun test supprimé, désactivé ou affaibli.
+- [ ] Test physique de la version 0.9.12+22 sur téléphone.

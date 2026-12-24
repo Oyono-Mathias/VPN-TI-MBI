@@ -637,3 +637,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] 15 tests réussis, 1 assertion de texte serveur devenue obsolète.
 - [x] Test ajusté pour vérifier exactement « Serveur · Auto ⚡ ».
 - [ ] Relancer les 16 tests et la fabrication APK signée.
+
+
+## Livraison confirmée — run 99 — 24/12/2026
+- [x] Analyse Flutter sans erreur.
+- [x] Tests : 16/16 réussis.
+- [x] APK Release signé construit.
+- [x] Empreintes du certificat permanent vérifiées.
+- [x] Artefact signé publié : 17786177666.
+- [x] Aucun test supprimé, désactivé ou affaibli pendant les corrections.
+- [ ] Test physique de la nouvelle maquette sur téléphone.

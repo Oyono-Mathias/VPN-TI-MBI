@@ -211,3 +211,12 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Sans moteur VPN ni mesures réseau : afficher « Non protégé », « En attente » et « Indisponible » selon les données réelles. Ne jamais dessiner de courbe ni afficher un débit inventé.
 - Le bouton reste visuel et inactif tant que la connexion VPN réelle n'est pas implémentée.
 - Implémentation visuelle : version 0.9.12+22. Aucun changement à la signature, au HWID ou à Firebase.
+
+
+## Livraison maquette Accueil — run 99 — 24/12/2026
+- Version 0.9.12+22 construite et signée.
+- Analyse Flutter réussie et 16 tests réussis.
+- Signature permanente vérifiée ; HWID et Firebase inchangés.
+- Le visuel actuellement livré représente l'état « Non protégé ». Le vert « Protégé » reste réservé à une connexion réelle.
+- Aucune mesure, courbe, consommation ou quantité de Go n'est inventée.
+- Test physique de l'affichage sur téléphone encore nécessaire.
