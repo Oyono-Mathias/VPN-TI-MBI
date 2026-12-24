@@ -203,3 +203,12 @@ La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`
 - Les noms techniques peuvent rester dans les journaux internes de développement et la documentation technique, pas dans les écrans User.
 - Le bouton « Passer » n'est pas autorisé dans le parcours client : le nom doit être saisi avant « Commencer ».
 - Les boutons d'action principaux utilisent le violet `#6c5ce7` et un texte blanc.
+
+
+## 24. Maquette Accueil validée — 24/12/2026
+- Appliquer la maquette Accueil validée dans `docs/12-PARCOURS-CLIENT.md` et respecter son identité visuelle originale.
+- Une seule source de vérité pour le solde Go restant ; ne jamais afficher deux valeurs différentes.
+- N'afficher aucune mesure ou courbe fictive. En absence de données réelles : Reçu/Envoyé/Durée/Débit = « Indisponible », Go restant = « En attente ».
+- L'état En attente est le seul état réel tant que le service d'activation n'existe pas. Ne jamais activer le contrôle de connexion par simple interaction locale.
+- Conserver HWID, session Firebase et certificat de signature ; aucun secret dans le dépôt.
+- Version APK de cette étape : 0.9.9+19. Toute prochaine livraison doit encore augmenter version et numéro de build.

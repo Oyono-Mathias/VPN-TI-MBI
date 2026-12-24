@@ -143,3 +143,20 @@ Chaque modification de code doit être livrée avec les tests et la documentatio
 - Actions principales fixées en bas de l'écran Bienvenue ; espaces réduits, notamment dans Compte.
 - Connexion VPN, débit et consommation restent indisponibles tant qu'ils ne sont pas réellement implémentés. Aucun faux Go ou débit.
 - Signature permanente et HWID inchangés.
+
+
+## Maquette Accueil validée par le propriétaire — 24/12/2026
+Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d68f. Design original VPN TI MBI, sans logo, couleurs copiées ni éclair électrique de MX2RAY.
+- En-tête : avatar rond avec première lettre du nom, nom du client, badge vert « Go restant » et cloche.
+- Ligne d'état : point et libellé à gauche ; badge « Serveur · Auto » à droite.
+- Grand contrôle arrondi dégradé violet/bleu : « Glisser pour connecter » / « Glisser pour déconnecter », pastille verte avec icône power. Tant que le compte est en attente, il est bloqué et affiche « En attente d’activation par ton revendeur ».
+- Grille 2x2 : Reçu, Envoyé, Durée, Go restant. La carte Go restant comporte un cercle de progression et « Sur … Go ».
+- Règle de cohérence : la valeur Go restant est calculée une seule fois depuis la même donnée et affichée identiquement dans l'en-tête et la carte. Pas de valeur chiffrée tant qu'aucun solde réel n'est fourni ; afficher « En attente » aux deux endroits.
+- Carte Débit avec deux séries prévues Reçu/Envoyé et badge En direct uniquement lorsque les mesures sont réellement reçues. Sans mesures, afficher « Indisponible » et ne pas dessiner de courbes fictives.
+- Carte « Rejoignez notre communauté » (ne pas inventer d'adresse Telegram).
+- Trois accès rapides : Partager mon HWID, Recharger mes Go, Aide.
+- Barre de navigation inférieure flottante et arrondie : Accueil, Compte, Partage, Logs, Réglages ; Accueil sélectionné en violet.
+- États : En attente orange (seul état réel à ce jour), Non connecté gris et Protégé vert (futurs états, uniquement après preuve réelle).
+- Aucun mot technique côté client : Firebase, backend, quota, tunnel et serveur sécurisé interdits.
+- Sans serveur réel : Reçu, Envoyé, Durée et Débit = « Indisponible » ; Go restant = « En attente ». Aucun faux chiffre, Go, durée, débit ou courbe.
+- Version de cette réalisation : 0.9.9+19. HWID, Firebase et signature permanente inchangés.

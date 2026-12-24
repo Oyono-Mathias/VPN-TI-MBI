@@ -508,3 +508,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Première erreur réelle dans `flutter analyze` : `This expression has a type of 'void' so its value can't be used` à `test/widget_test.dart:110:32` (`use_of_void_result`).
 - `tester.testTextInput.hide()` renvoie `void` ; l'appel ne doit pas être précédé de `await`.
 - Correction limitée au test, aucune assertion supprimée. Version toujours `0.9.8+18`, aucun APK produit par le run 85.
+
+
+## Maquette Accueil validée et implémentée — 24/12/2026
+- Maquette Accueil approuvée par le propriétaire le 24/12/2026 : avatar avec initiale et nom, badge Go restant, cloche, état et Serveur · Auto, grand bouton violet/bleu, quatre cartes, carte Débit, communauté, trois accès rapides et navigation flottante à cinq onglets.
+- Palette originale : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d68f. Aucun logo ni éclair de MX2RAY copié.
+- Règle Go : une seule valeur « Go restant » doit être partagée entre l'en-tête et la carte ; actuellement les deux affichent « En attente » car aucun stock client réel n'est disponible.
+- Sans mesure réelle : Reçu, Envoyé, Durée et Débit affichent « Indisponible ». Aucun graphique ne dessine de courbe inventée ; légendes Reçu/Envoyé visibles en attendant les mesures.
+- État réel actuel : En attente (orange). « Non connecté » et « Protégé » restent des états futurs non activés. Le contrôle Glisser pour connecter reste bloqué avec un message simple.
+- Actions sans service relié : Recharger désactivé ; Telegram signalé « Bientôt » sans URL inventée ; Partager mon HWID utilise la valeur réelle du téléphone ; Aide affiche une consigne simple.
+- Nouvelle version attribuée : 0.9.9+19 (après 0.9.8+18). HWID, Firebase et signature Android permanente non modifiés.
+- Prochaine vérification : analyse, tests, APK Release signé, empreintes puis test physique.

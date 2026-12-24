@@ -146,8 +146,18 @@ void main() {
 
   testWidgets('les cinq onglets montrent des données honnêtes sans faux Go', (tester) async {
     await enterHome(tester);
-    expect(find.text('Connecter'), findsOneWidget);
-    expect(find.text('En attente d’activation par ton revendeur.'), findsOneWidget);
+    expect(find.text('Connecter'), findsNothing);
+    expect(find.text('Glisser pour connecter'), findsOneWidget);
+    expect(find.text('Go restant · En attente'), findsOneWidget);
+    expect(find.text('En attente'), findsWidgets);
+    expect(find.text('Reçu'), findsWidgets);
+    expect(find.text('Envoyé'), findsWidgets);
+    expect(find.text('Durée'), findsOneWidget);
+    expect(find.text('Rejoignez notre communauté'), findsOneWidget);
+    expect(find.text('Partager mon HWID'), findsOneWidget);
+    expect(find.text('Recharger mes Go'), findsOneWidget);
+    expect(find.text('Aide'), findsOneWidget);
+    expect(find.text('En attente d’activation par ton revendeur'), findsOneWidget);
     expect(find.textContaining('Firebase'), findsNothing);
     expect(find.textContaining('backend'), findsNothing);
     expect(find.textContaining('quota'), findsNothing);
@@ -165,7 +175,7 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.8+18'), findsOneWidget);
+    expect(find.text('0.9.9+19'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -174,7 +184,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.8+18'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.9+19'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

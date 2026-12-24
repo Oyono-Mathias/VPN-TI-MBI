@@ -505,3 +505,18 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Cause de l'analyse rouge identifiée : `await` utilisé devant `tester.testTextInput.hide()`, méthode qui renvoie `void`.
 - [x] Retrait de `await` uniquement ; le test continue de fermer le clavier et de vérifier le nom obligatoire.
 - [ ] Relancer analyse et tests, construire l'APK signé et vérifier les empreintes.
+
+
+## Maquette Accueil — version 0.9.9+19 — 24/12/2026
+- [x] En-tête avec initiale, nom, notification et valeur Go restant unique.
+- [x] Ligne d'état En attente et Serveur · Auto.
+- [x] Grand contrôle visuel Glisser pour connecter, bloqué tant que le revendeur n'a pas activé le compte.
+- [x] Quatre cartes Reçu, Envoyé, Durée et Go restant.
+- [x] Valeurs sans données réelles : Indisponible / En attente, sans chiffre inventé.
+- [x] Carte Débit avec légendes Reçu/Envoyé et emplacement du graphique ; aucune courbe fictive.
+- [x] Carte communauté sans URL Telegram inventée.
+- [x] Accès rapide Partager mon HWID, Recharger mes Go (désactivé), Aide.
+- [x] Navigation inférieure flottante à cinq onglets, Accueil sélectionné en violet.
+- [ ] Analyse Flutter et totalité des tests.
+- [ ] APK signé, empreintes vérifiées et artefact publié.
+- [ ] Test physique de la nouvelle version.
