@@ -598,3 +598,17 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Logo Telegram bleu dessiné en vecteur ; suppression du mot « Bientôt ». Aucun lien Telegram inventé.
 - [ ] Résultat du run CI et validation physique à compléter.
 - Version unique prévue : 0.9.10+20 (0.9.9+19 est déjà publiée au run 92).
+
+
+## Finition complémentaire Accueil — version 0.9.11+21 — 24/12/2026
+- [x] Badge du haut corrigé : texte simple « En attente », couleur orange cohérente avec l'état réel.
+- [x] Retrait de « Go restant · En attente » dans le badge supérieur ; la carte Go restant garde uniquement « En attente » tant qu'aucun solde réel n'existe.
+- [x] Cartes Reçu, Envoyé, Durée et Go restant rendues moins hautes avec une grille plus large, contenu centré et espacements réduits.
+- [x] Icônes des cartes agrandies dans leurs carrés colorés ; « Indisponible » agrandi et centré.
+- [x] Menu actif violet plein, icône et texte blancs : conservé et vérifié dans le code.
+- [x] Icône Telegram bleue, sans « Bientôt » : conservée.
+- [x] Titres « Débit » et « Accès rapide » en casse normale : conservés.
+- [x] Tests mis à jour pour vérifier le badge simple et l'absence de l'ancien texte.
+- [x] Version 0.9.11+21 attribuée ; versions 0.9.9+19 et 0.9.10+20 non réutilisées.
+- [x] Aucun changement volontaire à la signature, au HWID, à Firebase ou aux données existantes.
+- [ ] Résultat du run CI, empreintes et artefact à confirmer.

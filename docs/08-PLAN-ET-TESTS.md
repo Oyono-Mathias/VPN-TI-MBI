@@ -580,3 +580,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Icône Telegram vectorielle bleue, sans faux lien.
 - [x] Tests ajoutés pour absence de « Sur En attente », absence de « Bientôt », titres et version.
 - [ ] Analyse, tests, APK signé et empreintes à confirmer par le run CI.
+
+
+## Finition complémentaire Accueil — 0.9.11+21
+- [x] Vérifier que le badge supérieur affiche « En attente » seul et en orange.
+- [x] Vérifier l'absence de « Go restant · En attente ».
+- [x] Vérifier que la carte Go restant conserve « En attente » sans chiffre ou pourcentage inventé.
+- [x] Vérifier le format compact des quatre cartes, le centrage et la taille de « Indisponible ».
+- [x] Vérifier que le menu actif reste violet plein, Telegram bleu, et titres en casse normale.
+- [ ] Analyse Flutter, tests complets, APK signé et empreintes à confirmer.
+- [ ] Test physique sur téléphone.

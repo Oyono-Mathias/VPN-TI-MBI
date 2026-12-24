@@ -14,7 +14,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.10+20';
+const _appVersion = '0.9.11+21';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -910,9 +910,11 @@ Widget _page(List<Widget> children) => ListView(
           const SizedBox(width: 11),
           Expanded(child: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900))),
-          Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(color: _green.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)),
-            child: const Text('Go restant · En attente', style: TextStyle(color: _green, fontSize: 10, fontWeight: FontWeight.w900))),
+          Container(
+            key: const ValueKey('homeBalanceBadge'),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(color: _orange.withValues(alpha: .13), borderRadius: BorderRadius.circular(20)),
+            child: const Text('En attente', style: TextStyle(color: _orange, fontSize: 10, fontWeight: FontWeight.w900))),
           IconButton(tooltip: 'Notifications',
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Aucune notification pour le moment.'))),
             icon: const Icon(Icons.notifications_none_rounded, color: _muted)),
@@ -945,7 +947,7 @@ Widget _page(List<Widget> children) => ListView(
           ])),
         const SizedBox(height: 15),
         GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 11, mainAxisSpacing: 11, childAspectRatio: 1.58,
+          crossAxisSpacing: 11, mainAxisSpacing: 11, childAspectRatio: 1.82,
           children: const [
             _HomeMetricCard(label: 'Reçu', value: 'Indisponible', icon: Icons.south_west_rounded),
             _HomeMetricCard(label: 'Envoyé', value: 'Indisponible', icon: Icons.north_east_rounded),
@@ -1139,7 +1141,7 @@ Widget _accountTab() => _page([
 
 
 class _HomeMetricCard extends StatelessWidget {
-  const _HomeMetricCard({required this.label, required this.value, required this.icon});
+  const _HomeMetricCard({required this.label, required this.value, required this.icon, super.key});
   final String label;
   final String value;
   final IconData icon;
@@ -1160,18 +1162,18 @@ class _HomeMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
     decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF30385F))),
     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Container(width: 36, height: 36,
+      Container(width: 38, height: 38,
         decoration: BoxDecoration(color: _iconBackground, borderRadius: BorderRadius.circular(11)),
-        child: Icon(icon, color: _iconColor, size: 23)),
-      const SizedBox(height: 6),
+        child: Icon(icon, color: _iconColor, size: 25)),
+      const SizedBox(height: 4),
       Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
         style: const TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 3),
+      const SizedBox(height: 2),
       Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white, fontSize: value == 'Indisponible' ? 14 : 13, fontWeight: FontWeight.w900)),
+        style: TextStyle(color: Colors.white, fontSize: value == 'Indisponible' ? 16 : 14, fontWeight: FontWeight.w900)),
     ]),
   );
 }

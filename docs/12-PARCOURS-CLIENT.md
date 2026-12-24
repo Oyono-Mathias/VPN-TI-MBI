@@ -181,3 +181,11 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Titres « Débit » et « Accès rapide » en casse normale.
 - Communauté : symbole Telegram bleu en vecteur, sans mention « Bientôt » ni adresse inventée.
 - Version corrigée : 0.9.10+20, car 0.9.9+19 a déjà été publiée au run 92.
+
+
+## Ajustement visuel complémentaire — 24/12/2026 — version 0.9.11+21
+- Badge supérieur : afficher « En attente » seul, en orange. Ne pas répéter « Go restant » dans ce badge.
+- Carte Go restant : afficher seulement « En attente » en l'absence de solde réel. N'afficher « Sur X Go » que si le total réel est disponible.
+- Les quatre cartes sont compactes, leur contenu centré ; les icônes sont grandes dans des carrés colorés et « Indisponible » est la valeur principale bien visible.
+- La barre de navigation reste flottante ; onglet sélectionné violet plein #6c5ce7, icône et texte blancs.
+- Telegram reste représenté par une icône bleue ; aucun lien ni disponibilité fictifs.
