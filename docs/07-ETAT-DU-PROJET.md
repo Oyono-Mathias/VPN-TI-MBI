@@ -704,3 +704,9 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Deux avertissements : ancien partage HWID d’Accueil et ancien composant `_QuickAction` devenus inutilisés.
 - [x] Correction ciblée : ajout de l’import `url_launcher`, retrait du seul ancien partage d’Accueil remplacé par les nouveaux raccourcis, retrait du composant visuel inutilisé. Les autres fonctions de partage restent présentes.
 - [ ] Relancer analyse, tests, APK signé et vérification de signature.
+
+
+## Diagnostic run 102 — dépendance Android — 24/12/2026
+- [x] Première erreur : le code importe url_launcher mais pubspec.yaml ne déclarait pas la dépendance ; version affichée restait 0.9.12+22.
+- [x] Correction : ajout de url_launcher ^6.3.2 et passage à 0.9.13+23.
+- [ ] Relancer analyse, tests, APK signé et empreintes.

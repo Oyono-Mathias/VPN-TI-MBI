@@ -659,3 +659,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Analyse : import url_launcher manquant ; anciens éléments _shareHomeHwid et _QuickAction inutilisés.
 - [x] Correction des références sans toucher aux autres fonctions de partage ni retirer de tests.
 - [ ] Relancer analyse complète et les 16 tests existants.
+
+
+## Diagnostic run 102 — dépendance Android — 24/12/2026
+- [x] Erreur identifiée : url_launcher absent de pubspec.yaml.
+- [x] Dépendance ajoutée ; version APK fixée à 0.9.13+23.
+- [ ] Vérifier la chaîne complète et les tests existants.
