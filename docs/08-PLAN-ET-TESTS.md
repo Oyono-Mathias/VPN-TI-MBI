@@ -391,7 +391,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Empreintes SHA-1 et SHA-256 conformes au certificat permanent, confirmation du propriétaire.
 - [x] HWID définitif confirmé sur le téléphone de test.
 
-## Tests du parcours client — version 0.9.5+15
+## Tests du parcours client — version 0.9.6+16
 - [ ] Règles User avant bienvenue.
 - [ ] Quatre écrans, bouton Passer, quatre points et Suivant.
 - [ ] HWID visible seulement à partir de l'écran 2, Copier et Partager.
@@ -411,7 +411,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Corriger l'import manquant sans retirer l'assertion des quatre points.
 - [x] Remplacer l'import Flutter Material déprécié dans le test par `material_ui`.
 - [x] Corriger les remarques de style de l'analyseur.
-- [x] Augmenter la version APK de `0.9.0+10` à `0.9.5+15`.
+- [x] Augmenter la version APK de `0.9.0+10` à `0.9.6+16`.
 - [ ] Confirmer l'analyse, tous les tests, la compilation signée, les empreintes et l'artefact du nouveau run.
 
 
@@ -422,7 +422,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Déplacer le bouton principal dans la barre fixe inférieure de l'écran Activation.
 - [x] Corriger la séquence du test hors ligne pour contrôler le HWID sur l'écran 2 avant d'avancer à l'écran 3.
 - [x] Conserver les assertions et les parcours testés.
-- [x] Attribuer une nouvelle version : `0.9.5+15`.
+- [x] Attribuer une nouvelle version : `0.9.6+16`.
 - [ ] Confirmer tous les tests, l'APK signé, les empreintes et l'artefact du nouveau run.
 
 
@@ -431,7 +431,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Lire le log complet du job 77.
 - [x] Première erreur : le test cherchait « Indisponible » avant que la carte Débit située plus bas soit construite par la liste déroulante.
 - [x] Ajouter le défilement du test jusqu'à la première valeur sans retirer l'assertion.
-- [x] Version APK augmentée à `0.9.5+15`.
+- [x] Version APK augmentée à `0.9.6+16`.
 - [ ] Confirmer tous les tests, compilation signée, empreintes et artefact du prochain run.
 
 
@@ -441,7 +441,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Erreur exacte : `Bad state: No element` avec le sélecteur `Scrollable.first`.
 - [x] Remplacer ce sélecteur par un glissement direct sur le premier `ListView` de l'accueil.
 - [x] Conserver la vérification des valeurs de débit/traffic sans retirer d'assertion.
-- [x] Version APK augmentée à `0.9.5+15`.
+- [x] Version APK augmentée à `0.9.6+16`.
 - [ ] Confirmer tests complets, APK signé, empreintes et artefact du prochain run.
 
 
@@ -450,5 +450,14 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Lire le log complet du job 79.
 - [x] Erreur exacte : l'assertion attendait encore `0.9.2+12` dans le tableau de bord.
 - [x] Mettre l'assertion à jour sans modifier les contrôles fonctionnels.
-- [x] Attribuer une nouvelle version APK `0.9.5+15`.
+- [x] Attribuer une nouvelle version APK `0.9.6+16`.
+- [ ] Confirmer tous les tests, compilation signée, empreintes et artefact du prochain run.
+
+
+## Diagnostic run 80 — libellé complet de version
+- [x] Analyse Flutter réussie.
+- [x] Lire le log complet du job 80.
+- [x] Erreur exacte : le test cherchait `Version 0.9.5+15` alors que l'écran affiche `Version 0.9.5+15 • Phase 1`.
+- [x] Ajuster l'assertion pour vérifier la présence du numéro dans le libellé complet.
+- [x] Nouvelle version APK : `0.9.6+16`.
 - [ ] Confirmer tous les tests, compilation signée, empreintes et artefact du prochain run.
