@@ -621,3 +621,19 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Correction ciblée : retirer ce paramètre inutilisé. Aucun widget, test ou comportement retiré.
 - [x] Version conservée à 0.9.11+21, car aucun APK n'a été publié par le run 94.
 - [ ] Relancer analyse, tests, APK signé, empreintes et artefact.
+
+
+## Livraison confirmée — run 95 — 24/12/2026
+- [x] Run 95 terminé avec succès sur le commit 7e68b00eb62d3e8b90f97ded38209b89c5346778.
+- [x] Version publiée : 0.9.11+21. Les versions 0.9.9+19 et 0.9.10+20 n'ont pas été réutilisées.
+- [x] Analyse Flutter : `No issues found!`.
+- [x] Tests Flutter : 16 réussis.
+- [x] APK Release construit : 50,6 Mo.
+- [x] Signature permanente vérifiée cryptographiquement sur l'APK.
+- [x] SHA-1 : 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3.
+- [x] SHA-256 : BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16.
+- [x] Artefact signé : `vpn-ti-mbi-signed-apk`, ID 17771266697, 24 223 390 octets, expiration 31/12/2026.
+- Téléchargement : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51593448359/artifacts/17771266697
+- Run : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51593448359
+- [x] Correction du run 94 : retrait du paramètre facultatif `super.key` inutilisé dans `_HomeMetricCard`. Aucun test supprimé ou affaibli.
+- [ ] Test physique de la version 0.9.11+21 sur téléphone.

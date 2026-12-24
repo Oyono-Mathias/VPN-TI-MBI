@@ -597,3 +597,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Retrait du paramètre non utilisé, sans supprimer ni affaiblir les tests.
 - [x] Version conservée à 0.9.11+21.
 - [ ] Relancer l'analyse, les tests complets et la fabrication APK signée.
+
+
+## Livraison et validation CI — run 95 — 24/12/2026
+- [x] Analyse Flutter : aucune erreur ni avertissement.
+- [x] Tests : 16/16 réussis.
+- [x] APK Release signé construit.
+- [x] Empreintes SHA-1 et SHA-256 conformes au certificat permanent.
+- [x] Artefact publié : 17771266697.
+- [x] Correction ciblée de l'erreur run 94 ; aucun test supprimé, désactivé ou affaibli.
+- [ ] Test physique sur le téléphone de la version 0.9.11+21.

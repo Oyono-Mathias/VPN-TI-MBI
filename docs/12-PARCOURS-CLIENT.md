@@ -189,3 +189,13 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Les quatre cartes sont compactes, leur contenu centré ; les icônes sont grandes dans des carrés colorés et « Indisponible » est la valeur principale bien visible.
 - La barre de navigation reste flottante ; onglet sélectionné violet plein #6c5ce7, icône et texte blancs.
 - Telegram reste représenté par une icône bleue ; aucun lien ni disponibilité fictifs.
+
+
+## Livraison CI de la finition — 24/12/2026
+- Version 0.9.11+21 construite et signée au run 95.
+- Analyse Flutter sans erreur ; 16 tests réussis.
+- Signature permanente vérifiée ; empreintes consignées dans docs/07-ETAT-DU-PROJET.md.
+- L'état Go restant sans solde réel est « En attente » seul, dans le badge supérieur et la carte.
+- Le badge d'attente est orange ; les mesures restent « Indisponible » sans données réelles.
+- La correction de l'analyse du run 94 n'a supprimé aucun test.
+- Test physique de cette version encore nécessaire.
