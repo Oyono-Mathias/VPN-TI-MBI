@@ -5,7 +5,7 @@
 ## FAIT
 - Test physique du premier APK signé run 74, version 0.8.0+9 : quatre lectures HWID identiques `TI-30E9-CFEC-D4CB-4FA7` (installation, effacement des données, désinstallation/réinstallation du même APK, deuxième effacement des données).
 - Signature permanente validée sur téléphone : empreintes SHA-1 et SHA-256 de l'APK conformes au certificat.
-- Parcours client UI version 0.9.3+13 codé : quatre écrans de bienvenue, activation, accueil et cinq onglets ; attente des tests GitHub Actions et du test physique de cette nouvelle version.
+- Parcours client UI version 0.9.4+14 codé : quatre écrans de bienvenue, activation, accueil et cinq onglets ; attente des tests GitHub Actions et du test physique de cette nouvelle version.
 - Architecture HWID validée.
 - Projet Firebase créé par le propriétaire : `vpn-ti-mbi-facf5`, numéro `819124874646`.
 - Application Android Firebase enregistrée avec le package exact `com.vpntimbi.vpn_ti_mbi`.
@@ -17,7 +17,7 @@
 - Les données de démonstration Revendeur/Admin et les faux quotas ne sont plus affichés dans le parcours User.
 
 ## EN COURS
-- Vérification GitHub Actions de l'interface 0.9.3+13 et test écran par écran sur le téléphone.
+- Vérification GitHub Actions de l'interface 0.9.4+14 et test écran par écran sur le téléphone.
 - Intégration dans GitHub et vérification par GitHub Actions : analyse, tests, génération APK.
 - Validation sur le téléphone : connexion Firebase anonyme et stabilité du HWID à vérifier.
 
@@ -401,7 +401,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Augmenter `version` dans `pubspec.yaml` pour chaque livraison, même pour une petite correction. Le numéro affiché dans l'application doit être identique.
 - Ne jamais publier deux APK différents sous la même version. Exemple : les runs 69 et 74 portaient tous deux `0.8.0+9` ; cette ambiguïté ne doit plus se reproduire.
 
-## Mission interface client — version candidate 0.9.3+13
+## Mission interface client — version candidate 0.9.4+14
 - Code prévu : quatre écrans de bienvenue, HWID sur l'écran 2, activation avec trois rendus, accueil avec cinq onglets et affichage honnête des données indisponibles.
 - Le HWID est lu avant Firebase ; Firebase est contrôlé en arrière-plan. Après 15 secondes, l'utilisateur garde l'accès au parcours avec un message et une action Réessayer ; une nouvelle tentative automatique est espacée de 30 secondes.
 - Le bouton VPN et le changement de serveur restent désactivés car le tunnel réel et son backend ne sont pas développés. Aucun Go n'est inventé.
@@ -415,7 +415,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Première erreur bloquante exacte : `Undefined name 'AnimatedContainer'` dans `test/widget_test.dart:67:24`. Le test vérifiait les quatre points mais n'importait pas le widget utilisé dans cette assertion.
 - Corrections associées : importer `AnimatedContainer` depuis Flutter Widgets et `MaterialApp` depuis `material_ui` au lieu de l'ancien import Flutter déprécié. Corriger aussi les trois remarques de style signalées par l'analyseur (accolades et interpolation de chaînes).
 - Aucun test retiré ni affaibli. La vérification des quatre points est conservée.
-- Nouvelle version attribuée pour éviter de réutiliser un numéro : `0.9.3+13`.
+- Nouvelle version attribuée pour éviter de réutiliser un numéro : `0.9.4+14`.
 - Le run 75 n'a produit aucun APK ; les tests, la compilation et la publication ont été ignorés après l'échec de l'analyse.
 
 
@@ -426,7 +426,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Cause : le bouton principal était le dernier élément d'une liste déroulante. Sur la hauteur de test, Flutter ne construisait pas encore cet élément. Il fallait faire défiler pour le voir ; l'action principale ne devait pas être cachée ainsi.
 - Correction : placer « Aller à l’accueil » dans une barre fixe en bas de l'écran Activation. Le bloc d'aide et le bouton Réessayer restent défilables.
 - Deuxième correction du test hors ligne : vérifier le HWID sur l'écran 2, puis passer à l'écran 3. L'ancienne séquence avançait deux fois avant de chercher le HWID.
-- Aucun test supprimé ni affaibli. La nouvelle version est `0.9.3+13`, différente des APK précédents.
+- Aucun test supprimé ni affaibli. La nouvelle version est `0.9.4+14`, différente des APK précédents.
 
 
 ## Diagnostic du run GitHub Actions 77 — dernier contrôle du tableau Accueil
@@ -435,4 +435,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Première erreur exacte : `Expected: at least one matching candidate / Actual: Found 0 widgets with text "Indisponible"` dans `test/widget_test.dart:138`.
 - Cause : la carte Débit est plus bas dans la liste Accueil ; le test cherchait sa valeur avant de faire défiler l'écran. L'interface est bien défilable et les cartes sont conservées.
 - Correction : faire défiler le contenu Accueil jusqu'à la première valeur « Indisponible » avant de vérifier les trois mesures. L'assertion est conservée.
-- Nouvelle version attribuée : `0.9.3+13`. Aucun APK n'a été publié par le run 77.
+- Nouvelle version attribuée : `0.9.4+14`. Aucun APK n'a été publié par le run 77.
+
+
+## Diagnostic du run GitHub Actions 78 — défilement du tableau Accueil
+- `flutter analyze` : réussi.
+- Tests : 15 réussis, 1 échoué. Aucun APK produit.
+- Première erreur exacte : `Bad state: No element` dans `WidgetController.scrollUntilVisible`, au test `test/widget_test.dart:138`.
+- Cause : le sélecteur `find.byType(Scrollable).first` ne trouvait pas d'élément dans l'arbre de test, avant même le défilement.
+- Correction : cibler directement le premier `ListView` de l'accueil et effectuer un glissement vertical, puis conserver l'assertion des mesures « Indisponible ».
+- Nouvelle version attribuée : `0.9.4+14`.
