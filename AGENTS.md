@@ -196,3 +196,10 @@ La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`
 - Si Firebase ne répond pas : conserver le HWID, afficher un message clair, permettre de continuer et proposer Réessayer.
 - Ne jamais inventer un état actif, un quota, un débit, une durée ou une connexion VPN. Tant que le backend n'est pas relié, l'état réel reste En attente et le bouton Connecter est désactivé.
 - Les vues actif/suspendu ne peuvent être utilisées en production qu'après réception d'un état authentifié du backend.
+
+
+## 23. Langage visible côté client
+- Ne jamais afficher au client les termes Firebase, backend, quota, tunnel, VLESS, REALITY ou serveur sécurisé. Utiliser des phrases simples qui décrivent ce que le client doit faire.
+- Les noms techniques peuvent rester dans les journaux internes de développement et la documentation technique, pas dans les écrans User.
+- Le bouton « Passer » n'est pas autorisé dans le parcours client : le nom doit être saisi avant « Commencer ».
+- Les boutons d'action principaux utilisent le violet `#6c5ce7` et un texte blanc.

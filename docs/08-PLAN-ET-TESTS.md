@@ -41,7 +41,11 @@
 - [ ] Les règles User apparaissent avant l'onboarding.
 - [ ] L'onboarding affiche le HWID et les actions Copier/Partager.
 - [ ] Les quatre étapes s'enchaînent dans le bon ordre.
-- [ ] Le nom est obligatoire et le code promo facultatif.
+- [x] Le nom est obligatoire et le code promo facultatif.
+- [x] Le bouton « Passer » est absent ; le nom ne peut pas être contourné.
+- [x] Les textes visibles sont simples, sans Firebase, backend, quota ni tunnel.
+- [x] Les boutons principaux sont violets `#6c5ce7` avec texte blanc.
+- [x] Version inédite attribuée : `0.9.8+18` après `0.9.7+17`.
 - [ ] Après l'onboarding, les cinq onglets sont accessibles.
 - [ ] L'accueil affiche 0 Go et activation en attente.
 - [ ] Aucun bouton Connecter ni faux quota n'est affiché.
@@ -472,3 +476,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] SHA-256 vérifiée : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
 - [x] Artefact publié : `17753735140`.
 - [ ] Test physique écran par écran de la nouvelle version sur le téléphone.
+
+
+## Validation physique et retouches demandées — 24/12/2026
+- [x] Parcours 0.9.7+17 validé sur téléphone : HWID stable, activation En attente correcte, accueil direct après réouverture.
+- [x] Session anonyme Firebase confirmée sur le téléphone.
+- [x] Corrections de textes client, boutons violets, retrait de Passer, nom obligatoire et compactage codés dans `0.9.8+18`.
+- [ ] Analyse Flutter, tests automatisés, APK Release signé et empreintes vérifiées pour `0.9.8+18`.
+- [ ] Test physique de `0.9.8+18` après publication.

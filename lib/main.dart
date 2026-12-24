@@ -14,7 +14,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.7+17';
+const _appVersion = '0.9.8+18';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -114,6 +114,14 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
           brightness: Brightness.dark,
           scaffoldBackgroundColor: _navy,
           colorScheme: ColorScheme.fromSeed(seedColor: _purple, brightness: Brightness.dark),
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+              backgroundColor: _purple,
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: _purple.withValues(alpha: .48),
+              disabledForegroundColor: Colors.white,
+            ),
+          ),
         ),
         home: FutureBuilder<String>(
           future: _hwidFuture,
@@ -335,7 +343,7 @@ class RulesScreen extends StatelessWidget {
               const SizedBox(height: 14),
               const _Notice(
                 text:
-                    'Pour le moment, ton acceptation est conservée sur ce téléphone. Son enregistrement sur le serveur sera ajouté avec le backend.',
+                    'Ton accord est conservé sur ce téléphone pour le moment.',
                 color: _orange,
               ),
               const SizedBox(height: 18),
@@ -454,24 +462,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     const descriptions = [
       'Ton téléphone reçoit un numéro unique appelé HWID. Ce numéro permet à ton revendeur de retrouver ton compte.',
       'Copie ton HWID et envoie-le à ton revendeur pour charger tes Go.',
-      'Ta connexion passera par un tunnel protégé VLESS/REALITY. La configuration sera vérifiée avant toute connexion.',
+      'Ta connexion sera protégée. Elle sera disponible après activation de ton compte.',
       'Indique ton nom. Le code promo est facultatif.',
     ];
 
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
           children: [
             Row(
               children: [
                 const Icon(Icons.shield_rounded, color: _blue, size: 32),
                 const SizedBox(width: 9),
                 const Expanded(child: Text('VPN TI MBI', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
-                TextButton(onPressed: _saving ? null : () => _goTo(3), child: const Text('Passer')),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 14),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List<Widget>.generate(4, (index) {
@@ -488,14 +495,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 );
               }),
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 18),
             Text('ÉTAPE ${_step + 1} SUR 4',
                 style: const TextStyle(color: _blue, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
             const SizedBox(height: 10),
             Text(titles[_step], style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
             const SizedBox(height: 10),
             Text(descriptions[_step], style: const TextStyle(color: _muted, height: 1.55, fontSize: 14)),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
             if (_step == 0)
               const _FeatureCard(
                 icon: Icons.fingerprint_rounded,
@@ -516,8 +523,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             if (_step == 2)
               const _FeatureCard(
                 icon: Icons.lock_rounded,
-                title: 'VLESS / REALITY',
-                detail: 'Le serveur préparera une configuration sécurisée. L’application la vérifiera. Aucune clé secrète du serveur ne sera affichée ici.',
+                title: 'Connexion protégée',
+                detail: 'Ta connexion sera protégée pour mieux préserver tes échanges.',
               ),
             if (_step == 3) ...[
               TextField(
@@ -536,21 +543,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 12),
               const _Notice(
-                text: 'Le code d’un ami, vous recevez tous les deux un bonus. Le bonus sera vérifié par le serveur ; cette application ne crée aucun Go.',
+                text: 'Le code d’un ami, vous recevez tous les deux un bonus. Ton code sera vérifié avant tout bonus.',
                 color: _orange,
               ),
             ],
-            const SizedBox(height: 24),
-            SizedBox(
-              height: 54,
+          ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
+          child: Row(children: [
+            if (_step > 0) ...[
+              TextButton(onPressed: _saving ? null : () => _goTo(_step - 1), child: const Text('Retour')),
+              const SizedBox(width: 8),
+            ],
+            Expanded(child: SizedBox(
+              height: 52,
               child: FilledButton(
                 onPressed: _saving || (_step == 3 && _nameController.text.trim().isEmpty) ? null : _next,
                 child: Text(_step == 3 ? 'Commencer' : 'Suivant', style: const TextStyle(fontWeight: FontWeight.w900)),
               ),
-            ),
-            if (_step > 0)
-              Center(child: TextButton(onPressed: _saving ? null : () => _goTo(_step - 1), child: const Text('Retour'))),
-          ],
+            )),
+          ]),
         ),
       ),
     );
@@ -587,7 +602,7 @@ class ActivationScreen extends StatelessWidget {
       };
   String get _statusMessage => switch (status) {
         ActivationStatus.pending => 'Ton revendeur n’a pas encore chargé tes Go.',
-        ActivationStatus.active => 'Ton compte est actif. Les droits VPN restent contrôlés par le serveur.',
+        ActivationStatus.active => 'Ton compte est actif. Tu peux utiliser ton accès selon les Go disponibles et sa date de validité.',
         ActivationStatus.suspended => 'Ton compte est suspendu. Contacte ton revendeur pour obtenir de l’aide.',
       };
   IconData get _statusIcon => switch (status) {
@@ -646,7 +661,7 @@ class ActivationScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _Notice(
                   text: firebaseConnected
-                      ? 'La session Firebase est ouverte. La validation du revendeur et le chargement des Go ne sont pas encore reliés au serveur.'
+                      ? 'Ton compte est prêt. Envoie ton HWID à ton revendeur pour recevoir tes Go.'
                       : firebasePending
                           ? 'Vérification Internet en cours. Tu peux continuer ; ton HWID reste disponible.'
                           : 'Le service ne répond pas pour le moment. Ton HWID reste disponible et tu peux réessayer.',
@@ -667,7 +682,7 @@ class ActivationScreen extends StatelessWidget {
               const SizedBox(height: 18),
               if (onRetry != null) OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: const Text('Réessayer')),
               const SizedBox(height: 12),
-              const Text('Le tunnel VPN reste désactivé tant que le serveur sécurisé ne confirme pas ton compte et ton quota.',
+              const Text('La connexion sera disponible après activation par ton revendeur.',
                   textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 11, height: 1.4)),
             ],
           ),
@@ -861,7 +876,7 @@ class _UserHomeState extends State<UserHome> {
       );
 
 Widget _page(List<Widget> children) => ListView(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
         children: children,
       );
 
@@ -873,7 +888,7 @@ Widget _page(List<Widget> children) => ListView(
           SizedBox(height: 10),
           Text('Activation en attente', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
           SizedBox(height: 7),
-          Text('Ton revendeur doit encore activer ton compte. Le serveur sécurisé n’est pas encore relié à cette version.',
+          Text('Ton revendeur doit encore activer ton compte.',
               textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5, fontSize: 12)),
         ])),
         const SizedBox(height: 18),
@@ -892,7 +907,7 @@ Widget _page(List<Widget> children) => ListView(
             ),
           ),
           const SizedBox(height: 8),
-          const Text('Connexion indisponible : activation serveur requise.',
+          const Text('En attente d’activation par ton revendeur.',
               textAlign: TextAlign.center, style: TextStyle(color: _orange, fontSize: 11)),
         ])),
         const SizedBox(height: 18),
@@ -967,8 +982,8 @@ Widget _accountTab() => _page([
         _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
         const SizedBox(height: 12),
         widget.firebaseConnected
-            ? const _Notice(text: 'Session Firebase anonyme ouverte. Aucun e-mail ni mot de passe n’est demandé au User.', color: _green)
-            : const _Notice(text: 'Aucune session Firebase active. Le profil affiché est conservé localement sur ce téléphone.', color: _orange),
+            ? const _Notice(text: 'Ton compte est prêt. Pas besoin d’e-mail ni de mot de passe.', color: _green)
+            : const _Notice(text: 'Ton profil est conservé sur ce téléphone. Vérifie ta connexion Internet puis réessaie.', color: _orange),
       ]);
 
   Widget _shareTab() => _page([
@@ -976,7 +991,7 @@ Widget _accountTab() => _page([
         const SizedBox(height: 18),
         const _Notice(
           text:
-              'Le partage HTTP (44355) et SOCKS (10808) sera activé après le développement et les tests du vrai tunnel VPN. Aucun proxy n’est démarré dans cette version.',
+              'Le partage de connexion sera disponible après les prochaines mises à jour.',
           color: _orange,
         ),
       ]);
@@ -984,8 +999,8 @@ Widget _accountTab() => _page([
   Widget _logsTab() => _page([
         _header('Événements de l’application'),
         const SizedBox(height: 18),
-        _logLine(widget.firebaseConnected ? 'Session Firebase anonyme ouverte' : 'Mode hors ligne', widget.firebaseConnected ? 'Identité User créée par Firebase Authentication.' : 'Firebase n’a pas répondu ; aucun compte serveur n’est ouvert.'),
-        _logLine('HWID local prêt', 'Identifiant calculé par Android depuis son identifiant système, puis haché.'),
+        _logLine(widget.firebaseConnected ? 'Compte prêt' : 'Connexion Internet indisponible', widget.firebaseConnected ? 'Ton compte est prêt sur ce téléphone.' : 'Ton profil reste disponible sur ce téléphone.'),
+        _logLine('Identifiant prêt', 'Ton identifiant personnel est disponible.'),
         _logLine('Activation en attente', 'Aucune attribution de Go ni connexion VPN.'),
       ]);
 
@@ -1002,15 +1017,13 @@ Widget _accountTab() => _page([
               Text('Version $_appVersion • Phase 1',
                   style: TextStyle(color: _muted, fontSize: 11)),
               SizedBox(height: 10),
-              Text('Projet Firebase : vpn-ti-mbi-facf5',
-                  style: TextStyle(color: _muted, fontSize: 10)),
             ],
           ),
         ),
         const SizedBox(height: 12),
         const _Notice(
           text:
-              'Cette version ne contient pas encore le tunnel Xray, le comptage des Go ni les panneaux Revendeur/Admin connectés.',
+              'La connexion VPN et le suivi de ta consommation seront disponibles après les prochaines mises à jour.',
           color: _orange,
         ),
       ]);

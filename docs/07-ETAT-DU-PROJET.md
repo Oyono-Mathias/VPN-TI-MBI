@@ -5,7 +5,8 @@
 ## FAIT
 - Test physique du premier APK signé run 74, version 0.8.0+9 : quatre lectures HWID identiques `TI-30E9-CFEC-D4CB-4FA7` (installation, effacement des données, désinstallation/réinstallation du même APK, deuxième effacement des données).
 - Signature permanente validée sur téléphone : empreintes SHA-1 et SHA-256 de l'APK conformes au certificat.
-- Parcours client UI version 0.9.7+17 codé : quatre écrans de bienvenue, activation, accueil et cinq onglets ; attente des tests GitHub Actions et du test physique de cette nouvelle version.
+- Parcours client version 0.9.7+17 testé et validé physiquement le 24/12/2026 : HWID stable, activation « En attente » correcte, accueil direct après réouverture.
+- Session anonyme Firebase confirmée fonctionnelle sur le téléphone de test ; aucun e-mail ni mot de passe demandé au client.
 - Architecture HWID validée.
 - Projet Firebase créé par le propriétaire : `vpn-ti-mbi-facf5`, numéro `819124874646`.
 - Application Android Firebase enregistrée avec le package exact `com.vpntimbi.vpn_ti_mbi`.
@@ -475,3 +476,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - SHA-256 du certificat lu dans l'APK : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
 - Les deux empreintes correspondent au certificat permanent. Artefact : `17753735140`, `vpn-ti-mbi-signed-apk`, expire le 31/12/2026.
 - L'artefact du run 81 a été construit avec `0.9.6+16`. Pour que la livraison finale issue du commit de documentation ait elle aussi une version inédite, le numéro suivant est `0.9.7+17`.
+
+
+## Corrections d'interface demandées après validation physique — 24/12/2026
+- Nouvelle version attribuée : `0.9.8+18` (la version `0.9.7+17` ne sera jamais réutilisée).
+- Textes client simplifiés : compte prêt, envoi du HWID au revendeur et attente d'activation.
+- Retrait des termes Firebase, backend, quota et tunnel dans les textes visibles au client ; retrait de l'identifiant de projet Firebase dans Réglages.
+- Boutons principaux violet `#6c5ce7`, texte blanc.
+- Bouton « Passer » supprimé ; le nom reste obligatoire avant « Commencer ».
+- Boutons d'action du parcours fixés en bas ; marges des pages compactées, notamment Compte.
+- HWID, démarrage Firebase, stockage local, signature et données existantes conservés. Aucun Go, débit ou trafic fictif ajouté.
+- Test physique de la version corrigée à effectuer après publication de l'APK signé.

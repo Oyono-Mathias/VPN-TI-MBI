@@ -58,10 +58,10 @@ void main() {
     expect(find.text('J’accepte'), findsOneWidget);
   });
 
-  testWidgets('les quatre écrans ont Passer, les quatre points et Suivant', (tester) async {
+  testWidgets('les quatre écrans ont quatre points et Suivant, sans Passer', (tester) async {
     await reachOnboarding(tester);
     expect(find.text('Bienvenue sur VPN TI MBI'), findsOneWidget);
-    expect(find.text('Passer'), findsOneWidget);
+    expect(find.text('Passer'), findsNothing);
     expect(find.text('Suivant'), findsOneWidget);
     expect(find.text('ÉTAPE 1 SUR 4'), findsOneWidget);
     expect(find.byType(AnimatedContainer), findsNWidgets(4));
@@ -78,7 +78,9 @@ void main() {
     await tester.tap(find.text('Suivant'));
     await tester.pumpAndSettle();
     expect(find.text('Connexion protégée'), findsOneWidget);
-    expect(find.text('VLESS / REALITY'), findsOneWidget);
+    expect(find.text('Connexion protégée'), findsOneWidget);
+    expect(find.textContaining('tunnel'), findsNothing);
+    expect(find.textContaining('VLESS'), findsNothing);
 
     await tester.tap(find.text('Suivant'));
     await tester.pumpAndSettle();
@@ -90,14 +92,23 @@ void main() {
     expect(find.text('mot de passe'), findsNothing);
   });
 
-  testWidgets('Passer conduit directement au quatrième écran', (tester) async {
+  testWidgets('le nom est obligatoire sur le quatrième écran et aucun bouton Passer ne permet de le contourner', (tester) async {
     await reachOnboarding(tester);
-    await tester.tap(find.text('Passer'));
-    await tester.pumpAndSettle();
+    expect(find.text('Passer'), findsNothing);
+    for (var step = 0; step < 3; step++) {
+      await tester.tap(find.text('Suivant'));
+      await tester.pumpAndSettle();
+    }
     expect(find.text('Ton nom'), findsOneWidget);
     expect(find.text('Votre nom'), findsOneWidget);
-    expect(find.text('TI-1234-ABCD-5678-EF90'), findsNothing);
     expect(find.text('Commencer'), findsOneWidget);
+    await tester.tap(find.text('Commencer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activation de ton compte'), findsNothing);
+    await tester.enterText(find.byKey(const ValueKey('clientNameField')), 'Mathias');
+    await tester.tap(find.text('Commencer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activation de ton compte'), findsOneWidget);
   });
 
   testWidgets('l’activation affiche HWID, aide et état en attente', (tester) async {
@@ -133,7 +144,11 @@ void main() {
   testWidgets('les cinq onglets montrent des données honnêtes sans faux Go', (tester) async {
     await enterHome(tester);
     expect(find.text('Connecter'), findsOneWidget);
-    expect(find.text('Connexion indisponible : activation serveur requise.'), findsOneWidget);
+    expect(find.text('En attente d’activation par ton revendeur.'), findsOneWidget);
+    expect(find.textContaining('Firebase'), findsNothing);
+    expect(find.textContaining('backend'), findsNothing);
+    expect(find.textContaining('quota'), findsNothing);
+    expect(find.textContaining('tunnel'), findsNothing);
     expect(find.text('Auto'), findsOneWidget);
     await tester.drag(find.byType(ListView).first, const Offset(0, -600));
     await tester.pumpAndSettle();
@@ -147,7 +162,7 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.7+17'), findsOneWidget);
+    expect(find.text('0.9.8+18'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -156,7 +171,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.7+17'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.8+18'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

@@ -1,6 +1,6 @@
 # Parcours client VPN TI MBI
 
-> Spécification à appliquer après validation sur téléphone de la correction du démarrage Firebase et de la stabilité HWID. Ce document décrit le résultat attendu ; il ne signifie pas que les écrans sont déjà développés.
+> Parcours client implémenté en version 0.9.7+17 et validé physiquement sur téléphone le 24/12/2026. Les retouches suivantes s'appliquent à la version 0.9.8+18.
 
 ## 1. Identité visuelle
 
@@ -16,10 +16,10 @@
 ## 2. Bienvenue : quatre écrans
 
 Règles communes :
-- Bouton « Passer » en haut à droite.
+- Aucun bouton « Passer » : le client suit les quatre étapes dans l'ordre.
 - Quatre petits points en bas, l'étape courante mise en évidence.
 - Grand bouton « Suivant ».
-- Navigation simple, possibilité de passer l'introduction.
+- Navigation simple avec « Suivant » et « Retour ».
 - Aucun e-mail et aucun mot de passe demandé au client.
 
 ### Écran 1 — Bienvenue sur VPN TI MBI
@@ -52,7 +52,7 @@ Règles communes :
 - Bouton « Commencer ».
 - Le nom et le code promo sont demandés uniquement sur cet écran, jamais au début.
 - Aucun e-mail et aucun mot de passe pour le client.
-- Le bonus promo n'est appliqué que par le backend après validation des règles métier ; ne jamais créditer les Go depuis le téléphone.
+- Le code promo est vérifié avant tout bonus ; l'application ne crédite jamais de Go.
 
 ## 3. Écran Activation de ton compte
 
@@ -126,3 +126,20 @@ Chaque modification de code doit être livrée avec les tests et la documentatio
 - Le démarrage lit d'abord le HWID local. Firebase est contrôlé en arrière-plan ; après 15 secondes, l'utilisateur garde l'accès au parcours avec un message et une action Réessayer.
 - L'accueil affiche le serveur Auto et les cartes Débit, Trafic et Durée. Les valeurs non mesurées portent « Indisponible » ; le bouton Connecter et le changement de serveur restent désactivés tant que le vrai tunnel n'est pas développé.
 - Palette appliquée : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d68f. Aucun logo ni élément MX2RAY copié.
+
+
+## Résultat du test physique — 24/12/2026
+- Version testée : `0.9.7+17`.
+- HWID affiché stable après installation, effacement des données, désinstallation/réinstallation et réouverture.
+- Écran Activation : état « En attente » correct.
+- Après fermeture et réouverture, l'application arrive directement à l'Accueil.
+- Session anonyme Firebase confirmée fonctionnelle. Le client n'utilise ni e-mail ni mot de passe.
+
+## Retouches de la version 0.9.8+18
+- Textes simples : « Ton compte est prêt. Envoie ton HWID à ton revendeur pour recevoir tes Go. », « Ton compte est prêt. Pas besoin d'e-mail ni de mot de passe. », « Ton revendeur doit encore activer ton compte. » et « En attente d'activation par ton revendeur. »
+- Aucun libellé Firebase, backend, tunnel, quota ou serveur sécurisé dans l'interface client.
+- Boutons principaux violet `#6c5ce7` avec texte blanc.
+- Pas de bouton Passer. Nom obligatoire, code promo facultatif.
+- Actions principales fixées en bas de l'écran Bienvenue ; espaces réduits, notamment dans Compte.
+- Connexion VPN, débit et consommation restent indisponibles tant qu'ils ne sont pas réellement implémentés. Aucun faux Go ou débit.
+- Signature permanente et HWID inchangés.
