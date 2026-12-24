@@ -107,6 +107,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Activation de ton compte'), findsNothing);
     await tester.enterText(find.byKey(const ValueKey('clientNameField')), 'Mathias');
+    await tester.testTextInput.hide();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Commencer'));
     await tester.pumpAndSettle();
     expect(find.text('Activation de ton compte'), findsOneWidget);

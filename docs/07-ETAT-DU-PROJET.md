@@ -494,3 +494,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Les tests ont échoué parce que le titre « Connexion protégée » était présent deux fois à l'écran 3 : comme titre de l'étape et comme titre de la carte.
 - Correction ciblée : le titre de la carte devient « Protection de ta connexion » ; le titre de l'étape reste « Connexion protégée ».
 - Aucun test supprimé ou affaibli. La version reste `0.9.8+18` car le run 83 n'a produit aucun APK.
+
+
+## Diagnostic run 84 — bouton d'action après saisie du nom — 24/12/2026
+- Analyse Flutter réussie et 15 tests sur 16 réussis.
+- Le test du nom obligatoire saisissait le nom puis tapait le bouton alors que le clavier virtuel était encore ouvert dans le test. Le parcours réel n'a pas révélé d'erreur ; le test doit fermer le clavier avant de toucher le bouton fixe en bas.
+- Correction du test : masquer le clavier puis vérifier le passage à l'activation.
+- Le bouton rond Connecter désactivé adopte aussi le violet principal et le texte blanc, comme les autres boutons principaux.
+- Aucun test retiré ni assoupli. Version maintenue `0.9.8+18` car aucun APK n'a été publié.

@@ -491,3 +491,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Cause des tests rouges identifiée : doublon du texte « Connexion protégée » entre le titre de l'étape et la carte.
 - [x] Libellé de la carte distingué en « Protection de ta connexion » ; assertion dédiée conservée.
 - [ ] Relancer tous les tests, construire l'APK signé et vérifier les empreintes.
+
+
+## Correction du run 84 — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests sur 16 réussis ; le dernier test a laissé le clavier virtuel ouvert avant d'appuyer sur le bouton fixe « Commencer ».
+- [x] Le test ferme désormais le clavier avant de vérifier l'activation ; aucune assertion retirée.
+- [x] Le bouton Connecter désactivé respecte le violet principal `#6c5ce7` et le texte blanc.
+- [ ] Relancer les 16 tests, construire l'APK signé et vérifier les empreintes.

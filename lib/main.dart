@@ -898,7 +898,11 @@ Widget _page(List<Widget> children) => ListView(
             height: 154,
             child: FilledButton(
               onPressed: null,
-              style: FilledButton.styleFrom(shape: const CircleBorder(), disabledBackgroundColor: const Color(0xFF34305F)),
+              style: FilledButton.styleFrom(
+                shape: const CircleBorder(),
+                disabledBackgroundColor: _purple,
+                disabledForegroundColor: Colors.white,
+              ),
               child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.power_settings_new_rounded, size: 42),
                 SizedBox(height: 7),
