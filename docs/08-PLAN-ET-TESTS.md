@@ -544,3 +544,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Accueil converti en défilement vertical unique ; grille 2x2 conservée.
 - [x] Vérification de la carte communauté conservée, sans dépendre d'un geste artificiel.
 - [ ] Relancer tous les tests et confirmer l'APK signé.
+
+
+## Diagnostic run 90 — import inutilisé — 24/12/2026
+- [x] Analyse bloquée uniquement par l'import Flutter `ListView` devenu inutilisé dans le test.
+- [x] Import nettoyé sans toucher aux tests.
+- [ ] Relancer l'ensemble de la chaîne.

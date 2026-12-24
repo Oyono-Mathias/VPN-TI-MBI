@@ -549,3 +549,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Correction de l'interface : Accueil utilise maintenant un seul défilement vertical autour de sa colonne de contenu. La grille interne reste ajustée à son contenu et non défilable.
 - [x] Correction du test : il vérifie les cartes de l'Accueil sans geste artificiel de défilement. Les assertions sont conservées.
 - [ ] Relancer les tests, construire l'APK signé et vérifier les empreintes.
+
+
+## Diagnostic du run 90 — import de test inutilisé — 24/12/2026
+- [x] Lire le log complet du job.
+- [x] Première erreur exacte : `warning • The name ListView is shown, but isn't used` dans `test/widget_test.dart:3:63`. L'analyse traite cet avertissement comme un échec.
+- [x] Retirer uniquement le nom `ListView` de la liste d'import, devenu inutile après le passage de l'Accueil à un défilement unique.
+- [x] Aucun test ni contrôle modifié.
+- [ ] Relancer analyse, tous les tests, APK signé et vérification des empreintes.
