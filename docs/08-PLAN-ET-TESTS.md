@@ -528,3 +528,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Test de redémarrage : assertions alignées sur le nouvel Accueil, tout en vérifiant que le profil local reste présent dans Compte.
 - [x] Les contrôles fonctionnels restent présents ; aucun test supprimé ou affaibli.
 - [ ] Relancer tous les tests, construire l'APK signé et vérifier les empreintes.
+
+
+## Diagnostic run 88 — carte communauté — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests réussis, 1 échec lié au défilement du test.
+- [x] Le test déplace maintenant explicitement la liste principale Accueil jusqu'à la zone communauté ; il conserve la vérification de cette carte.
+- [x] Le test de redémarrage du profil local passe avec la nouvelle page.
+- [ ] Relancer les tests et confirmer l'APK signé.

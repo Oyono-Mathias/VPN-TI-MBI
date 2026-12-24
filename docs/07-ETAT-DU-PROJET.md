@@ -529,3 +529,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Deuxième erreur : le test de redémarrage attendait l'ancien libellé « Activation en attente », remplacé dans la nouvelle maquette. Correction : vérifier le nouvel état d'accueil « Go restant · En attente » et le contrôle « Glisser pour connecter », puis continuer à vérifier le nom dans Compte.
 - [x] Aucun test supprimé ni assoupli. Version conservée à 0.9.9+19 car aucun APK n'a été publié.
 - [ ] Confirmer tous les tests, l'APK signé, les empreintes et l'artefact du prochain run.
+
+
+## Diagnostic du run 88 — carte communauté hors zone construite — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests réussis, 1 échoué ; aucun APK produit.
+- [x] Erreur exacte : `Expected: exactly one matching candidate / Found 0 widgets with text "Rejoignez notre communauté"` à `test/widget_test.dart:156`.
+- [x] La première correction utilisait `scrollUntilVisible` avec un sélecteur de défilement qui ne faisait pas défiler la liste principale de l'Accueil. Le widget en bas de page n'était donc pas construit.
+- [x] Correction : déplacer directement la liste principale Accueil vers le bas avant de vérifier la carte communauté. L'assertion de présence est conservée.
+- [x] Le test de redémarrage passe maintenant avec les libellés de la nouvelle maquette.
+- [ ] Relancer les 16 tests, construire l'APK signé et vérifier les empreintes.
