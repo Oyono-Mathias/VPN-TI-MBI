@@ -914,69 +914,90 @@ Widget _page(List<Widget> children) => ListView(
               const SizedBox(height: 5),
               Container(key: const ValueKey('homeBalanceBadge'), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(color: const Color(0xFF5146B8).withValues(alpha: .32), border: Border.all(color: const Color(0xFF796CFF)), borderRadius: BorderRadius.circular(20)),
-                child: const Text('En attente', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800))),
+                child: const Text('Activation en attente', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800))),
             ])),
             IconButton(tooltip: 'Notifications', onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Aucune notification pour le moment.'))),
               icon: const Icon(Icons.notifications_rounded, color: Colors.white, size: 29)),
           ]),
           const SizedBox(height: 22),
           Row(children: [
-            const Icon(Icons.circle, color: Color(0xFF9AA4C5), size: 11),
+            Icon(Icons.circle, color: _vpnConnected ? _green : const Color(0xFF9AA4C5), size: 11),
             const SizedBox(width: 9),
-            const Expanded(child: Text('Non protégé', style: TextStyle(color: Color(0xFFAAB2D0), fontSize: 20, fontWeight: FontWeight.w900))),
+            Expanded(child: Text(_vpnConnected ? 'Protégé' : 'Non protégé', style: TextStyle(color: _vpnConnected ? _green : const Color(0xFFAAB2D0), fontSize: 20, fontWeight: FontWeight.w900))),
             Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               decoration: BoxDecoration(color: const Color(0xFF101735), borderRadius: BorderRadius.circular(22)),
               child: const Text('Serveur · Auto ⚡', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800))),
           ]),
           const SizedBox(height: 18),
-          Container(key: const ValueKey('homeConnectControl'), height: 88, padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(color: const Color(0xFF171D49), borderRadius: BorderRadius.circular(48), border: Border.all(color: const Color(0xFF766BFF), width: 2), boxShadow: [BoxShadow(color: _purple.withValues(alpha: .20), blurRadius: 15)]),
+          AnimatedContainer(duration: const Duration(milliseconds: 350), key: const ValueKey('homeConnectControl'), height: 88, padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(color: const Color(0xFF171D49), borderRadius: BorderRadius.circular(48), border: Border.all(color: _vpnConnected ? _blue : const Color(0xFF766BFF), width: 2), boxShadow: [BoxShadow(color: (_vpnConnected ? _blue : _purple).withValues(alpha: _vpnConnected ? .48 : .20), blurRadius: _vpnConnected ? 22 : 15)]),
             child: Row(children: [
-              Container(width: 68, height: 68, decoration: BoxDecoration(color: const Color(0xFF5148C9), shape: BoxShape.circle, border: Border.all(color: const Color(0xFF7169FF), width: 2)),
+              if (_vpnConnected) const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('Glisser pour déconnecter  «', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900)))),
+              Container(width: 68, height: 68, decoration: BoxDecoration(color: _vpnConnected ? _green : const Color(0xFF5148C9), shape: BoxShape.circle, border: Border.all(color: _vpnConnected ? _green : const Color(0xFF7169FF), width: 2)),
                 child: const Icon(Icons.power_settings_new_rounded, color: Colors.white, size: 43)),
-              const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8),
-                child: Text('Glisser pour se connecter  »', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFAAB2D0), fontSize: 15, fontWeight: FontWeight.w900)))),
+              if (!_vpnConnected) const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('Glisser pour se connecter  »', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFAAB2D0), fontSize: 15, fontWeight: FontWeight.w900)))),
             ])),
           const SizedBox(height: 15),
           GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 1.48,
             children: const [
-              _HomeMetricCard(label: 'Reçu', value: 'Indisponible', icon: Icons.south_west_rounded),
-              _HomeMetricCard(label: 'Envoyé', value: 'Indisponible', icon: Icons.north_east_rounded),
-              _HomeMetricCard(label: 'Durée', value: 'Indisponible', icon: Icons.timer_outlined),
-              _HomeMetricCard(label: 'Go restant', value: 'En attente', icon: Icons.data_usage_rounded),
+              _HomeMetricCard(label: 'Reçu', value: '0 Go', subtitle: '0 Ko/s', icon: Icons.south_west_rounded),
+              _HomeMetricCard(label: 'Envoyé', value: '0 Go', subtitle: '0 Ko/s', icon: Icons.north_east_rounded),
+              _HomeMetricCard(label: 'Durée', value: '00:00:00', subtitle: '', icon: Icons.timer_outlined),
+              _HomeMetricCard(label: 'Quota restant', value: '0 Go', subtitle: 'Activation en attente', icon: Icons.data_usage_rounded),
             ]),
           const SizedBox(height: 15),
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Row(children: [
               Expanded(child: Text('Débit', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900))),
-              Text('Total : Indisponible', style: TextStyle(color: _muted, fontSize: 12)),
+              Text('Total : 0 Ko/s', style: TextStyle(color: _muted, fontSize: 12)),
             ]),
             const SizedBox(height: 12),
             Container(height: 112, width: double.infinity, decoration: BoxDecoration(color: const Color(0xFF101735).withValues(alpha: .65), borderRadius: BorderRadius.circular(15)),
               child: const Center(child: Text('Les mesures apparaîtront après activation.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12)))),
           ])),
           const SizedBox(height: 14),
-          _card(Row(children: [
-            Container(width: 52, height: 52, decoration: const BoxDecoration(color: Color(0xFF229ED9), shape: BoxShape.circle),
-              child: const Center(child: CustomPaint(key: ValueKey('telegramCommunityIcon'), size: Size(30, 30), painter: _TelegramMarkPainter()))),
-            const SizedBox(width: 14),
-            const Expanded(child: Text('Rejoignez notre communauté', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15))),
-          ])),
+          _card(InkWell(
+            key: const ValueKey('telegramCommunityButton'),
+            borderRadius: BorderRadius.circular(18),
+            onTap: _openTelegramCommunity,
+            child: Row(children: [
+              Container(width: 52, height: 52, decoration: const BoxDecoration(color: Color(0xFF229ED9), shape: BoxShape.circle),
+                child: const Center(child: CustomPaint(key: ValueKey('telegramCommunityIcon'), size: Size(30, 30), painter: _TelegramMarkPainter()))),
+              const SizedBox(width: 14),
+              const Expanded(child: Text('Rejoignez notre communauté', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15))),
+            ]),
+          )),
           const SizedBox(height: 18),
           const Text('Accès rapide', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(height: 11),
           Row(children: [
-            Expanded(child: _QuickAction(icon: Icons.copy_rounded, label: 'Partager mon HWID', onTap: _shareHomeHwid)),
-            const SizedBox(width: 8),
-            const Expanded(child: _QuickAction(icon: Icons.add_card_rounded, label: 'Recharger mes Go', enabled: false)),
-            const SizedBox(width: 8),
-            Expanded(child: _QuickAction(icon: Icons.help_outline_rounded, label: 'Aide', onTap: () {
-              showDialog<void>(context: context, builder: (context) => AlertDialog(backgroundColor: _panel, title: const Text('Besoin d’aide ?'),
-                content: const Text('Contacte ton revendeur pour toute question sur ton compte.'), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer'))]));
-            })),
+            _QuickAppShortcut(label: 'YouTube', icon: Icons.play_arrow_rounded, color: Color(0xFFFF3333), onTap: () => _openQuickApp('YouTube', 'vnd.youtube://', 'https://www.youtube.com')),
+            _QuickAppShortcut(label: 'Chrome', icon: Icons.language_rounded, color: Color(0xFF36A4F5), onTap: () => _openQuickApp('Chrome', 'googlechrome://', 'https://www.google.com/chrome')),
+            _QuickAppShortcut(label: 'Facebook', icon: Icons.facebook_rounded, color: Color(0xFF1877F2), onTap: () => _openQuickApp('Facebook', 'fb://facewebmodal/f?href=https://www.facebook.com', 'https://www.facebook.com')),
+            _QuickAppShortcut(label: 'WhatsApp', icon: Icons.chat_rounded, color: Color(0xFF25D366), onTap: () => _openQuickApp('WhatsApp', 'whatsapp://send', 'https://www.whatsapp.com')),
+            _QuickAppShortcut(label: 'Instagram', icon: Icons.camera_alt_rounded, color: Color(0xFFE1306C), onTap: () => _openQuickApp('Instagram', 'instagram://app', 'https://www.instagram.com')),
           ]),
         ]),
       );
+
+  Future<void> _openQuickApp(String name, String appUri, String webUrl) async {
+    final openedApp = await launchUrl(Uri.parse(appUri), mode: LaunchMode.externalApplication);
+    if (!openedApp && mounted) {
+      final openedWeb = await launchUrl(Uri.parse(webUrl), mode: LaunchMode.externalApplication);
+      if (!openedWeb && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$name ne peut pas être ouvert sur ce téléphone.')));
+      }
+    }
+  }
+
+  Future<void> _openTelegramCommunity() async {
+    const groupUrl = '';
+    if (groupUrl.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Le lien du groupe Telegram reste à configurer.')));
+      return;
+    }
+    await launchUrl(Uri.parse(groupUrl), mode: LaunchMode.externalApplication);
+  }
 
   Widget _accountTab() => _page([
         _header('Mon compte'),
@@ -1109,9 +1130,10 @@ Widget _page(List<Widget> children) => ListView(
 
 
 class _HomeMetricCard extends StatelessWidget {
-  const _HomeMetricCard({required this.label, required this.value, required this.icon});
+  const _HomeMetricCard({required this.label, required this.value, required this.subtitle, required this.icon});
   final String label;
   final String value;
+  final String subtitle;
   final IconData icon;
   Color get _iconBackground => switch (label) {
     'Reçu' => const Color(0xFF123C55), 'Envoyé' => const Color(0xFF123F3C), 'Durée' => const Color(0xFF3B315E), _ => const Color(0xFF4A3A22),
@@ -1129,10 +1151,28 @@ class _HomeMetricCard extends StatelessWidget {
         const SizedBox(width: 9),
         Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: _muted, fontSize: 12, fontWeight: FontWeight.w600))),
       ]),
-      Center(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle(color: value == 'En attente' ? Colors.white : const Color(0xFFF4F5FF), fontSize: value == 'Indisponible' ? 18 : 20, fontWeight: FontWeight.w900))),
-      if (label == 'Reçu' || label == 'Envoyé') Container(height: 3, width: double.infinity, decoration: BoxDecoration(color: _iconColor.withValues(alpha: .65), borderRadius: BorderRadius.circular(5))),
+      Center(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFFF4F5FF), fontSize: 20, fontWeight: FontWeight.w900))),
+      if (subtitle.isNotEmpty) Center(child: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle(color: subtitle == 'Activation en attente' ? _orange : _muted, fontSize: subtitle == 'Activation en attente' ? 9 : 11, fontWeight: FontWeight.w700))),
     ]),
   );
+}
+
+class _QuickAppShortcut extends StatelessWidget {
+  const _QuickAppShortcut({required this.label, required this.icon, required this.color, required this.onTap});
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Expanded(child: InkWell(
+    borderRadius: BorderRadius.circular(14),
+    onTap: onTap,
+    child: Padding(padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1), child: Column(mainAxisSize: MainAxisSize.min, children: [
+      Container(width: 42, height: 42, decoration: BoxDecoration(color: color.withValues(alpha: .18), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: color, size: 25)),
+      const SizedBox(height: 5),
+      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: _muted, fontSize: 8, fontWeight: FontWeight.w700)),
+    ])),
+  ));
 }
 
 class _TelegramMarkPainter extends CustomPainter {
@@ -1159,7 +1199,7 @@ class _TelegramMarkPainter extends CustomPainter {
       ..close();
     canvas.save();
     canvas.scale(scale);
-    canvas.drawPath(path, Paint()..color = const Color(0xFF229ED9)..style = PaintingStyle.fill);
+    canvas.drawPath(path, Paint()..color = Colors.white..style = PaintingStyle.fill);
     canvas.restore();
   }
 

@@ -690,3 +690,10 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Run : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51630273691
 - [x] Les échecs précédents ont été corrigés de façon ciblée ; aucun test supprimé, désactivé ou affaibli.
 - [ ] Test physique de la version 0.9.12+22 sur téléphone.
+
+
+## Diagnostic run 100 — 24/12/2026
+- [x] Première erreur exacte : `The value of the field '_vpnConnected' isn't used`, lib/main.dart:821.
+- [x] Cause : la variable d'état préparatoire était présente mais la version de l'écran Accueil ne lisait pas encore cet état.
+- [x] Correction : l'état est maintenant utilisé pour afficher « Non protégé » gris ou préparer « Protégé » vert ; il reste strictement faux tant que le vrai service VPN n'existe pas.
+- [ ] Relancer analyse, tests, APK signé et empreintes.

@@ -647,3 +647,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Artefact signé publié : 17786177666.
 - [x] Aucun test supprimé, désactivé ou affaibli pendant les corrections.
 - [ ] Test physique de la nouvelle maquette sur téléphone.
+
+
+## Diagnostic run 100 — 24/12/2026
+- [x] Analyse bloquée par un champ d'état VPN non utilisé.
+- [x] Correction de l'écran pour lire l'état VPN, toujours verrouillé sur déconnecté avant intégration réelle.
+- [ ] Relancer tous les contrôles sans retirer ni affaiblir de test.
