@@ -59,3 +59,7 @@ Le run 71 a réussi l'analyse et les 13 tests, puis a arrêté la signature avan
 ## Ajustement de configuration après le run 72
 
 Le nom d'alias `vpn-ti-mbi-release` est une information publique, non un secret. Le workflow exige toujours que le secret `ANDROID_KEY_ALIAS` existe, mais il utilise la valeur confirmée fixée dans la configuration Gradle. Les mots de passe et le JKS restent exclusivement dans les trois secrets privés et le fichier temporaire du runner.
+
+## Première signature vérifiée sur l'APK — run 73
+
+Le 24 décembre 2026, le workflow a construit et vérifié l'APK Release `0.8.0+9`. Les empreintes lues depuis le fichier APK correspondent exactement à celles du certificat documenté ci-dessus. L'artefact publié porte le nom `vpn-ti-mbi-signed-apk`, ID `17745433818`. La vérification physique sur le téléphone reste à faire.

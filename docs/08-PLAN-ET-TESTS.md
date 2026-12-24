@@ -367,3 +367,17 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Garder le contrôle de présence des quatre secrets.
 - [x] Utiliser l'alias public confirmé `vpn-ti-mbi-release` comme constante de configuration ; ne pas le traiter comme un mot de passe.
 - [ ] Confirmer compilation, lecture des deux empreintes depuis l'APK, puis publication.
+
+## Résultat CI du run 73 — 24 décembre 2026
+
+- [x] Analyse Flutter réussie.
+- [x] 13 tests Flutter réussis.
+- [x] APK Release signé construit.
+- [x] Signature APK cryptographiquement vérifiée.
+- [x] SHA-1 et SHA-256 de l'APK conformes au certificat permanent.
+- [x] Artefact `vpn-ti-mbi-signed-apk` publié.
+- [ ] Installation sur le téléphone du propriétaire.
+- [ ] Noter le HWID après première installation signée.
+- [ ] Effacer les données et confirmer que le HWID reste identique.
+- [ ] Désinstaller/réinstaller exactement le même APK signé et confirmer le HWID identique.
+- [ ] Garder ventes, vrais clients et vrais Go désactivés avant validation physique.

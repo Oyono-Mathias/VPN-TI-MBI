@@ -362,3 +362,21 @@ Aucun vrai client et aucun vrai Go avant que l'APK signé soit testé sur le té
 - L'alias n'est pas une donnée secrète : le propriétaire a confirmé sa valeur officielle `vpn-ti-mbi-release`. La présence du quatrième secret reste obligatoire, mais le workflow utilise désormais la valeur publique confirmée fixée dans le fichier, au lieu de dépendre d'une saisie de secret qui n'est pas sensible.
 - Les trois autres secrets restent utilisés directement depuis GitHub Actions et ne sont jamais affichés.
 - Aucun APK ni artefact signé n'a été publié par le run 72. Aucun test n'a été supprimé ou affaibli.
+
+## Résultat du run 73 — première compilation signée vérifiée — 24 décembre 2026
+
+<badge>Le run 73 est terminé avec succès.</badge>
+
+- Run : [73](https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51531585264), ID `51531585264`.
+- Commit : `da1c58aeea7d4d20ff3a89e2e1101c7ec5820b95`.
+- Version APK : `0.8.0+9`.
+- Analyse Flutter : aucune erreur.
+- Tests Flutter : 13 réussis.
+- APK Release signé construit et artefact publié.
+- SHA-1 lu depuis l'APK : `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3`.
+- SHA-256 lu depuis l'APK : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+- Les deux empreintes correspondent exactement au certificat fourni par le propriétaire.
+- Artefact : `vpn-ti-mbi-signed-apk`, ID `17745433818`, 24 107 203 octets, disponible jusqu'au 31 décembre 2026.
+
+### État
+La signature permanente est configurée et la signature du fichier APK est vérifiée par le workflow. La validation physique sur le téléphone reste obligatoire. Aucun vrai client et aucun vrai Go avant ce test.
