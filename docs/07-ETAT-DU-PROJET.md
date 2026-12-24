@@ -717,3 +717,9 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] 15 tests réussis, 1 test échoué car il attendait encore l'ancien libellé « En attente » et les anciens raccourcis.
 - [x] Assertion adaptée au badge « Activation en attente », aux zéros, à la durée 00:00:00, au débit total 0 Ko/s et aux 5 raccourcis. Aucun test retiré.
 - [ ] Relancer les 16 tests, APK signé et contrôle des empreintes.
+
+
+## Diagnostic run 104 — version affichée — 24/12/2026
+- [x] Analyse Flutter réussie ; 15 tests réussis, 1 test échoué car l'écran Réglages affichait encore la constante 0.9.12+22.
+- [x] Correction ciblée : constante interne `_appVersion` alignée sur pubspec.yaml : 0.9.13+23.
+- [ ] Relancer les 16 tests et construire l'APK signé.

@@ -671,3 +671,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] 15 tests réussis, 1 ancien test attendait le texte et les actions précédentes.
 - [x] Le test vérifie maintenant le nouveau texte, les valeurs zéro, la durée et les cinq raccourcis.
 - [ ] Relancer la totalité des tests et la construction signée.
+
+
+## Diagnostic run 104 — version affichée — 24/12/2026
+- [x] 15 tests réussis ; 1 test a repéré la constante de version obsolète dans l'application.
+- [x] Constante alignée sur 0.9.13+23.
+- [ ] Relancer tous les tests et la compilation signée.
