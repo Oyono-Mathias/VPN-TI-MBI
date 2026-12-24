@@ -523,7 +523,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             if (_step == 2)
               const _FeatureCard(
                 icon: Icons.lock_rounded,
-                title: 'Connexion protégée',
+                title: 'Protection de ta connexion',
                 detail: 'Ta connexion sera protégée pour mieux préserver tes échanges.',
               ),
             if (_step == 3) ...[

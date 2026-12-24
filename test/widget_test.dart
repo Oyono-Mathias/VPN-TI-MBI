@@ -79,6 +79,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Connexion protégée'), findsOneWidget);
     expect(find.text('Connexion protégée'), findsOneWidget);
+    expect(find.text('Protection de ta connexion'), findsOneWidget);
     expect(find.textContaining('tunnel'), findsNothing);
     expect(find.textContaining('VLESS'), findsNothing);
 

@@ -487,3 +487,10 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Boutons d'action du parcours fixés en bas ; marges des pages compactées, notamment Compte.
 - HWID, démarrage Firebase, stockage local, signature et données existantes conservés. Aucun Go, débit ou trafic fictif ajouté.
 - Test physique de la version corrigée à effectuer après publication de l'APK signé.
+
+
+## Diagnostic run 83 — doublon de titre dans les tests — 24/12/2026
+- Analyse Flutter réussie.
+- Les tests ont échoué parce que le titre « Connexion protégée » était présent deux fois à l'écran 3 : comme titre de l'étape et comme titre de la carte.
+- Correction ciblée : le titre de la carte devient « Protection de ta connexion » ; le titre de l'étape reste « Connexion protégée ».
+- Aucun test supprimé ou affaibli. La version reste `0.9.8+18` car le run 83 n'a produit aucun APK.

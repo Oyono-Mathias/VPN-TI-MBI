@@ -484,3 +484,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Corrections de textes client, boutons violets, retrait de Passer, nom obligatoire et compactage codés dans `0.9.8+18`.
 - [ ] Analyse Flutter, tests automatisés, APK Release signé et empreintes vérifiées pour `0.9.8+18`.
 - [ ] Test physique de `0.9.8+18` après publication.
+
+
+## Correction du run 83 — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] Cause des tests rouges identifiée : doublon du texte « Connexion protégée » entre le titre de l'étape et la carte.
+- [x] Libellé de la carte distingué en « Protection de ta connexion » ; assertion dédiée conservée.
+- [ ] Relancer tous les tests, construire l'APK signé et vérifier les empreintes.
