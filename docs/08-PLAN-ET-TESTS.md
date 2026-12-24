@@ -556,3 +556,15 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Analyse Flutter réussie.
 - [x] Assertion de test alignée sur le libellé exact « Serveur · Auto » ; aucune assertion retirée.
 - [ ] Relancer les tests et la fabrication signée.
+
+
+## Résultat final Accueil — run 92 — 24/12/2026
+- [x] Analyse Flutter : réussie.
+- [x] Tests automatiques : 16/16 réussis.
+- [x] Parcours d'accueil, nom obligatoire, HWID, activation et navigation cinq onglets conservés et testés.
+- [x] Accueil : état En attente, Serveur · Auto, bouton bloqué, cartes Reçu/Envoyé/Durée/Go restant, Débit sans fausses courbes, communauté et accès rapides.
+- [x] Sans mesures réelles : Reçu, Envoyé, Durée et Débit affichent Indisponible ; Go restant affiche En attente ; aucune quantité ou courbe fictive.
+- [x] APK Release signé construit et certificat permanent vérifié.
+- [x] SHA-1 et SHA-256 identiques au certificat permanent, voir docs/07-ETAT-DU-PROJET.md.
+- [x] Artefact 17769201201 publié dans le run 92.
+- [ ] Test physique de la version 0.9.9+19 sur le téléphone.

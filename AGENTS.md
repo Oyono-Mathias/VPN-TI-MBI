@@ -212,3 +212,11 @@ La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`
 - L'état En attente est le seul état réel tant que le service d'activation n'existe pas. Ne jamais activer le contrôle de connexion par simple interaction locale.
 - Conserver HWID, session Firebase et certificat de signature ; aucun secret dans le dépôt.
 - Version APK de cette étape : 0.9.9+19. Toute prochaine livraison doit encore augmenter version et numéro de build.
+
+
+## 21. Numéro de version obligatoire pour chaque nouvel APK
+- Chaque APK publié doit avoir un numéro de version jamais utilisé auparavant.
+- Incrémenter obligatoirement la version visible et le numéro de build dans pubspec.yaml avant une nouvelle publication (exemple : 0.9.9+19 puis 0.9.10+20).
+- Ne jamais publier deux APK différents avec la même version, même pour une petite correction.
+- Un run échoué qui n'a publié aucun APK ne consomme pas le numéro de version ; un APK signé publié le consomme définitivement.
+- Un commit documentaire seul qui ne doit pas produire d'APK doit porter le marqueur [skip ci] afin d'éviter une deuxième publication avec la même version.

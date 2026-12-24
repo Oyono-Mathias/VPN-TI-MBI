@@ -160,3 +160,13 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Aucun mot technique côté client : Firebase, backend, quota, tunnel et serveur sécurisé interdits.
 - Sans serveur réel : Reçu, Envoyé, Durée et Débit = « Indisponible » ; Go restant = « En attente ». Aucun faux chiffre, Go, durée, débit ou courbe.
 - Version de cette réalisation : 0.9.9+19. HWID, Firebase et signature permanente inchangés.
+
+
+## Livraison confirmée — run 92 — 24/12/2026
+- Version de l'application : 0.9.9+19.
+- Analyse et 16 tests automatiques réussis.
+- APK Release signé avec le certificat permanent ; empreintes confirmées dans docs/07-ETAT-DU-PROJET.md.
+- Le badge et la carte affichent le même état Go restant : « En attente ». Aucune quantité n'est inventée.
+- Reçu, Envoyé, Durée et Débit restent « Indisponible » sans données réelles ; les courbes n'apparaissent pas avant réception de mesures.
+- L'état En attente reste le seul état réel. Le bouton de connexion ne démarre pas de VPN.
+- La carte communauté indique « Bientôt » ; aucun lien Telegram n'a été inventé.
