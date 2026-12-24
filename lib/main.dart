@@ -892,7 +892,9 @@ Widget _page(List<Widget> children) => ListView(
     ));
   }
 
-  Widget _homeTab() => _page([
+  Widget _homeTab() => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(width: 48, height: 48, alignment: Alignment.center,
             decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [_purple, _blue])),
@@ -995,7 +997,7 @@ Widget _page(List<Widget> children) => ListView(
             ));
           })),
         ]),
-      ]);
+      ]));
 
 Widget _accountTab() => _page([
         _header('Mon compte'),

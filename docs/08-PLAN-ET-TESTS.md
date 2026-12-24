@@ -536,3 +536,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Le test déplace maintenant explicitement la liste principale Accueil jusqu'à la zone communauté ; il conserve la vérification de cette carte.
 - [x] Le test de redémarrage du profil local passe avec la nouvelle page.
 - [ ] Relancer les tests et confirmer l'APK signé.
+
+
+## Diagnostic run 89 — défilement Accueil — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] Cause identifiée : geste de test dirigé vers la grille imbriquée au lieu du défilement principal.
+- [x] Accueil converti en défilement vertical unique ; grille 2x2 conservée.
+- [x] Vérification de la carte communauté conservée, sans dépendre d'un geste artificiel.
+- [ ] Relancer tous les tests et confirmer l'APK signé.

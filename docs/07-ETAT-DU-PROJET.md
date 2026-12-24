@@ -539,3 +539,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Correction : déplacer directement la liste principale Accueil vers le bas avant de vérifier la carte communauté. L'assertion de présence est conservée.
 - [x] Le test de redémarrage passe maintenant avec les libellés de la nouvelle maquette.
 - [ ] Relancer les 16 tests, construire l'APK signé et vérifier les empreintes.
+
+
+## Diagnostic du run 89 — liste Accueil et zone communauté — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests réussis, 1 échoué ; aucun APK produit.
+- [x] Erreur exacte : la carte « Rejoignez notre communauté » restait absente de l'arbre des widgets après un geste de défilement synthétique sur une page contenant une grille imbriquée.
+- [x] Cause : le test glissait sur un élément de la grille interne, pas sur la liste principale ; les tentatives de défilement ne construisaient donc pas la fin de la page.
+- [x] Correction de l'interface : Accueil utilise maintenant un seul défilement vertical autour de sa colonne de contenu. La grille interne reste ajustée à son contenu et non défilable.
+- [x] Correction du test : il vérifie les cartes de l'Accueil sans geste artificiel de défilement. Les assertions sont conservées.
+- [ ] Relancer les tests, construire l'APK signé et vérifier les empreintes.

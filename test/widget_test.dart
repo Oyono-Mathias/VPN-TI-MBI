@@ -163,9 +163,6 @@ void main() {
     expect(find.textContaining('quota'), findsNothing);
     expect(find.textContaining('tunnel'), findsNothing);
     expect(find.text('Auto'), findsOneWidget);
-    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
-    await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView).first, const Offset(0, -1600));
     await tester.pumpAndSettle();
     expect(find.text('Indisponible'), findsWidgets);
     expect(find.text('0 Go'), findsNothing);
