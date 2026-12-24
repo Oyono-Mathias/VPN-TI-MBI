@@ -5,6 +5,11 @@ import 'package:vpn_ti_mbi/services/app_startup.dart';
 const _hwid = 'TI-1234-ABCD-5678-EF90';
 
 void main() {
+  test('le HWID local est lu sans attendre Firebase', () async {
+    final hwid = await readLocalHwid(hwidReader: () async => _hwid);
+    expect(hwid, _hwid);
+  });
+
   test('Firebase bloqué expire et conserve le HWID', () async {
     final neverCompletes = Completer<String?>();
     final result = await initializeVpnTiMbi(

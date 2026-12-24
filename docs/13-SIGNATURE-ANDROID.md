@@ -63,3 +63,13 @@ Le nom d'alias `vpn-ti-mbi-release` est une information publique, non un secret.
 ## Première signature vérifiée sur l'APK — run 73
 
 Le 24 décembre 2026, le workflow a construit et vérifié l'APK Release `0.8.0+9`. Les empreintes lues depuis le fichier APK correspondent exactement à celles du certificat documenté ci-dessus. L'artefact publié porte le nom `vpn-ti-mbi-signed-apk`, ID `17745433818`. La vérification physique sur le téléphone reste à faire.
+
+
+## Validation physique définitive du HWID — run 74 — 24 décembre 2026
+- Version APK testée : `0.8.0+9`.
+- Installation initiale : `TI-30E9-CFEC-D4CB-4FA7`.
+- Après effacement des données : `TI-30E9-CFEC-D4CB-4FA7`.
+- Après désinstallation et réinstallation du même APK : `TI-30E9-CFEC-D4CB-4FA7`.
+- Après un deuxième effacement des données : `TI-30E9-CFEC-D4CB-4FA7`.
+- Les quatre valeurs sont identiques. Le propriétaire confirme que SHA-1 et SHA-256 lues sur l'APK correspondent au certificat permanent.
+- Ce HWID est le premier identifiant définitif confirmé sur le téléphone de test. Il ne doit pas être remplacé par un UUID ou une valeur aléatoire.

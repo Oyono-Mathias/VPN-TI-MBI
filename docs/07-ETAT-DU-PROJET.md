@@ -1,8 +1,11 @@
 # État du projet VPN TI MBI
 
-**Dernière mise à jour : 21 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 ## FAIT
+- Test physique du premier APK signé run 74, version 0.8.0+9 : quatre lectures HWID identiques `TI-30E9-CFEC-D4CB-4FA7` (installation, effacement des données, désinstallation/réinstallation du même APK, deuxième effacement des données).
+- Signature permanente validée sur téléphone : empreintes SHA-1 et SHA-256 de l'APK conformes au certificat.
+- Parcours client UI version 0.9.0+10 codé : quatre écrans de bienvenue, activation, accueil et cinq onglets ; attente des tests GitHub Actions et du test physique de cette nouvelle version.
 - Architecture HWID validée.
 - Projet Firebase créé par le propriétaire : `vpn-ti-mbi-facf5`, numéro `819124874646`.
 - Application Android Firebase enregistrée avec le package exact `com.vpntimbi.vpn_ti_mbi`.
@@ -14,10 +17,13 @@
 - Les données de démonstration Revendeur/Admin et les faux quotas ne sont plus affichés dans le parcours User.
 
 ## EN COURS
+- Vérification GitHub Actions de l'interface 0.9.0+10 et test écran par écran sur le téléphone.
 - Intégration dans GitHub et vérification par GitHub Actions : analyse, tests, génération APK.
 - Validation sur le téléphone : connexion Firebase anonyme et stabilité du HWID à vérifier.
 
 ## RESTE À FAIRE
+- Relier l'état actif/suspendu à une réponse réelle et vérifiée du backend ; l'état en attente est le seul état réel dans cette version.
+- Développer le tunnel Xray/VLESS, les mesures réelles de débit/Go et l'activation serveur avant d'autoriser Connecter.
 - Vérifier sur téléphone que la session anonyme Firebase se crée réellement.
 - Vérifier que le HWID reste identique après fermeture et redémarrage.
 - Tester Copier et Partager.
@@ -380,3 +386,23 @@ Aucun vrai client et aucun vrai Go avant que l'APK signé soit testé sur le té
 
 ### État
 La signature permanente est configurée et la signature du fichier APK est vérifiée par le workflow. La validation physique sur le téléphone reste obligatoire. Aucun vrai client et aucun vrai Go avant ce test.
+
+## Test physique du HWID signé — run 74 — 24 décembre 2026
+- APK testé : version `0.8.0+9`, artefact du run GitHub Actions 74.
+- HWID à la première installation : `TI-30E9-CFEC-D4CB-4FA7`.
+- Après effacement des données : `TI-30E9-CFEC-D4CB-4FA7`.
+- Après désinstallation puis réinstallation du même APK : `TI-30E9-CFEC-D4CB-4FA7`.
+- Après un deuxième effacement des données : `TI-30E9-CFEC-D4CB-4FA7`.
+- Conclusion : les quatre valeurs sont identiques. C'est le premier HWID définitif confirmé sur le téléphone de test avec le certificat permanent.
+- Le propriétaire confirme que les empreintes SHA-1 et SHA-256 lues sur l'APK correspondent exactement au certificat permanent.
+
+## Règle de version des APK — 24 décembre 2026
+- Chaque nouveau fichier APK doit porter un numéro de version jamais utilisé auparavant.
+- Augmenter `version` dans `pubspec.yaml` pour chaque livraison, même pour une petite correction. Le numéro affiché dans l'application doit être identique.
+- Ne jamais publier deux APK différents sous la même version. Exemple : les runs 69 et 74 portaient tous deux `0.8.0+9` ; cette ambiguïté ne doit plus se reproduire.
+
+## Mission interface client — version candidate 0.9.0+10
+- Code prévu : quatre écrans de bienvenue, HWID sur l'écran 2, activation avec trois rendus, accueil avec cinq onglets et affichage honnête des données indisponibles.
+- Le HWID est lu avant Firebase ; Firebase est contrôlé en arrière-plan. Après 15 secondes, l'utilisateur garde l'accès au parcours avec un message et une action Réessayer ; une nouvelle tentative automatique est espacée de 30 secondes.
+- Le bouton VPN et le changement de serveur restent désactivés car le tunnel réel et son backend ne sont pas développés. Aucun Go n'est inventé.
+- Résultat CI et artefact : à confirmer après le run déclenché par le commit de cette mission.

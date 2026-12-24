@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show MaterialApp;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart' show SizedBox, ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,72 +13,130 @@ Future<void> acceptRules(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> finishOnboarding(WidgetTester tester) async {
+Future<void> reachOnboarding(WidgetTester tester) async {
+  await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
+  await tester.pumpAndSettle();
   await acceptRules(tester);
-  expect(find.text('Ton identifiant'), findsOneWidget);
-  await tester.tap(find.text('Continuer'));
+}
+
+Future<void> completeOnboarding(WidgetTester tester) async {
+  await reachOnboarding(tester);
+  expect(find.text('Bienvenue sur VPN TI MBI'), findsOneWidget);
+  await tester.tap(find.text('Suivant'));
   await tester.pumpAndSettle();
-  expect(find.text('Envoie-le au revendeur'), findsOneWidget);
-  await tester.tap(find.text('J’ai envoyé mon HWID'));
+  expect(find.text('Activer ton compte'), findsOneWidget);
+  await tester.tap(find.text('Suivant'));
   await tester.pumpAndSettle();
-  expect(find.text('Activation sécurisée'), findsOneWidget);
-  await tester.tap(find.text('Continuer'));
+  expect(find.text('Connexion protégée'), findsOneWidget);
+  await tester.tap(find.text('Suivant'));
   await tester.pumpAndSettle();
-  expect(find.text('Ton profil'), findsOneWidget);
+  expect(find.text('Ton nom'), findsOneWidget);
   await tester.enterText(find.byKey(const ValueKey('clientNameField')), 'Mathias');
-  final finishButton = find.text('Terminer');
-  await tester.ensureVisible(finishButton);
+  final start = find.text('Commencer');
+  await tester.ensureVisible(start);
   await tester.pumpAndSettle();
-  await tester.tap(finishButton);
+  await tester.tap(start);
+  await tester.pumpAndSettle();
+}
+
+Future<void> enterHome(WidgetTester tester) async {
+  await completeOnboarding(tester);
+  expect(find.text('Activation de ton compte'), findsOneWidget);
+  await tester.tap(find.text('Aller à l’accueil'));
   await tester.pumpAndSettle();
 }
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('les règles User apparaissent avant le parcours HWID',
-      (tester) async {
+  testWidgets('les règles User apparaissent avant le parcours de bienvenue', (tester) async {
     await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
     await tester.pumpAndSettle();
-
     expect(find.text('Règles d’utilisation'), findsOneWidget);
     expect(find.text('Torrent interdit'), findsOneWidget);
-    expect(find.text('Ton identifiant'), findsNothing);
+    expect(find.text('Bienvenue sur VPN TI MBI'), findsNothing);
     expect(find.text('J’accepte'), findsOneWidget);
   });
 
-  testWidgets('le HWID est affiché dès la première étape',
-      (tester) async {
-    await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
-    await tester.pumpAndSettle();
-    await acceptRules(tester);
+  testWidgets('les quatre écrans ont Passer, les quatre points et Suivant', (tester) async {
+    await reachOnboarding(tester);
+    expect(find.text('Bienvenue sur VPN TI MBI'), findsOneWidget);
+    expect(find.text('Passer'), findsOneWidget);
+    expect(find.text('Suivant'), findsOneWidget);
+    expect(find.text('ÉTAPE 1 SUR 4'), findsOneWidget);
+    expect(find.byType(AnimatedContainer), findsNWidgets(4));
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsNothing);
 
-    expect(find.text('Ton identifiant'), findsOneWidget);
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activer ton compte'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Copier'), findsOneWidget);
     expect(find.text('Partager'), findsOneWidget);
-    expect(find.text('Étape 1 sur 4'), findsOneWidget);
+    expect(find.text('ÉTAPE 2 SUR 4'), findsOneWidget);
+
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Connexion protégée'), findsOneWidget);
+    expect(find.text('VLESS / REALITY'), findsOneWidget);
+
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Votre nom'), findsOneWidget);
+    expect(find.text('Code promo (facultatif)'), findsOneWidget);
+    expect(find.textContaining('Le code d’un ami, vous recevez tous les deux un bonus.'), findsOneWidget);
+    expect(find.text('Commencer'), findsOneWidget);
+    expect(find.text('e-mail'), findsNothing);
+    expect(find.text('mot de passe'), findsNothing);
   });
 
-  testWidgets('les quatre étapes conduisent au profil sans attribuer de Go',
-      (tester) async {
-    await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
+  testWidgets('Passer conduit directement au quatrième écran', (tester) async {
+    await reachOnboarding(tester);
+    await tester.tap(find.text('Passer'));
     await tester.pumpAndSettle();
-    await finishOnboarding(tester);
-
-    expect(find.text('Activation en attente'), findsOneWidget);
-    expect(find.text('0 Go'), findsOneWidget);
-    expect(find.textContaining('Aucun quota n’a été attribué.'), findsOneWidget);
-    expect(find.text('Connecter'), findsNothing);
-    expect(find.text('12,5'), findsNothing);
+    expect(find.text('Ton nom'), findsOneWidget);
+    expect(find.text('Votre nom'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsNothing);
+    expect(find.text('Commencer'), findsOneWidget);
   });
 
-  testWidgets('les cinq onglets User restent accessibles après onboarding',
-      (tester) async {
-    await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
-    await tester.pumpAndSettle();
-    await finishOnboarding(tester);
+  testWidgets('l’activation affiche HWID, aide et état en attente', (tester) async {
+    await completeOnboarding(tester);
+    expect(find.text('Activation de ton compte'), findsOneWidget);
+    expect(find.text('En attente'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
+    expect(find.text('Copier'), findsOneWidget);
+    expect(find.text('Partager'), findsOneWidget);
+    expect(find.text('Si l’activation tarde'), findsOneWidget);
+    expect(find.textContaining('Active tes données mobiles'), findsOneWidget);
+    expect(find.text('Aller à l’accueil'), findsOneWidget);
+  });
 
+  testWidgets('les états actif et suspendu ont des messages distincts', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: ActivationScreen(
+      hwid: 'TI-1234-ABCD-5678-EF90',
+      status: ActivationStatus.active,
+      onContinue: () {},
+    )));
+    expect(find.text('Compte actif'), findsOneWidget);
+    expect(find.textContaining('Ton compte est actif'), findsOneWidget);
+
+    await tester.pumpWidget(MaterialApp(home: ActivationScreen(
+      hwid: 'TI-1234-ABCD-5678-EF90',
+      status: ActivationStatus.suspended,
+      onContinue: () {},
+    )));
+    expect(find.text('Compte suspendu'), findsOneWidget);
+    expect(find.textContaining('Contacte ton revendeur'), findsOneWidget);
+  });
+
+  testWidgets('les cinq onglets montrent des données honnêtes sans faux Go', (tester) async {
+    await enterHome(tester);
+    expect(find.text('Connecter'), findsOneWidget);
+    expect(find.text('Connexion indisponible : activation serveur requise.'), findsOneWidget);
+    expect(find.text('Auto'), findsOneWidget);
+    expect(find.text('Indisponible'), findsWidgets);
+    expect(find.text('0 Go'), findsNothing);
     for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
       expect(find.text(label), findsOneWidget);
     }
@@ -86,42 +145,40 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.8.0+9'), findsOneWidget);
+    expect(find.text('0.9.0+10'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
     await tester.tap(find.text('Logs'));
     await tester.pumpAndSettle();
     expect(find.text('Événements de l’application'), findsOneWidget);
+    await tester.tap(find.text('Réglages'));
+    await tester.pumpAndSettle();
+    expect(find.text('Version 0.9.0+10'), findsOneWidget);
+  });
+
+  testWidgets('le profil local reste présent après redémarrage', (tester) async {
+    await enterHome(tester);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
+    await tester.pumpAndSettle();
+    expect(find.text('Activation en attente'), findsOneWidget);
+    await tester.tap(find.text('Compte'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mathias'), findsOneWidget);
   });
 
   testWidgets('le HWID reste visible et le User peut continuer hors ligne', (tester) async {
     await tester.pumpWidget(const VpnTiMbiApp(initialData: offlineStartup));
     await tester.pumpAndSettle();
-    expect(find.text('Connexion impossible'), findsOneWidget);
-    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
-    expect(find.text('Réessayer'), findsOneWidget);
-    await tester.tap(find.text('Continuer hors ligne'));
-    await tester.pumpAndSettle();
     expect(find.text('Règles d’utilisation'), findsOneWidget);
     await acceptRules(tester);
-    expect(find.text('Ton identifiant'), findsOneWidget);
+    expect(find.text('Bienvenue sur VPN TI MBI'), findsOneWidget);
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activer ton compte'), findsOneWidget);
+    await tester.tap(find.text('Suivant'));
+    await tester.pumpAndSettle();
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
-  });
-
-  testWidgets('le profil est conservé localement après redémarrage',
-      (tester) async {
-    await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
-    await tester.pumpAndSettle();
-    await finishOnboarding(tester);
-
-    await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Activation en attente'), findsOneWidget);
-    await tester.tap(find.text('Compte'));
-    await tester.pumpAndSettle();
-    expect(find.text('Mathias'), findsOneWidget);
   });
 }

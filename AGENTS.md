@@ -1,7 +1,7 @@
 # Instructions obligatoires pour toute IA codeuse
 
 **But du fichier :** fixer les règles de travail, de sécurité et de communication pour toute IA qui intervient sur VPN TI MBI.
-**Dernière mise à jour : 21 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 ## 1. Avant de travailler
 
@@ -183,3 +183,16 @@ La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`
 - Ne jamais afficher de mot de passe, contenu Base64 ou données du fichier JKS dans les logs.
 - Aucun vrai client ni vrai Go avant validation physique du premier APK signé, notamment stabilité du HWID après effacement des données et réinstallation du même APK.
 - Toute modification du certificat exige l'accord explicite du propriétaire et une stratégie de migration ; ne jamais changer silencieusement de signature.
+
+
+## 21. Numéro unique pour chaque APK — 24/12/2026
+- Chaque APK livré doit avoir un numéro de version inédit.
+- Avant chaque commit qui fabrique un APK, augmenter la version de `pubspec.yaml` (version marketing et numéro de build) et mettre à jour la version affichée dans l'application et les tests.
+- Ne jamais réutiliser une même version pour deux fichiers APK différents, même si la modification est petite. Cette règle évite de confondre les fichiers téléchargés sur le téléphone.
+- La signature permanente et ses empreintes doivent rester strictement identiques.
+
+## 22. Interface client — règles de sécurité
+- Lire et afficher le HWID local avant toute attente réseau. Firebase est lancé en arrière-plan et ne doit pas bloquer l'entrée dans l'application au-delà de 15 secondes.
+- Si Firebase ne répond pas : conserver le HWID, afficher un message clair, permettre de continuer et proposer Réessayer.
+- Ne jamais inventer un état actif, un quota, un débit, une durée ou une connexion VPN. Tant que le backend n'est pas relié, l'état réel reste En attente et le bouton Connecter est désactivé.
+- Les vues actif/suspendu ne peuvent être utilisées en production qu'après réception d'un état authentifié du backend.

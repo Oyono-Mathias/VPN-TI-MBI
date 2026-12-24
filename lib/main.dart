@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -5,13 +6,15 @@ import 'package:share_plus/share_plus.dart';
 
 import 'services/app_startup.dart';
 
-const _navy = Color(0xFF071426);
-const _panel = Color(0xFF10243D);
-const _blue = Color(0xFF617DFF);
-const _muted = Color(0xFF9AABC0);
-const _green = Color(0xFF36D995);
-const _orange = Color(0xFFFFB454);
-const _appVersion = '0.8.0+9';
+const _navy = Color(0xFF0A0E27);
+const _panel = Color(0xFF141A3D);
+const _blue = Color(0xFF00B4D8);
+const _muted = Color(0xFFAAB2D0);
+const _green = Color(0xFF00D68F);
+const _orange = Color(0xFFFFB547);
+const _purple = Color(0xFF6C5CE7);
+const _red = Color(0xFFFF5B68);
+const _appVersion = '0.9.0+10';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,26 +32,74 @@ class VpnTiMbiApp extends StatefulWidget {
 }
 
 class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
-  late Future<StartupData> _startup;
-  bool _continueOffline = false;
+  late Future<String> _hwidFuture;
+  bool _firebaseConnected = false;
+  bool _firebasePending = false;
+  int _firebaseAttempt = 0;
+  Timer? _firebaseRetryTimer;
 
   @override
   void initState() {
     super.initState();
-    _startup = widget.initialData == null
-        ? initializeVpnTiMbi()
-        : Future.value(widget.initialData!);
+    if (widget.initialData != null) {
+      _hwidFuture = Future.value(widget.initialData!.hwid);
+      _firebaseConnected = widget.initialData!.firebaseConnected;
+    } else {
+      _hwidFuture = readLocalHwid();
+      _startFirebaseCheck();
+    }
   }
 
-  void _retry() {
-    setState(() {
-      _continueOffline = false;
-      _startup = initializeVpnTiMbi();
+  void _startFirebaseCheck() {
+    _firebaseRetryTimer?.cancel();
+    final attempt = ++_firebaseAttempt;
+    if (attempt > 1 && mounted) {
+      setState(() {
+        _firebasePending = true;
+        _firebaseConnected = false;
+      });
+    } else {
+      _firebasePending = true;
+      _firebaseConnected = false;
+    }
+    initializeFirebaseSession().then((uid) {
+      if (!mounted || attempt != _firebaseAttempt) return;
+      setState(() {
+        _firebaseConnected = uid != null;
+        _firebasePending = false;
+      });
+      if (uid == null) _scheduleFirebaseRetry();
+      else _firebaseRetryTimer?.cancel();
+    }).catchError((Object _) {
+      if (!mounted || attempt != _firebaseAttempt) return;
+      setState(() {
+        _firebaseConnected = false;
+        _firebasePending = false;
+      });
+      _scheduleFirebaseRetry();
+    });
+    Future<void>.delayed(const Duration(seconds: 15), () {
+      if (!mounted || attempt != _firebaseAttempt || !_firebasePending) return;
+      setState(() => _firebasePending = false);
+      _scheduleFirebaseRetry();
     });
   }
 
-  void _continueWithoutFirebase() {
-    setState(() => _continueOffline = true);
+  void _scheduleFirebaseRetry() {
+    _firebaseRetryTimer?.cancel();
+    _firebaseRetryTimer = Timer(const Duration(seconds: 30), () {
+      if (mounted && !_firebaseConnected) _startFirebaseCheck();
+    });
+  }
+
+  @override
+  void dispose() {
+    _firebaseRetryTimer?.cancel();
+    super.dispose();
+  }
+
+  void _retryHwid() {
+    setState(() => _hwidFuture = readLocalHwid());
   }
 
   @override
@@ -59,93 +110,48 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
           useMaterial3: true,
           brightness: Brightness.dark,
           scaffoldBackgroundColor: _navy,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: _blue,
-            brightness: Brightness.dark,
-          ),
+          colorScheme: ColorScheme.fromSeed(seedColor: _purple, brightness: Brightness.dark),
         ),
-        home: FutureBuilder<StartupData>(
-          future: _startup,
+        home: FutureBuilder<String>(
+          future: _hwidFuture,
           builder: (context, snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
-              return const _LoadingScreen();
-            }
-            if (snapshot.hasError || !snapshot.hasData) {
-              return _StartupErrorScreen(onRetry: _retry);
-            }
-            final data = snapshot.data!;
-            if (!data.firebaseConnected && !_continueOffline) {
-              return _StartupOfflineScreen(
-                data: data,
-                onRetry: _retry,
-                onContinue: _continueWithoutFirebase,
-              );
-            }
-            return _UserGate(data: data);
+            if (snapshot.hasError) return _HwidErrorScreen(onRetry: _retryHwid);
+            if (!snapshot.hasData) return const _HwidLoadingScreen();
+            return _UserGate(
+              hwid: snapshot.data!,
+              firebaseConnected: _firebaseConnected,
+              firebasePending: _firebasePending,
+              onRetryFirebase: _startFirebaseCheck,
+            );
           },
         ),
       );
 }
 
-class _StartupOfflineScreen extends StatelessWidget {
-  const _StartupOfflineScreen({required this.data, required this.onRetry, required this.onContinue});
-  final StartupData data;
-  final VoidCallback onRetry;
-  final VoidCallback onContinue;
+class _HwidLoadingScreen extends StatelessWidget {
+  const _HwidLoadingScreen();
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => const Scaffold(
         body: SafeArea(
           child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.cloud_off_rounded, color: _orange, size: 48),
-                  const SizedBox(height: 18),
-                  const Text('Connexion impossible', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
-                  const SizedBox(height: 9),
-                  const Text('Après 15 secondes, Firebase ne répond pas. Vérifie ta connexion Internet. Tu peux réessayer ou continuer hors ligne.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5)),
-                  const SizedBox(height: 18),
-                  _HwidCard(hwid: data.hwid),
-                  const SizedBox(height: 18),
-                  SizedBox(width: double.infinity, child: OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: const Text('Réessayer'))),
-                  const SizedBox(height: 8),
-                  SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: onContinue, icon: const Icon(Icons.arrow_forward_rounded), label: const Text('Continuer hors ligne'))),
-                  const SizedBox(height: 10),
-                  const Text('Hors ligne, aucun compte Firebase, quota, recharge ou accès VPN n’est créé.', textAlign: TextAlign.center, style: TextStyle(color: _orange, fontSize: 11, height: 1.4)),
-                ],
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.shield_rounded, color: _blue, size: 48),
+                SizedBox(height: 16),
+                CircularProgressIndicator(),
+                SizedBox(height: 12),
+                Text('Préparation de ton identifiant…'),
+              ],
             ),
           ),
         ),
       );
 }
 
-class _LoadingScreen extends StatelessWidget {
-  const _LoadingScreen();
-
-  @override
-  Widget build(BuildContext context) => const Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.shield_rounded, color: _blue, size: 48),
-              SizedBox(height: 18),
-              CircularProgressIndicator(),
-              SizedBox(height: 14),
-              Text('Connexion sécurisée à Firebase…'),
-            ],
-          ),
-        ),
-      );
-}
-
-class _StartupErrorScreen extends StatelessWidget {
-  const _StartupErrorScreen({required this.onRetry});
-
+class _HwidErrorScreen extends StatelessWidget {
+  const _HwidErrorScreen({required this.onRetry});
   final VoidCallback onRetry;
 
   @override
@@ -157,24 +163,17 @@ class _StartupErrorScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.cloud_off_rounded, color: _orange, size: 48),
-                  const SizedBox(height: 18),
+                  const Icon(Icons.error_outline, color: _red, size: 48),
+                  const SizedBox(height: 16),
+                  const Text('Identifiant indisponible', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 10),
                   const Text(
-                    'Connexion impossible',
-                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900),
-                  ),
-                  const SizedBox(height: 9),
-                  const Text(
-                    'Impossible de lire le HWID de ce téléphone. Ferme puis rouvre l’application. Si le problème continue, envoie-nous une capture.',
+                    'Android ne peut pas lire le HWID de ce téléphone. Aucun identifiant de remplacement ne sera fabriqué. Réessaie.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: _muted, height: 1.5),
                   ),
                   const SizedBox(height: 20),
-                  FilledButton.icon(
-                    onPressed: onRetry,
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Réessayer'),
-                  ),
+                  FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: const Text('Réessayer')),
                 ],
               ),
             ),
@@ -184,9 +183,17 @@ class _StartupErrorScreen extends StatelessWidget {
 }
 
 class _UserGate extends StatefulWidget {
-  const _UserGate({required this.data});
+  const _UserGate({
+    required this.hwid,
+    required this.firebaseConnected,
+    required this.firebasePending,
+    required this.onRetryFirebase,
+  });
 
-  final StartupData data;
+  final String hwid;
+  final bool firebaseConnected;
+  final bool firebasePending;
+  final VoidCallback onRetryFirebase;
 
   @override
   State<_UserGate> createState() => _UserGateState();
@@ -196,6 +203,7 @@ class _UserGateState extends State<_UserGate> {
   bool _loading = true;
   bool _rulesAccepted = false;
   bool _onboardingDone = false;
+  bool _activationSeen = false;
   int _step = 0;
   String _name = '';
   String _promo = '';
@@ -212,6 +220,7 @@ class _UserGateState extends State<_UserGate> {
     setState(() {
       _rulesAccepted = prefs.getBool('rules_user_v1') ?? false;
       _onboardingDone = prefs.getBool('user_onboarding_done_v1') ?? false;
+      _activationSeen = prefs.getBool('user_activation_seen_v1') ?? false;
       _step = prefs.getInt('user_onboarding_step_v1') ?? 0;
       _name = prefs.getString('user_name_local') ?? '';
       _promo = prefs.getString('user_promo_local') ?? '';
@@ -236,22 +245,30 @@ class _UserGateState extends State<_UserGate> {
     await prefs.setString('user_name_local', name.trim());
     await prefs.setString('user_promo_local', promo.trim());
     await prefs.setBool('user_onboarding_done_v1', true);
+    await prefs.setBool('user_activation_seen_v1', false);
     if (mounted) {
       setState(() {
         _name = name.trim();
         _promo = promo.trim();
         _onboardingDone = true;
+        _activationSeen = false;
       });
     }
   }
 
+  Future<void> _enterHome() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('user_activation_seen_v1', true);
+    if (mounted) setState(() => _activationSeen = true);
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const _LoadingScreen();
+    if (_loading) return const _HwidLoadingScreen();
     if (!_rulesAccepted) return RulesScreen(onAccept: _acceptRules);
     if (!_onboardingDone) {
       return OnboardingScreen(
-        hwid: widget.data.hwid,
+        hwid: widget.hwid,
         initialStep: _step,
         initialName: _name,
         initialPromo: _promo,
@@ -259,11 +276,20 @@ class _UserGateState extends State<_UserGate> {
         onFinish: _finishOnboarding,
       );
     }
+    if (!_activationSeen) {
+      return ActivationScreen(
+        hwid: widget.hwid,
+        firebaseConnected: widget.firebaseConnected,
+        firebasePending: widget.firebasePending,
+        onRetry: widget.onRetryFirebase,
+        onContinue: _enterHome,
+      );
+    }
     return UserHome(
-      hwid: widget.data.hwid,
+      hwid: widget.hwid,
       name: _name,
       promo: _promo,
-      firebaseConnected: widget.data.firebaseConnected,
+      firebaseConnected: widget.firebaseConnected,
     );
   }
 }
@@ -385,11 +411,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
+  Future<void> _goTo(int step) async {
+    setState(() => _step = step);
+    await widget.onStepChanged(step);
+  }
+
   Future<void> _next() async {
     if (_step < 3) {
-      final nextStep = _step + 1;
-      setState(() => _step = nextStep);
-      await widget.onStepChanged(nextStep);
+      await _goTo(_step + 1);
       return;
     }
     final name = _nameController.text.trim();
@@ -401,107 +430,91 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _copyHwid() async {
     await Clipboard.setData(ClipboardData(text: widget.hwid));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('HWID copié.')),
-    );
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('HWID copié.')));
   }
 
   Future<void> _shareHwid() async {
-    await SharePlus.instance.share(
-      ShareParams(
-        title: 'Mon identifiant VPN TI MBI',
-        text: 'Bonjour, voici mon HWID VPN TI MBI :\n${widget.hwid}',
-      ),
-    );
+    await SharePlus.instance.share(ShareParams(
+      title: 'Mon identifiant VPN TI MBI',
+      text: 'Bonjour, voici mon HWID VPN TI MBI :\n' + widget.hwid,
+    ));
   }
 
   @override
   Widget build(BuildContext context) {
-    final titles = [
-      'Ton identifiant',
-      'Envoie-le au revendeur',
-      'Activation sécurisée',
-      'Ton profil',
+    const titles = [
+      'Bienvenue sur VPN TI MBI',
+      'Activer ton compte',
+      'Connexion protégée',
+      'Ton nom',
     ];
+    const descriptions = [
+      'Ton téléphone reçoit un numéro unique appelé HWID. Ce numéro permet à ton revendeur de retrouver ton compte.',
+      'Copie ton HWID et envoie-le à ton revendeur pour charger tes Go.',
+      'Ta connexion passera par un tunnel protégé VLESS/REALITY. La configuration sera vérifiée avant toute connexion.',
+      'Indique ton nom. Le code promo est facultatif.',
+    ];
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 28),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 26),
           children: [
             Row(
               children: [
-                const Icon(Icons.shield_rounded, color: _blue, size: 34),
-                const SizedBox(width: 10),
-                const Text('VPN TI MBI',
-                    style:
-                        TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
-                const Spacer(),
-                Text('Étape ${_step + 1} sur 4',
-                    style: const TextStyle(color: _muted, fontSize: 12)),
+                const Icon(Icons.shield_rounded, color: _blue, size: 32),
+                const SizedBox(width: 9),
+                const Expanded(child: Text('VPN TI MBI', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900))),
+                TextButton(onPressed: _saving ? null : () => _goTo(3), child: const Text('Passer')),
               ],
             ),
-            const SizedBox(height: 22),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: LinearProgressIndicator(
-                value: (_step + 1) / 4,
-                minHeight: 7,
-                backgroundColor: const Color(0xFF263B55),
-                valueColor: const AlwaysStoppedAnimation(_blue),
-              ),
-            ),
             const SizedBox(height: 24),
-            Text(titles[_step],
-                style:
-                    const TextStyle(fontSize: 23, fontWeight: FontWeight.w900)),
-            const SizedBox(height: 9),
-            Text(
-              [
-                'Cet identifiant stable est calculé sur ce téléphone. Il ne s’agit pas de l’IMEI. Il reste normalement identique après effacement des données ou réinstallation.',
-                'Envoie ce code à ton revendeur pour qu’il puisse préparer ton activation.',
-                'Le revendeur devra vérifier ton HWID. Cette vérification serveur n’est pas encore disponible : le VPN reste donc désactivé.',
-                'Ajoute ton nom. Le code promo est facultatif.',
-              ][_step],
-              style: const TextStyle(color: _muted, height: 1.5),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List<Widget>.generate(4, (index) {
+                final selected = index == _step;
+                return AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: selected ? 25 : 8,
+                  height: 8,
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(
+                    color: selected ? _purple : const Color(0xFF41496F),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                );
+              }),
             ),
-            const SizedBox(height: 20),
-            if (_step == 0) ...[
-              _HwidCard(hwid: widget.hwid),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: _copyHwid,
-                      icon: const Icon(Icons.copy_rounded),
-                      label: const Text('Copier'),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: FilledButton.icon(
-                      onPressed: _shareHwid,
-                      icon: const Icon(Icons.share_rounded),
-                      label: const Text('Partager'),
-                    ),
-                  ),
-                ],
+            const SizedBox(height: 28),
+            Text('ÉTAPE ' + (_step + 1).toString() + ' SUR 4',
+                style: const TextStyle(color: _blue, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+            const SizedBox(height: 10),
+            Text(titles[_step], style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 10),
+            Text(descriptions[_step], style: const TextStyle(color: _muted, height: 1.55, fontSize: 14)),
+            const SizedBox(height: 24),
+            if (_step == 0)
+              const _FeatureCard(
+                icon: Icons.fingerprint_rounded,
+                title: 'Ton identifiant unique',
+                detail: 'Le HWID est calculé par Android. Il ne s’agit pas de ton numéro IMEI.',
               ),
-            ],
             if (_step == 1) ...[
               _HwidCard(hwid: widget.hwid),
               const SizedBox(height: 12),
-              const _Notice(
-                text:
-                    'Le HWID est ton ticket d’identification. Ne le publie pas dans un groupe public ; envoie-le seulement à ton revendeur.',
-                color: _orange,
-              ),
+              Row(children: [
+                Expanded(child: OutlinedButton.icon(onPressed: _copyHwid, icon: const Icon(Icons.copy_rounded), label: const Text('Copier'))),
+                const SizedBox(width: 10),
+                Expanded(child: FilledButton.icon(onPressed: _shareHwid, icon: const Icon(Icons.share_rounded), label: const Text('Partager'))),
+              ]),
+              const SizedBox(height: 10),
+              const _Notice(text: 'Envoie ce HWID uniquement à ton revendeur. Ne le publie pas dans un groupe public.', color: _orange),
             ],
             if (_step == 2)
-              const _Notice(
-                text:
-                    'Aucun compte VPN n’est encore activé. Cette application ne reçoit pas encore de validation du revendeur. Ne paie pas pour un forfait sur la base de cet écran.',
-                color: _orange,
+              const _FeatureCard(
+                icon: Icons.lock_rounded,
+                title: 'VLESS / REALITY',
+                detail: 'Le serveur préparera une configuration sécurisée. L’application la vérifiera. Aucune clé secrète du serveur ne sera affichée ici.',
               ),
             if (_step == 3) ...[
               TextField(
@@ -509,69 +522,202 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 controller: _nameController,
                 onChanged: (_) => setState(() {}),
                 textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  labelText: 'Ton nom',
-                  hintText: 'Exemple : Mathias',
-                  prefixIcon: Icon(Icons.person_outline),
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'Votre nom', hintText: 'Exemple : Mathias', prefixIcon: Icon(Icons.person_outline), border: OutlineInputBorder()),
               ),
               const SizedBox(height: 13),
               TextField(
                 key: const ValueKey('promoCodeField'),
                 controller: _promoController,
                 textCapitalization: TextCapitalization.characters,
-                decoration: const InputDecoration(
-                  labelText: 'Code promo (facultatif)',
-                  hintText: 'Tu peux laisser vide',
-                  prefixIcon: Icon(Icons.card_giftcard_outlined),
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'Code promo (facultatif)', hintText: 'Tu peux laisser vide', prefixIcon: Icon(Icons.card_giftcard_outlined), border: OutlineInputBorder()),
               ),
               const SizedBox(height: 12),
               const _Notice(
-                text:
-                    'Ton nom et ton code promo seront gardés sur ce téléphone pour cette première étape. Ils ne sont pas encore envoyés dans Firestore.',
+                text: 'Le code d’un ami, vous recevez tous les deux un bonus. Le bonus sera vérifié par le serveur ; cette application ne crée aucun Go.',
                 color: _orange,
               ),
             ],
             const SizedBox(height: 24),
             SizedBox(
-              height: 52,
+              height: 54,
               child: FilledButton(
-                onPressed: _saving ||
-                        (_step == 3 && _nameController.text.trim().isEmpty)
-                    ? null
-                    : _next,
-                child: Text(
-                  _step == 1
-                      ? 'J’ai envoyé mon HWID'
-                      : _step == 3
-                          ? 'Terminer'
-                          : 'Continuer',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
+                onPressed: _saving || (_step == 3 && _nameController.text.trim().isEmpty) ? null : _next,
+                child: Text(_step == 3 ? 'Commencer' : 'Suivant', style: const TextStyle(fontWeight: FontWeight.w900)),
               ),
             ),
             if (_step > 0)
-              Center(
-                child: TextButton(
-                  onPressed: _saving
-                      ? null
-                      : () async {
-                          final previous = _step - 1;
-                          setState(() => _step = previous);
-                          await widget.onStepChanged(previous);
-                        },
-                  child: const Text('Retour'),
-                ),
-              ),
+              Center(child: TextButton(onPressed: _saving ? null : () => _goTo(_step - 1), child: const Text('Retour'))),
           ],
         ),
       ),
     );
   }
 }
+
+class ActivationScreen extends StatelessWidget {
+  const ActivationScreen({
+    required this.hwid,
+    required this.onContinue,
+    this.status = ActivationStatus.pending,
+    this.firebaseConnected = false,
+    this.firebasePending = false,
+    this.onRetry,
+    super.key,
+  });
+
+  final String hwid;
+  final ActivationStatus status;
+  final bool firebaseConnected;
+  final bool firebasePending;
+  final VoidCallback onContinue;
+  final VoidCallback? onRetry;
+
+  Color get _statusColor => switch (status) {
+        ActivationStatus.pending => _orange,
+        ActivationStatus.active => _green,
+        ActivationStatus.suspended => _red,
+      };
+  String get _statusTitle => switch (status) {
+        ActivationStatus.pending => 'En attente',
+        ActivationStatus.active => 'Compte actif',
+        ActivationStatus.suspended => 'Compte suspendu',
+      };
+  String get _statusMessage => switch (status) {
+        ActivationStatus.pending => 'Ton revendeur n’a pas encore chargé tes Go.',
+        ActivationStatus.active => 'Ton compte est actif. Les droits VPN restent contrôlés par le serveur.',
+        ActivationStatus.suspended => 'Ton compte est suspendu. Contacte ton revendeur pour obtenir de l’aide.',
+      };
+  IconData get _statusIcon => switch (status) {
+        ActivationStatus.pending => Icons.hourglass_top_rounded,
+        ActivationStatus.active => Icons.check_circle_rounded,
+        ActivationStatus.suspended => Icons.block_rounded,
+      };
+
+  Future<void> _copy(BuildContext context) async {
+    await Clipboard.setData(ClipboardData(text: hwid));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('HWID copié.')));
+  }
+
+  Future<void> _share() async {
+    await SharePlus.instance.share(ShareParams(
+      title: 'Mon identifiant VPN TI MBI',
+      text: 'Bonjour, voici mon HWID VPN TI MBI :\n' + hwid,
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 28),
+            children: [
+              const Icon(Icons.shield_rounded, color: _blue, size: 38),
+              const SizedBox(height: 12),
+              const Text('Activation de ton compte', textAlign: TextAlign.center, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w900)),
+              const SizedBox(height: 20),
+              _HwidCard(hwid: hwid),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(child: OutlinedButton.icon(onPressed: () => _copy(context), icon: const Icon(Icons.copy_rounded), label: const Text('Copier'))),
+                const SizedBox(width: 10),
+                Expanded(child: FilledButton.icon(onPressed: _share, icon: const Icon(Icons.share_rounded), label: const Text('Partager'))),
+              ]),
+              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: _statusColor.withValues(alpha: .10),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: _statusColor.withValues(alpha: .45)),
+                ),
+                child: Column(children: [
+                  Icon(_statusIcon, color: _statusColor, size: 42),
+                  const SizedBox(height: 10),
+                  Text(_statusTitle, style: TextStyle(color: _statusColor, fontSize: 19, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 7),
+                  Text(_statusMessage, textAlign: TextAlign.center, style: const TextStyle(color: _muted, height: 1.5)),
+                ]),
+              ),
+              if (status == ActivationStatus.pending) ...[
+                const SizedBox(height: 12),
+                _Notice(
+                  text: firebaseConnected
+                      ? 'La session Firebase est ouverte. La validation du revendeur et le chargement des Go ne sont pas encore reliés au serveur.'
+                      : firebasePending
+                          ? 'Vérification Internet en cours. Tu peux continuer ; ton HWID reste disponible.'
+                          : 'Le service ne répond pas pour le moment. Ton HWID reste disponible et tu peux réessayer.',
+                  color: _orange,
+                ),
+              ],
+              const SizedBox(height: 18),
+              _card(const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Si l’activation tarde', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+                  SizedBox(height: 12),
+                  _HelpLine(number: '1', text: 'Active tes données mobiles ou connecte-toi au Wi-Fi.'),
+                  _HelpLine(number: '2', text: 'L’application réessaie toute seule. Tu peux aussi appuyer sur Réessayer.'),
+                  _HelpLine(number: '3', text: 'Besoin d’aide ? Copie ton HWID et envoie-le à ton revendeur.'),
+                ],
+              )),
+              const SizedBox(height: 18),
+              if (onRetry != null) OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: const Text('Réessayer')),
+              const SizedBox(height: 8),
+              SizedBox(height: 52, child: FilledButton(onPressed: onContinue, child: const Text('Aller à l’accueil'))),
+              const SizedBox(height: 10),
+              const Text('Le tunnel VPN reste désactivé tant que le serveur sécurisé ne confirme pas ton compte et ton quota.',
+                  textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 11, height: 1.4)),
+            ],
+          ),
+        ),
+      );
+}
+
+enum ActivationStatus { pending, active, suspended }
+
+class _HelpLine extends StatelessWidget {
+  const _HelpLine({required this.number, required this.text});
+  final String number;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Container(width: 23, height: 23, alignment: Alignment.center,
+              decoration: const BoxDecoration(color: _purple, shape: BoxShape.circle),
+              child: Text(number, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900))),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text, style: const TextStyle(color: _muted, height: 1.4))),
+        ]),
+      );
+}
+
+class _FeatureCard extends StatelessWidget {
+  const _FeatureCard({required this.icon, required this.title, required this.detail});
+  final IconData icon;
+  final String title;
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) => _card(Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, color: _blue, size: 30),
+        const SizedBox(width: 13),
+        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16)),
+          const SizedBox(height: 7),
+          Text(detail, style: const TextStyle(color: _muted, height: 1.5)),
+        ])),
+      ]));
+}
+
+Widget _card(Widget child) => Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(19), border: Border.all(color: const Color(0xFF30385F))),
+      child: child,
+    );
 
 class _HwidCard extends StatelessWidget {
   const _HwidCard({required this.hwid});
@@ -687,85 +833,90 @@ class _UserHomeState extends State<UserHome> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                  colors: [Color(0xFF607BFF), Color(0xFF7955D9)]),
+              gradient: const LinearGradient(colors: [_purple, _blue]),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(Icons.shield_rounded,
-                color: Colors.white, size: 25),
+            child: const Icon(Icons.shield_rounded, color: Colors.white, size: 25),
           ),
           const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text('VPN TI MBI',
-                    style:
-                        TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-                Text(subtitle,
-                    style: const TextStyle(color: _muted, fontSize: 11)),
-              ],
-            ),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('VPN TI MBI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            Text(subtitle, style: const TextStyle(color: _muted, fontSize: 11)),
+          ])),
+          IconButton(
+            tooltip: 'Notifications',
+            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Aucune notification pour le moment.'))),
+            icon: const Icon(Icons.notifications_none_rounded, color: _muted),
           ),
-          const Icon(Icons.circle, color: _orange, size: 9),
-          const SizedBox(width: 5),
-          const Text('Non activé',
-              style: TextStyle(color: _orange, fontSize: 10)),
         ],
       );
 
-  Widget _page(List<Widget> children) => ListView(
+Widget _page(List<Widget> children) => ListView(
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
         children: children,
       );
 
   Widget _homeTab() => _page([
         _header('Espace utilisateur'),
-        if (!widget.firebaseConnected) ...[
-          const SizedBox(height: 12),
-          const _Notice(text: 'Mode hors ligne : ton HWID reste visible, mais Firebase n’a pas ouvert de session. Les quotas, recharges et connexions VPN restent désactivés.', color: _orange),
-        ],
-        const SizedBox(height: 20),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(23),
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF172F50), Color(0xFF10223B)],
+        const SizedBox(height: 16),
+        _card(const Column(children: [
+          Icon(Icons.lock_outline_rounded, color: _orange, size: 36),
+          SizedBox(height: 10),
+          Text('Activation en attente', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+          SizedBox(height: 7),
+          Text('Ton revendeur doit encore activer ton compte. Le serveur sécurisé n’est pas encore relié à cette version.',
+              textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5, fontSize: 12)),
+        ])),
+        const SizedBox(height: 18),
+        Center(child: Column(children: [
+          SizedBox(
+            width: 154,
+            height: 154,
+            child: FilledButton(
+              onPressed: null,
+              style: FilledButton.styleFrom(shape: const CircleBorder(), disabledBackgroundColor: const Color(0xFF34305F)),
+              child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(Icons.power_settings_new_rounded, size: 42),
+                SizedBox(height: 7),
+                Text('Connecter', style: TextStyle(fontWeight: FontWeight.w900)),
+              ]),
             ),
-            border: Border.all(color: const Color(0xFF29466C)),
           ),
-          child: const Column(
-            children: [
-              Icon(Icons.lock_clock_rounded,
-                  color: _orange, size: 42),
-              SizedBox(height: 12),
-              Text('Activation en attente',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-              SizedBox(height: 7),
-              Text(
-                'Ton HWID est prêt. Le revendeur doit encore activer ton compte. La connexion VPN reste bloquée tant que le serveur ne confirme pas cette activation.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: _muted, height: 1.5, fontSize: 11),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 15),
-        _metricCard('Go disponibles', '0 Go', Icons.data_usage_rounded),
+          const SizedBox(height: 8),
+          const Text('Connexion indisponible : activation serveur requise.',
+              textAlign: TextAlign.center, style: TextStyle(color: _orange, fontSize: 11)),
+        ])),
+        const SizedBox(height: 18),
+        _card(Row(children: [
+          const Icon(Icons.public_rounded, color: _blue),
+          const SizedBox(width: 12),
+          const Expanded(child: Text('Serveur', style: TextStyle(color: _muted))),
+          const Text('Auto', style: TextStyle(fontWeight: FontWeight.w900)),
+          const SizedBox(width: 8),
+          const OutlinedButton(onPressed: null, child: Text('Changer')),
+        ])),
         const SizedBox(height: 12),
-        _metricCard('Serveur VPN', 'Non disponible', Icons.public_rounded),
-        const SizedBox(height: 14),
-        const _Notice(
-          text:
-              'Aucun quota n’a été attribué. Les recharges et les connexions VPN sont désactivées jusqu’à la mise en place du backend sécurisé.',
-          color: _orange,
-        ),
+        _card(const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('DÉBIT', style: TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1)),
+          SizedBox(height: 12),
+          Row(children: [
+            Expanded(child: _Metric(label: 'Entrant', value: 'Indisponible')),
+            Expanded(child: _Metric(label: 'Sortant', value: 'Indisponible')),
+            Expanded(child: _Metric(label: 'Total', value: 'Indisponible')),
+          ]),
+          SizedBox(height: 12),
+          SizedBox(height: 46, child: DecoratedBox(
+            decoration: BoxDecoration(color: Color(0xFF1C234B), borderRadius: BorderRadius.all(Radius.circular(12))),
+            child: Center(child: Text('Le graphique apparaîtra après activation du VPN.', style: TextStyle(color: _muted, fontSize: 10))),
+          )),
+        ])),
+        const SizedBox(height: 12),
+        _metricCard('Trafic depuis la connexion', 'Indisponible', Icons.data_usage_rounded),
+        const SizedBox(height: 12),
+        _metricCard('Durée de connexion', '—', Icons.timer_outlined),
       ]);
 
-  Widget _accountTab() => _page([
+Widget _accountTab() => _page([
         _header('Mon compte'),
         const SizedBox(height: 18),
         _metricCard('Nom du client', widget.name, Icons.person_outline),
@@ -893,5 +1044,22 @@ class _UserHomeState extends State<UserHome> {
           subtitle: Text(detail,
               style: const TextStyle(color: _muted, fontSize: 11)),
         ),
+      );
+}
+
+
+class _Metric extends StatelessWidget {
+  const _Metric({required this.label, required this.value});
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: const TextStyle(color: _muted, fontSize: 10)),
+          const SizedBox(height: 5),
+          Text(value, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
+        ],
       );
 }

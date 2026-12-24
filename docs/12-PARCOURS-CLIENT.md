@@ -78,7 +78,7 @@ Bloc « Si l'activation tarde » :
 - La vérification Firebase/backend se fait en arrière-plan.
 - Délai maximal de 15 secondes par tentative.
 - Si le service ne répond pas : afficher un message simple, conserver le HWID visible, proposer « Réessayer » et laisser entrer dans l'application en mode hors ligne/en attente.
-- Les nouvelles tentatives automatiques doivent être espacées et ne pas bloquer l'interface.
+- Les nouvelles tentatives automatiques doivent être espacées (30 secondes après un échec) et ne pas bloquer l'interface.
 - Hors ligne, aucune opération financière ou sensible ne doit être simulée : aucun Go ajouté/retiré, aucun code créé/utilisé, aucun stock modifié, aucun compte serveur créé, aucun accès VPN autorisé sur la base d'une réponse locale.
 - Une réponse tardive du serveur doit actualiser l'état sans perdre le HWID ni le nom saisi.
 - Si le HWID ne peut pas être lu depuis Android, afficher une vraie erreur ; ne jamais fabriquer un HWID aléatoire.
@@ -117,3 +117,12 @@ Après validation :
 5. Tester chaque étape sur téléphone avant de passer à la suivante.
 
 Chaque modification de code doit être livrée avec les tests et la documentation correspondante dans un seul commit atomique. Ne supprimer ni affaiblir aucun test.
+
+
+## Réalisation de l'interface — version 0.9.0+10
+- Le bouton « Passer » conduit directement à l'écran 4 afin de demander le nom une seule fois ; les quatre points restent visibles.
+- Le HWID est affiché sur l'écran 2, avec Copier et Partager.
+- Après « Commencer », l'écran Activation présente les trois états graphiques prévus. Tant que le backend n'existe pas, seul l'état « En attente » est utilisé en production ; les états actif et suspendu sont des vues prêtes à être reliées à une réponse vérifiée du serveur.
+- Le démarrage lit d'abord le HWID local. Firebase est contrôlé en arrière-plan ; après 15 secondes, l'utilisateur garde l'accès au parcours avec un message et une action Réessayer.
+- L'accueil affiche le serveur Auto et les cartes Débit, Trafic et Durée. Les valeurs non mesurées portent « Indisponible » ; le bouton Connecter et le changement de serveur restent désactivés tant que le vrai tunnel n'est pas développé.
+- Palette appliquée : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d68f. Aucun logo ni élément MX2RAY copié.

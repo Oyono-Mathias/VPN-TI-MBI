@@ -1,6 +1,6 @@
 # Plan de construction et tests obligatoires
 
-**Dernière mise à jour : 21 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 ## 1. Phase 1 — Firebase et identité User
 
@@ -381,3 +381,25 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Effacer les données et confirmer que le HWID reste identique.
 - [ ] Désinstaller/réinstaller exactement le même APK signé et confirmer le HWID identique.
 - [ ] Garder ventes, vrais clients et vrais Go désactivés avant validation physique.
+
+
+## Test physique signé — run 74 — 24 décembre 2026
+- [x] Première installation : HWID `TI-30E9-CFEC-D4CB-4FA7`.
+- [x] Après effacement des données : même HWID.
+- [x] Après désinstallation/réinstallation du même APK : même HWID.
+- [x] Après un deuxième effacement des données : même HWID.
+- [x] Empreintes SHA-1 et SHA-256 conformes au certificat permanent, confirmation du propriétaire.
+- [x] HWID définitif confirmé sur le téléphone de test.
+
+## Tests du parcours client — version 0.9.0+10
+- [ ] Règles User avant bienvenue.
+- [ ] Quatre écrans, bouton Passer, quatre points et Suivant.
+- [ ] HWID visible seulement à partir de l'écran 2, Copier et Partager.
+- [ ] Nom obligatoire et code promo facultatif uniquement à l'écran 4 ; aucun e-mail/mot de passe.
+- [ ] Écran Activation : attente orange, actif vert et suspendu rouge ; bloc « Si l'activation tarde ».
+- [ ] HWID conservé et interface accessible même si Firebase ne répond pas ; délai maximal 15 secondes puis Réessayer.
+- [ ] Accueil : gros bouton Connecter désactivé tant que le VPN réel n'existe pas ; serveur Auto ; débit, trafic et durée sans fausses valeurs.
+- [ ] Cinq onglets Accueil, Compte, Partage, Logs et Réglages.
+- [ ] Profil local conservé après redémarrage.
+- [ ] APK signé avec certificat permanent et empreintes exactes.
+- [ ] Test physique écran par écran sur le téléphone du propriétaire.

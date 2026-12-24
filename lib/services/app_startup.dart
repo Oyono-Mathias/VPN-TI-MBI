@@ -3,7 +3,6 @@ import 'package:firebase_core/firebase_core.dart';
 
 import 'hwid_service.dart';
 
-/// Données locales disponibles même si Firebase est inaccessible.
 class StartupData {
   const StartupData({
     required this.uid,
@@ -16,24 +15,39 @@ class StartupData {
   final bool firebaseConnected;
 }
 
-/// Lit d'abord le HWID, puis tente Firebase pendant 15 secondes maximum.
+/// Lit le HWID avant tout appel réseau. Aucun identifiant de secours.
+Future<String> readLocalHwid({
+  Future<String> Function()? hwidReader,
+  Duration timeout = const Duration(seconds: 5),
+}) async {
+  final readHwid = hwidReader ?? HwidService().getOrCreate;
+  return readHwid().timeout(timeout);
+}
+
+/// Ouvre Firebase sans bloquer l'affichage du parcours client.
+Future<String?> initializeFirebaseSession({
+  Future<void> Function()? firebaseInitializer,
+  Future<String?> Function()? anonymousSession,
+}) async {
+  final initialize = firebaseInitializer ?? _initializeFirebase;
+  final openSession = anonymousSession ?? _openAnonymousSession;
+  await initialize();
+  return openSession();
+}
+
+/// Fonction conservée pour les tests du délai maximal de connexion.
 Future<StartupData> initializeVpnTiMbi({
   Duration timeout = const Duration(seconds: 15),
   Future<void> Function()? firebaseInitializer,
   Future<String?> Function()? anonymousSession,
   Future<String> Function()? hwidReader,
 }) async {
-  final readHwid = hwidReader ?? HwidService().getOrCreate;
-  final hwid = await readHwid().timeout(const Duration(seconds: 5));
-
+  final hwid = await readLocalHwid(hwidReader: hwidReader);
   try {
-    final uid = await (() async {
-      final initialize = firebaseInitializer ?? _initializeFirebase;
-      final openSession = anonymousSession ?? _openAnonymousSession;
-      await initialize();
-      return openSession();
-    })().timeout(timeout);
-
+    final uid = await initializeFirebaseSession(
+      firebaseInitializer: firebaseInitializer,
+      anonymousSession: anonymousSession,
+    ).timeout(timeout);
     return StartupData(uid: uid, hwid: hwid, firebaseConnected: uid != null);
   } catch (_) {
     return StartupData(uid: null, hwid: hwid, firebaseConnected: false);
