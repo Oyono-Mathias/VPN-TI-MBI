@@ -151,10 +151,10 @@ void main() {
     expect(find.text('Non protégé'), findsOneWidget);
     expect(find.byKey(const ValueKey('homeConnectControl')), findsOneWidget);
     expect(find.text('Go restant · En attente'), findsNothing);
-    expect(find.text('En attente'), findsWidgets);
+    expect(find.text('Activation en attente'), findsWidgets);
     expect(find.byKey(const ValueKey('homeBalanceBadge')), findsOneWidget);
     expect(find.text('Sur En attente'), findsNothing);
-    expect(find.text('En attente'), findsWidgets);
+    expect(find.text('Activation en attente'), findsWidgets);
     expect(find.text('Reçu'), findsWidgets);
     expect(find.text('Envoyé'), findsWidgets);
     expect(find.text('Durée'), findsOneWidget);
@@ -165,9 +165,9 @@ void main() {
     expect(find.text('Débit'), findsOneWidget);
     expect(find.text('Accès rapide'), findsOneWidget);
     expect(find.byKey(const ValueKey('telegramCommunityIcon')), findsOneWidget);
-    expect(find.text('Partager mon HWID'), findsOneWidget);
-    expect(find.text('Recharger mes Go'), findsOneWidget);
-    expect(find.text('Aide'), findsOneWidget);
+    for (final app in ['YouTube', 'Chrome', 'Facebook', 'WhatsApp', 'Instagram']) {
+      expect(find.text(app), findsOneWidget);
+    }
     expect(find.text('Glisser pour se connecter  »'), findsOneWidget);
     expect(find.text('En attente d’activation par ton revendeur'), findsNothing);
     expect(find.textContaining('Firebase'), findsNothing);
@@ -176,8 +176,11 @@ void main() {
     expect(find.textContaining('tunnel'), findsNothing);
     expect(find.text('Serveur · Auto ⚡'), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.text('Indisponible'), findsWidgets);
-    expect(find.text('0 Go'), findsNothing);
+    expect(find.text('Indisponible'), findsNothing);
+    expect(find.text('0 Go'), findsNWidgets(3));
+    expect(find.text('00:00:00'), findsOneWidget);
+    expect(find.text('Total : 0 Ko/s'), findsOneWidget);
+    expect(find.text('Activation en attente'), findsNWidgets(2));
     for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
       expect(find.text(label), findsOneWidget);
     }
@@ -186,7 +189,7 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.12+22'), findsOneWidget);
+    expect(find.text('0.9.13+23'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -195,7 +198,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.12+22'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.13+23'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

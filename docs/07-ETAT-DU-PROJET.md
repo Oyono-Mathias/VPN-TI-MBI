@@ -710,3 +710,10 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Première erreur : le code importe url_launcher mais pubspec.yaml ne déclarait pas la dépendance ; version affichée restait 0.9.12+22.
 - [x] Correction : ajout de url_launcher ^6.3.2 et passage à 0.9.13+23.
 - [ ] Relancer analyse, tests, APK signé et empreintes.
+
+
+## Diagnostic run 103 — assertions Accueil — 24/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 15 tests réussis, 1 test échoué car il attendait encore l'ancien libellé « En attente » et les anciens raccourcis.
+- [x] Assertion adaptée au badge « Activation en attente », aux zéros, à la durée 00:00:00, au débit total 0 Ko/s et aux 5 raccourcis. Aucun test retiré.
+- [ ] Relancer les 16 tests, APK signé et contrôle des empreintes.
