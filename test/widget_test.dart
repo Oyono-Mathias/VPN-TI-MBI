@@ -168,7 +168,8 @@ void main() {
     expect(find.text('Partager mon HWID'), findsOneWidget);
     expect(find.text('Recharger mes Go'), findsOneWidget);
     expect(find.text('Aide'), findsOneWidget);
-    expect(find.text('En attente d’activation par ton revendeur'), findsOneWidget);
+    expect(find.text('Glisser pour se connecter  »'), findsOneWidget);
+    expect(find.text('En attente d’activation par ton revendeur'), findsNothing);
     expect(find.textContaining('Firebase'), findsNothing);
     expect(find.textContaining('backend'), findsNothing);
     expect(find.textContaining('quota'), findsNothing);

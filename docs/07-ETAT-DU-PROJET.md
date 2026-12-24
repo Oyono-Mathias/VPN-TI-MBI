@@ -658,3 +658,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Cause : le nouveau dessin du panneau Débit n'utilise plus ces deux anciens composants.
 - [x] Correction ciblée : retrait des deux classes mortes uniquement. Aucun test supprimé, désactivé ou affaibli.
 - [ ] Relancer analyse, totalité des tests, fabrication APK signé, vérification des empreintes et artefact.
+
+
+## Diagnostic run 97 — test Accueil — 24/12/2026
+- [x] Analyse Flutter réussie : `No issues found!`.
+- [x] Échec du test unique : l'ancien texte « En attente d’activation par ton revendeur » n'est plus présent dans la nouvelle commande horizontale.
+- [x] Première erreur exacte : `Expected: exactly one matching candidate; Actual: Found 0 widgets with text "En attente d’activation par ton revendeur"`, test/widget_test.dart:171.
+- [x] Correction ciblée : le test vérifie maintenant le nouveau libellé de commande « Glisser pour se connecter » et l'absence de l'ancien texte. Le test et ses contrôles sont conservés.
+- [ ] Relancer tous les tests, construire l'APK signé et confirmer les empreintes.

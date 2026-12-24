@@ -623,3 +623,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Échec limité à deux avertissements devenus bloquants : composants internes non utilisés `_ChartLegend` et `_Metric`.
 - [x] Retrait des deux déclarations inutilisées ; les tests restent inchangés.
 - [ ] Relancer la chaîne complète : analyse, tests, APK signé et empreintes.
+
+
+## Diagnostic run 97 — 24/12/2026
+- [x] Analyse Flutter sans erreur.
+- [x] 15 tests réussis, 1 test échoué sur un ancien libellé d'activation retiré du nouveau design.
+- [x] Assertion adaptée au nouveau libellé ; vérification positive du nouveau contrôle et négative de l'ancien texte.
+- [ ] Relancer l'ensemble des tests et la fabrication APK signée.
