@@ -649,3 +649,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Version attribuée : 0.9.12+22 (0.9.11+21 déjà publiée).
 - [ ] Analyse Flutter, tests complets, APK signé, empreintes et artefact à confirmer.
 - [ ] Test physique de la nouvelle maquette sur téléphone.
+
+
+## Diagnostic run 96 — analyse Flutter — 24/12/2026
+- [x] Run 96 échoué pendant `flutter analyze`, avant les tests et la fabrication APK.
+- [x] Première erreur : `The declaration '_ChartLegend' isn't referenced` dans lib/main.dart.
+- [x] Deuxième erreur : `The declaration '_Metric' isn't referenced` dans lib/main.dart.
+- [x] Cause : le nouveau dessin du panneau Débit n'utilise plus ces deux anciens composants.
+- [x] Correction ciblée : retrait des deux classes mortes uniquement. Aucun test supprimé, désactivé ou affaibli.
+- [ ] Relancer analyse, totalité des tests, fabrication APK signé, vérification des empreintes et artefact.

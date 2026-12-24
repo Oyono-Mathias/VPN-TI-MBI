@@ -1165,19 +1165,6 @@ class _TelegramMarkPainter extends CustomPainter {
   bool shouldRepaint(covariant _TelegramMarkPainter oldDelegate) => false;
 }
 
-class _ChartLegend extends StatelessWidget {
-  const _ChartLegend({required this.color, required this.label});
-  final Color color;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-    Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-    const SizedBox(width: 6),
-    Text(label, style: const TextStyle(color: _muted, fontSize: 10)),
-  ]);
-}
-
 class _QuickAction extends StatelessWidget {
   const _QuickAction({required this.icon, required this.label, this.onTap, this.enabled = true});
   final IconData icon;
@@ -1201,18 +1188,3 @@ class _QuickAction extends StatelessWidget {
   );
 }
 
-class _Metric extends StatelessWidget {
-  const _Metric({required this.label, required this.value});
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(color: _muted, fontSize: 10)),
-          const SizedBox(height: 5),
-          Text(value, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900)),
-        ],
-      );
-}

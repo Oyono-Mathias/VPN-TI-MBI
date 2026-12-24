@@ -617,3 +617,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Analyse Flutter et tous les tests sans suppression ni affaiblissement.
 - [ ] Construire l'APK signé et vérifier les empreintes permanentes.
 - [ ] Installer sur téléphone et comparer visuellement aux captures.
+
+
+## Diagnostic run 96 — 24/12/2026
+- [x] Échec limité à deux avertissements devenus bloquants : composants internes non utilisés `_ChartLegend` et `_Metric`.
+- [x] Retrait des deux déclarations inutilisées ; les tests restent inchangés.
+- [ ] Relancer la chaîne complète : analyse, tests, APK signé et empreintes.
