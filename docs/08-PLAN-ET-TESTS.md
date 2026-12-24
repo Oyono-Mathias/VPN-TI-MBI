@@ -325,3 +325,29 @@ ANDROID_ID est lié au contexte de signature de l'application, au profil Android
 - [ ] Désinstaller puis réinstaller exactement le même APK et comparer le HWID.
 - [ ] Préparer une signature Android permanente pour stabiliser le HWID entre versions avant distribution commerciale.
 - [ ] Après ces validations seulement, développer le parcours détaillé dans `docs/12-PARCOURS-CLIENT.md`.
+
+## Vérification de la signature Android permanente — 24 décembre 2026
+
+- [x] Propriétaire : certificat JKS créé et alias confirmé.
+- [x] Propriétaire : sauvegarde chiffrée créée et testée sur téléphone.
+- [x] Propriétaire : quatre secrets GitHub Actions créés.
+- [x] Propriétaire : empreintes publiques SHA-1 et SHA-256 communiquées.
+- [ ] Workflow : refuser chaque secret absent et interdire tout fallback de signature.
+- [ ] Workflow : décoder le JKS uniquement dans le dossier temporaire du runner et le supprimer après compilation.
+- [ ] Workflow : signer l'APK Release avec l'alias permanent.
+- [ ] Workflow : vérifier les empreintes lues depuis l'APK et les comparer exactement aux empreintes documentées.
+- [ ] Run : analyse, tous les tests, compilation signée et artefact confirmés verts.
+- [ ] Téléphone : installer l'APK signé et noter le nouveau HWID.
+- [ ] Téléphone : effacer les données, relancer et comparer le HWID.
+- [ ] Téléphone : désinstaller, réinstaller exactement le même APK signé et comparer le HWID.
+- [ ] Bloquer toute vente, tout vrai client et tout Go jusqu'à validation des trois comparaisons.
+
+### Test physique après le premier APK signé
+1. Télécharger l'artefact `vpn-ti-mbi-signed-apk` du run vert et extraire l'APK.
+2. Désinstaller l'ancienne application de test si Android refuse l'installation à cause du certificat différent.
+3. Installer l'APK signé, ouvrir l'application et noter le HWID initial.
+4. Effacer les données de l'application, la rouvrir et comparer le HWID caractère par caractère.
+5. Désinstaller l'application, réinstaller exactement le même APK signé et comparer encore le HWID.
+6. Les trois valeurs doivent être identiques entre elles. Envoyer seulement le résultat et les HWID si nécessaire, jamais le certificat ni ses mots de passe.
+
+Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier ANDROID_ID ; ces cas sont hors de ce test de continuité.

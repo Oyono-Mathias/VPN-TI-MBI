@@ -173,3 +173,13 @@ Un HWID peut être copié. Toute opération d'activation, de recharge ou d'accè
 ## Parcours client à développer après validation du démarrage
 
 La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`. Ne pas commencer son développement avant validation sur téléphone du délai Firebase, du mode hors ligne et du HWID. À l'implémentation, livrer code, tests et docs dans un seul commit atomique ; ne supprimer ou affaiblir aucun test.
+
+## 20. Signature Android permanente obligatoire — 24/12/2026
+
+- Tout APK Release distribué doit être signé avec le JKS permanent fourni par le propriétaire via les secrets GitHub Actions.
+- Les secrets requis sont `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` et `ANDROID_KEY_ALIAS`. Secret absent ou alias incorrect = build en échec clair ; aucun fallback de test.
+- Le fichier JKS ne doit jamais entrer dans Git, le dossier d'artefacts ou les logs. Le runner le crée dans `$RUNNER_TEMP`, permissions restreintes, puis le supprime.
+- Après compilation, vérifier cryptographiquement l'APK et comparer SHA-1 et SHA-256 aux valeurs de `docs/13-SIGNATURE-ANDROID.md`. Publier uniquement après concordance.
+- Ne jamais afficher de mot de passe, contenu Base64 ou données du fichier JKS dans les logs.
+- Aucun vrai client ni vrai Go avant validation physique du premier APK signé, notamment stabilité du HWID après effacement des données et réinstallation du même APK.
+- Toute modification du certificat exige l'accord explicite du propriétaire et une stratégie de migration ; ne jamais changer silencieusement de signature.

@@ -312,3 +312,34 @@
 - Test physique du run 69 encore attendu : démarrage normal, coupure Internet, délai, affichage HWID, Réessayer, Continuer hors ligne.
 - La stabilité du HWID entre builds n'est pas encore garantie : le workflow ne possède pas encore de signature Android permanente. Le calcul du HWID n'a pas été changé ; il utilise Android ID haché. La continuité après réinstallation du même APK doit être testée sur téléphone.
 - Le nouveau parcours client en quatre écrans, activation et accueil est consigné dans `docs/12-PARCOURS-CLIENT.md`. Il ne doit pas être codé avant validation physique de la correction Firebase et de la stabilité HWID.
+
+## Mise à jour — validation physique Firebase/HWID et certificat permanent — 24 décembre 2026
+
+### Mission 1 : démarrage Firebase et HWID avec le même APK
+Le propriétaire a confirmé le test physique de l'APK run 69, version `0.8.0+9` :
+- Installation : démarrage sans blocage ; HWID affiché.
+- Mode avion : message « Connexion impossible », HWID visible, boutons « Réessayer » et « Continuer hors ligne » présents.
+- Retour d'Internet puis « Réessayer » : connexion Firebase reprise.
+- Deux effacements des données : HWID inchangé.
+- Désinstallation puis réinstallation du même APK : HWID inchangé.
+- Mission 1 validée sur le téléphone du propriétaire.
+
+### Certificat permanent fourni par le propriétaire
+- Certificat JKS créé sur Android avec Termux et Java 25 ; alias `vpn-ti-mbi-release`, validité déclarée jusqu'en 2054.
+- Sauvegarde chiffrée créée, déchiffrée/testée, conservée dans Téléchargements et Drive privé.
+- Les quatre secrets GitHub Actions sont déclarés par le propriétaire. Aucun secret ni fichier privé n'a été communiqué dans le chat ou ajouté au dépôt.
+- SHA-1 : `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3`.
+- SHA-256 : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+
+### EN COURS
+- Intégrer la signature obligatoire au workflow CI.
+- Construire l'APK `0.8.0+9` signé, vérifier sa signature depuis le fichier APK et publier uniquement l'APK.
+
+### RESTE À FAIRE
+- Confirmer un run vert avec les empreintes attendues et l'artefact.
+- Tester l'APK signé sur le téléphone ; le HWID peut changer une dernière fois au passage au nouveau certificat.
+- Comparer le HWID après installation initiale, effacement des données, puis désinstallation/réinstallation du même APK signé.
+- Seulement après validation physique : commencer l'interface du parcours client décrit dans `docs/12-PARCOURS-CLIENT.md`.
+
+### Règle commerciale
+Aucun vrai client et aucun vrai Go avant que l'APK signé soit testé sur le téléphone et que le HWID soit identique après les trois contrôles physiques demandés.

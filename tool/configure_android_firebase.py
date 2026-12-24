@@ -79,6 +79,65 @@ def plugin_block(path: Path, plugin_line: str) -> None:
     path.write_text(content[:match.start()] + updated + content[match.end():], encoding="utf-8")
 
 
+
+def configure_release_signing(path: Path, kotlin_dsl: bool) -> None:
+    """Force la signature Release avec le certificat fourni temporairement par GitHub Actions."""
+    content = path.read_text(encoding="utf-8")
+    marker = "vpnTiMbiRelease"
+    if marker in content:
+        raise RuntimeError(f"La configuration de signature existe déjà dans {path}")
+
+    if kotlin_dsl:
+        signing_block = r"""
+
+// Signature permanente : les valeurs sensibles viennent uniquement de l'environnement CI.
+android {
+    signingConfigs {
+        create("vpnTiMbiRelease") {
+            val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+                ?: throw GradleException("ANDROID_KEYSTORE_PATH absent : signature Release interdite.")
+            storeFile = file(keystorePath)
+            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                ?: throw GradleException("ANDROID_KEYSTORE_PASSWORD absent : signature Release interdite.")
+            keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                ?: throw GradleException("ANDROID_KEY_ALIAS absent : signature Release interdite.")
+            keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+                ?: throw GradleException("ANDROID_KEY_PASSWORD absent : signature Release interdite.")
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("vpnTiMbiRelease")
+        }
+    }
+}
+"""
+    else:
+        signing_block = r"""
+
+// Signature permanente : les valeurs sensibles viennent uniquement de l'environnement CI.
+android {
+    signingConfigs {
+        vpnTiMbiRelease {
+            def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (!keystorePath) throw new GradleException("ANDROID_KEYSTORE_PATH absent : signature Release interdite.")
+            storeFile file(keystorePath)
+            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: throw new GradleException("ANDROID_KEYSTORE_PASSWORD absent : signature Release interdite.")
+            keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: throw new GradleException("ANDROID_KEY_ALIAS absent : signature Release interdite.")
+            keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: throw new GradleException("ANDROID_KEY_PASSWORD absent : signature Release interdite.")
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.vpnTiMbiRelease
+        }
+    }
+}
+"""
+    path.write_text(content.rstrip() + "\n" + signing_block, encoding="utf-8")
+
+
+
 def main() -> None:
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     project_id = config["project_info"]["project_id"]
@@ -105,11 +164,13 @@ def main() -> None:
         content = app_kts.read_text(encoding="utf-8")
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 23", content)
         app_kts.write_text(content, encoding="utf-8")
+        configure_release_signing(app_kts, kotlin_dsl=True)
     elif app_groovy.exists():
         plugin_block(app_groovy, "id 'com.google.gms.google-services'")
         content = app_groovy.read_text(encoding="utf-8")
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 23", content)
         app_groovy.write_text(content, encoding="utf-8")
+        configure_release_signing(app_groovy, kotlin_dsl=False)
     else:
         raise RuntimeError("Fichier app/build.gradle(.kts) introuvable.")
 

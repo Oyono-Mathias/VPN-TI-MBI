@@ -160,3 +160,14 @@ Cette configuration client Firebase n'est pas une clé privée serveur. Aucun co
 - Le préfixe SHA-256 est un sel de séparation public, pas un secret. HWID copiable, ne vaut pas preuve.
 - La clé de preuve Android Keystore n'est pas encore implémentée dans le code actuel. Après perte de cette clé, récupération serveur obligatoire avant rattachement d'une nouvelle clé. Le seul HWID ne donne jamais accès aux Go.
 - L'UID Firebase anonyme peut lui aussi changer après effacement des données. Le rattachement au compte antérieur attend le backend sécurisé ; aucune opération Go n'est activée.
+
+## 12. Signature Android permanente — 24 décembre 2026
+
+- Certificat de publication créé par le propriétaire sur Android : fichier privé `vpn-ti-mbi-release.jks`, alias `vpn-ti-mbi-release`, validité déclarée jusqu'en 2054.
+- Le fichier et ses mots de passe restent hors du dépôt. Les secrets GitHub Actions sont `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` et `ANDROID_KEY_ALIAS`.
+- Empreinte SHA-1 : `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3`.
+- Empreinte SHA-256 : `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+- Le workflow doit obligatoirement signer chaque APK Release avec ce certificat, vérifier les empreintes du fichier APK et échouer si un secret manque ou si une empreinte diffère. Aucun fallback de signature de test.
+- Le HWID pourra changer lors de la première installation de l'APK portant ce nouveau certificat. Après cela, les builds futurs doivent conserver le même certificat. Android peut toujours modifier ANDROID_ID après reset usine ou changement d'appareil/profil.
+- Aucun vrai client ni vrai Go avant le test physique de l'APK signé et la stabilité du HWID après effacement des données et réinstallation.
+- Détails techniques et procédure : [docs/13-SIGNATURE-ANDROID.md](13-SIGNATURE-ANDROID.md).
