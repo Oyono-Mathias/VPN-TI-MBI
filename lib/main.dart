@@ -14,7 +14,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.11+21';
+const _appVersion = '0.9.12+22';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -828,13 +828,13 @@ class _UserHomeState extends State<UserHome> {
       _settingsTab(),
     ];
     return Scaffold(
-      body: SafeArea(child: IndexedStack(index: _tab, children: pages)),
+      body: Container(decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF35246A), Color(0xFF171D49), Color(0xFF08152F)], stops: [0, .48, 1])), child: SafeArea(child: IndexedStack(index: _tab, children: pages))),
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 7),
-          decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(25),
-            border: Border.all(color: const Color(0xFF30385F)),
+          decoration: BoxDecoration(color: const Color(0xFF111A3D).withValues(alpha: .97), borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: const Color(0xFF303B70)),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: .22), blurRadius: 16, offset: const Offset(0, 5))]),
           child: Row(children: List<Widget>.generate(5, (index) {
             const icons = [Icons.home_rounded, Icons.person_rounded, Icons.share_rounded, Icons.receipt_long_rounded, Icons.settings_rounded];
@@ -847,12 +847,12 @@ class _UserHomeState extends State<UserHome> {
                 borderRadius: BorderRadius.circular(18),
                 onTap: () => setState(() => _tab = index),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(color: selected ? _purple : Colors.transparent, borderRadius: BorderRadius.circular(18)),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  decoration: BoxDecoration(color: selected ? const Color(0xFF5146B8) : Colors.transparent, borderRadius: BorderRadius.circular(22), border: selected ? Border.all(color: const Color(0xFF8174FF), width: 1.5) : null),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(icons[index], color: selected ? Colors.white : _muted, size: 21),
-                    const SizedBox(height: 3),
-                    Text(labels[index], maxLines: 1, style: TextStyle(color: selected ? Colors.white : _muted, fontSize: 9, fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
+                    Icon(icons[index], color: selected ? Colors.white : _muted, size: 23),
+                    const SizedBox(height: 4),
+                    Text(labels[index], maxLines: 1, style: TextStyle(color: selected ? Colors.white : _muted, fontSize: 10, fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
                   ]),
                 ),
               ),
@@ -900,117 +900,83 @@ Widget _page(List<Widget> children) => ListView(
   }
 
   Widget _homeTab() => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Container(width: 48, height: 48, alignment: Alignment.center,
-            decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [_purple, _blue])),
-            child: Text(widget.name.trim().isEmpty ? '?' : widget.name.trim()[0].toUpperCase(),
-              style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900))),
-          const SizedBox(width: 11),
-          Expanded(child: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900))),
-          Container(
-            key: const ValueKey('homeBalanceBadge'),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(color: _orange.withValues(alpha: .13), borderRadius: BorderRadius.circular(20)),
-            child: const Text('En attente', style: TextStyle(color: _orange, fontSize: 10, fontWeight: FontWeight.w900))),
-          IconButton(tooltip: 'Notifications',
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Aucune notification pour le moment.'))),
-            icon: const Icon(Icons.notifications_none_rounded, color: _muted)),
-        ]),
-        const SizedBox(height: 17),
-        Row(children: [
-          const Icon(Icons.circle, color: _orange, size: 10),
-          const SizedBox(width: 8),
-          const Expanded(child: Text('En attente', style: TextStyle(color: _orange, fontWeight: FontWeight.w800))),
-          Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18)),
-            child: const Text('Serveur · Auto', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800))),
-        ]),
-        const SizedBox(height: 16),
-        Container(width: double.infinity, padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [Color(0xFF303451), Color(0xFF26314B)], begin: Alignment.centerLeft, end: Alignment.centerRight),
-            borderRadius: BorderRadius.circular(25),
-            border: Border.all(color: const Color(0xFF454B69)),
-          ),
-          child: Row(children: [
-            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Glisser pour connecter', style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900)),
-              SizedBox(height: 7),
-              Text('En attente d’activation par ton revendeur', style: TextStyle(color: Color(0xFFD0D2DF), fontSize: 11, height: 1.35)),
-            ])),
-            Container(width: 58, height: 58,
-              decoration: const BoxDecoration(color: Color(0xFF687084), shape: BoxShape.circle),
-              child: const Icon(Icons.power_settings_new_rounded, color: Color(0xFFFFC46B), size: 31)),
-          ])),
-        const SizedBox(height: 15),
-        GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 11, mainAxisSpacing: 11, childAspectRatio: 1.82,
-          children: const [
-            _HomeMetricCard(label: 'Reçu', value: 'Indisponible', icon: Icons.south_west_rounded),
-            _HomeMetricCard(label: 'Envoyé', value: 'Indisponible', icon: Icons.north_east_rounded),
-            _HomeMetricCard(label: 'Durée', value: 'Indisponible', icon: Icons.timer_outlined),
-            _HomeMetricCard(label: 'Go restant', value: 'En attente', icon: Icons.data_usage_rounded),
-          ]),
-        const SizedBox(height: 13),
-        _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Expanded(child: Text('Débit', style: TextStyle(color: _muted, fontSize: 13, fontWeight: FontWeight.w800))),
-            Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(color: _orange.withValues(alpha: .12), borderRadius: BorderRadius.circular(14)),
-              child: const Text('En attente', style: TextStyle(color: _orange, fontSize: 10, fontWeight: FontWeight.w800))),
+            Container(width: 70, height: 70, alignment: Alignment.center,
+              decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF795CFF), Color(0xFF5548E8)])),
+              child: Text(widget.name.trim().isEmpty ? '?' : widget.name.trim()[0].toUpperCase(), style: const TextStyle(color: Colors.white, fontSize: 29, fontWeight: FontWeight.w900))),
+            const SizedBox(width: 13),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900, color: Colors.white)),
+              const SizedBox(height: 5),
+              Container(key: const ValueKey('homeBalanceBadge'), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                decoration: BoxDecoration(color: const Color(0xFF5146B8).withValues(alpha: .32), border: Border.all(color: const Color(0xFF796CFF)), borderRadius: BorderRadius.circular(20)),
+                child: const Text('En attente', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800))),
+            ])),
+            IconButton(tooltip: 'Notifications', onPressed: () => ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Aucune notification pour le moment.'))),
+              icon: const Icon(Icons.notifications_rounded, color: Colors.white, size: 29)),
           ]),
-          const SizedBox(height: 13),
-          const Row(children: [
-            Expanded(child: _Metric(label: 'Reçu', value: 'Indisponible')),
-            Expanded(child: _Metric(label: 'Envoyé', value: 'Indisponible')),
+          const SizedBox(height: 22),
+          Row(children: [
+            const Icon(Icons.circle, color: Color(0xFF9AA4C5), size: 11),
+            const SizedBox(width: 9),
+            const Expanded(child: Text('Non protégé', style: TextStyle(color: Color(0xFFAAB2D0), fontSize: 20, fontWeight: FontWeight.w900))),
+            Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              decoration: BoxDecoration(color: const Color(0xFF101735), borderRadius: BorderRadius.circular(22)),
+              child: const Text('Serveur · Auto ⚡', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800))),
           ]),
-          const SizedBox(height: 12),
-          Container(height: 112, width: double.infinity,
-            decoration: BoxDecoration(color: const Color(0xFF101735), borderRadius: BorderRadius.circular(13)),
-            child: const Center(child: Text('Les courbes apparaîtront après activation.',
-              textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 11)))),
-          const SizedBox(height: 10),
-          const Row(children: [
-            _ChartLegend(color: _blue, label: 'Reçu'),
-            SizedBox(width: 18),
-            _ChartLegend(color: _green, label: 'Envoyé'),
-          ]),
-        ])),
-        const SizedBox(height: 13),
-        _card(Row(children: [
-          Container(width: 46, height: 46,
-            decoration: BoxDecoration(color: _blue.withValues(alpha: .13), borderRadius: BorderRadius.circular(13)),
-            child: const Center(child: CustomPaint(key: ValueKey('telegramCommunityIcon'), size: Size(27, 27), painter: _TelegramMarkPainter()))),
-          const SizedBox(width: 12),
-          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Rejoignez notre communauté', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
-            SizedBox(height: 4),
-            Text('Retrouve nos actualités et nos conseils.', style: TextStyle(color: _muted, fontSize: 10)),
+          const SizedBox(height: 18),
+          Container(key: const ValueKey('homeConnectControl'), height: 88, padding: const EdgeInsets.symmetric(horizontal: 8),
+            decoration: BoxDecoration(color: const Color(0xFF171D49), borderRadius: BorderRadius.circular(48), border: Border.all(color: const Color(0xFF766BFF), width: 2), boxShadow: [BoxShadow(color: _purple.withValues(alpha: .20), blurRadius: 15)]),
+            child: Row(children: [
+              Container(width: 68, height: 68, decoration: BoxDecoration(color: const Color(0xFF5148C9), shape: BoxShape.circle, border: Border.all(color: const Color(0xFF7169FF), width: 2)),
+                child: const Icon(Icons.power_settings_new_rounded, color: Colors.white, size: 43)),
+              const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8),
+                child: Text('Glisser pour se connecter  »', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFAAB2D0), fontSize: 15, fontWeight: FontWeight.w900)))),
+            ])),
+          const SizedBox(height: 15),
+          GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 1.48,
+            children: const [
+              _HomeMetricCard(label: 'Reçu', value: 'Indisponible', icon: Icons.south_west_rounded),
+              _HomeMetricCard(label: 'Envoyé', value: 'Indisponible', icon: Icons.north_east_rounded),
+              _HomeMetricCard(label: 'Durée', value: 'Indisponible', icon: Icons.timer_outlined),
+              _HomeMetricCard(label: 'Go restant', value: 'En attente', icon: Icons.data_usage_rounded),
+            ]),
+          const SizedBox(height: 15),
+          _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Row(children: [
+              Expanded(child: Text('Débit', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900))),
+              Text('Total : Indisponible', style: TextStyle(color: _muted, fontSize: 12)),
+            ]),
+            const SizedBox(height: 12),
+            Container(height: 112, width: double.infinity, decoration: BoxDecoration(color: const Color(0xFF101735).withValues(alpha: .65), borderRadius: BorderRadius.circular(15)),
+              child: const Center(child: Text('Les mesures apparaîtront après activation.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12)))),
           ])),
-        ])),
-        const SizedBox(height: 15),
-        const Text('Accès rapide', style: TextStyle(color: _muted, fontSize: 13, fontWeight: FontWeight.w800)),
-        const SizedBox(height: 10),
-        Row(children: [
-          Expanded(child: _QuickAction(icon: Icons.copy_rounded, label: 'Partager mon HWID', onTap: _shareHomeHwid)),
-          const SizedBox(width: 8),
-          const Expanded(child: _QuickAction(icon: Icons.add_card_rounded, label: 'Recharger mes Go', enabled: false)),
-          const SizedBox(width: 8),
-          Expanded(child: _QuickAction(icon: Icons.help_outline_rounded, label: 'Aide', onTap: () {
-            showDialog<void>(context: context, builder: (context) => AlertDialog(
-              backgroundColor: _panel,
-              title: const Text('Besoin d’aide ?'),
-              content: const Text('Contacte ton revendeur pour toute question sur ton compte.'),
-              actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer'))],
-            ));
-          })),
+          const SizedBox(height: 14),
+          _card(Row(children: [
+            Container(width: 52, height: 52, decoration: const BoxDecoration(color: Color(0xFF229ED9), shape: BoxShape.circle),
+              child: const Center(child: CustomPaint(key: ValueKey('telegramCommunityIcon'), size: Size(30, 30), painter: _TelegramMarkPainter()))),
+            const SizedBox(width: 14),
+            const Expanded(child: Text('Rejoignez notre communauté', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15))),
+          ])),
+          const SizedBox(height: 18),
+          const Text('Accès rapide', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 11),
+          Row(children: [
+            Expanded(child: _QuickAction(icon: Icons.copy_rounded, label: 'Partager mon HWID', onTap: _shareHomeHwid)),
+            const SizedBox(width: 8),
+            const Expanded(child: _QuickAction(icon: Icons.add_card_rounded, label: 'Recharger mes Go', enabled: false)),
+            const SizedBox(width: 8),
+            Expanded(child: _QuickAction(icon: Icons.help_outline_rounded, label: 'Aide', onTap: () {
+              showDialog<void>(context: context, builder: (context) => AlertDialog(backgroundColor: _panel, title: const Text('Besoin d’aide ?'),
+                content: const Text('Contacte ton revendeur pour toute question sur ton compte.'), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer'))]));
+            })),
+          ]),
         ]),
-      ]));
+      );
 
-Widget _accountTab() => _page([
+  Widget _accountTab() => _page([
         _header('Mon compte'),
         const SizedBox(height: 18),
         _metricCard('Nom du client', widget.name, Icons.person_outline),
@@ -1145,35 +1111,24 @@ class _HomeMetricCard extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
-
   Color get _iconBackground => switch (label) {
-    'Reçu' => const Color(0xFF123C55),
-    'Envoyé' => const Color(0xFF123F3C),
-    'Durée' => const Color(0xFF3B315E),
-    _ => const Color(0xFF4A3A22),
+    'Reçu' => const Color(0xFF123C55), 'Envoyé' => const Color(0xFF123F3C), 'Durée' => const Color(0xFF3B315E), _ => const Color(0xFF4A3A22),
   };
-
   Color get _iconColor => switch (label) {
-    'Reçu' => _blue,
-    'Envoyé' => _green,
-    'Durée' => const Color(0xFFB7A1FF),
-    _ => _orange,
+    'Reçu' => _green, 'Envoyé' => _blue, 'Durée' => const Color(0xFFB7A1FF), _ => _orange,
   };
-
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-    decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF30385F))),
-    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Container(width: 38, height: 38,
-        decoration: BoxDecoration(color: _iconBackground, borderRadius: BorderRadius.circular(11)),
-        child: Icon(icon, color: _iconColor, size: 25)),
-      const SizedBox(height: 4),
-      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: const TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 2),
-      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white, fontSize: value == 'Indisponible' ? 16 : 14, fontWeight: FontWeight.w900)),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(color: const Color(0xFF1B214F), borderRadius: BorderRadius.circular(23), border: Border.all(color: const Color(0xFF202B5A))),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+      Row(children: [
+        Container(width: 36, height: 36, decoration: BoxDecoration(color: _iconBackground, shape: BoxShape.circle), child: Icon(icon, color: _iconColor, size: 22)),
+        const SizedBox(width: 9),
+        Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: _muted, fontSize: 12, fontWeight: FontWeight.w600))),
+      ]),
+      Center(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle(color: value == 'En attente' ? Colors.white : const Color(0xFFF4F5FF), fontSize: value == 'Indisponible' ? 18 : 20, fontWeight: FontWeight.w900))),
+      if (label == 'Reçu' || label == 'Envoyé') Container(height: 3, width: double.infinity, decoration: BoxDecoration(color: _iconColor.withValues(alpha: .65), borderRadius: BorderRadius.circular(5))),
     ]),
   );
 }

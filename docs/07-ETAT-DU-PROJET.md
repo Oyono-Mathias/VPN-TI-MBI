@@ -637,3 +637,15 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Run : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/51593448359
 - [x] Correction du run 94 : retrait du paramètre facultatif `super.key` inutilisé dans `_HomeMetricCard`. Aucun test supprimé ou affaibli.
 - [ ] Test physique de la version 0.9.11+21 sur téléphone.
+
+
+## Nouvelle maquette Accueil — version 0.9.12+22 — 24/12/2026
+- [x] Reprise de la maquette fournie : fond dégradé bleu nuit/violet, en-tête agrandi, état et serveur alignés, commande horizontale, cartes 2x2, panneau Débit, communauté et barre inférieure.
+- [x] État actuellement affiché : « Non protégé » gris. Aucun état « Protégé » vert sans connexion VPN réellement établie.
+- [x] Commande de connexion reste visuelle et inactive : aucune connexion VPN réelle n'est encore intégrée.
+- [x] Mesures Reçu/Envoyé/Durée et Débit restent indisponibles ; aucun chiffre ni graphique fictif.
+- [x] Go restant reste « En attente » tant qu'aucun solde réel n'est fourni.
+- [x] HWID, Firebase, certificat et configuration de signature laissés intacts.
+- [x] Version attribuée : 0.9.12+22 (0.9.11+21 déjà publiée).
+- [ ] Analyse Flutter, tests complets, APK signé, empreintes et artefact à confirmer.
+- [ ] Test physique de la nouvelle maquette sur téléphone.

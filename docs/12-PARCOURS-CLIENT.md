@@ -199,3 +199,15 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Le badge d'attente est orange ; les mesures restent « Indisponible » sans données réelles.
 - La correction de l'analyse du run 94 n'a supprimé aucun test.
 - Test physique de cette version encore nécessaire.
+
+
+## Référence visuelle Accueil fournie par le propriétaire — 24/12/2026
+- Les deux captures définissent le rendu cible des états Non protégé et Protégé.
+- Fond dégradé bleu nuit/violet ; en-tête avec avatar rond violet, nom, badge de solde et cloche.
+- Ligne d'état avec indicateur à gauche et serveur Auto à droite.
+- Grand contrôle horizontal arrondi avec bouton power circulaire ; violet/gris en état non protégé, turquoise/vert uniquement lorsque la connexion est réellement établie.
+- Cartes Reçu, Envoyé, Durée et Go restant en grille 2x2 ; icône colorée et valeur principale visible.
+- Panneau Débit large, carte communauté Telegram, accès rapides et barre inférieure flottante.
+- Sans moteur VPN ni mesures réseau : afficher « Non protégé », « En attente » et « Indisponible » selon les données réelles. Ne jamais dessiner de courbe ni afficher un débit inventé.
+- Le bouton reste visuel et inactif tant que la connexion VPN réelle n'est pas implémentée.
+- Implémentation visuelle : version 0.9.12+22. Aucun changement à la signature, au HWID ou à Firebase.

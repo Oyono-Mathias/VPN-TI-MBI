@@ -607,3 +607,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Artefact publié : 17771266697.
 - [x] Correction ciblée de l'erreur run 94 ; aucun test supprimé, désactivé ou affaibli.
 - [ ] Test physique sur le téléphone de la version 0.9.11+21.
+
+
+## Nouvelle maquette Accueil — version 0.9.12+22
+- [x] Vérifier la disposition générale selon les captures de référence.
+- [x] Vérifier l'état non protégé gris ; aucun faux état protégé.
+- [x] Vérifier que le contrôle reste inactif en l'absence de moteur VPN.
+- [x] Vérifier l'absence de faux chiffres, de fausses courbes et de faux Go.
+- [ ] Analyse Flutter et tous les tests sans suppression ni affaiblissement.
+- [ ] Construire l'APK signé et vérifier les empreintes permanentes.
+- [ ] Installer sur téléphone et comparer visuellement aux captures.
