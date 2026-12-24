@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/widgets.dart' show AnimatedContainer, ListView, SizedBox, ValueKey;
+import 'package:flutter/widgets.dart' show AnimatedContainer, ListView, Scrollable, SizedBox, ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 import 'package:vpn_ti_mbi/services/app_startup.dart';
@@ -165,6 +165,12 @@ void main() {
     expect(find.text('Auto'), findsOneWidget);
     await tester.drag(find.byType(ListView).first, const Offset(0, -600));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Rejoignez notre communauté'),
+      350,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Indisponible'), findsWidgets);
     expect(find.text('0 Go'), findsNothing);
     for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
@@ -192,7 +198,8 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(const VpnTiMbiApp(initialData: testStartup));
     await tester.pumpAndSettle();
-    expect(find.text('Activation en attente'), findsOneWidget);
+    expect(find.text('Go restant · En attente'), findsOneWidget);
+    expect(find.text('Glisser pour connecter'), findsOneWidget);
     await tester.tap(find.text('Compte'));
     await tester.pumpAndSettle();
     expect(find.text('Mathias'), findsOneWidget);

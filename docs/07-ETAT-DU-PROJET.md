@@ -519,3 +519,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Actions sans service relié : Recharger désactivé ; Telegram signalé « Bientôt » sans URL inventée ; Partager mon HWID utilise la valeur réelle du téléphone ; Aide affiche une consigne simple.
 - Nouvelle version attribuée : 0.9.9+19 (après 0.9.8+18). HWID, Firebase et signature Android permanente non modifiés.
 - Prochaine vérification : analyse, tests, APK Release signé, empreintes puis test physique.
+
+
+## Diagnostic du run 87 — tests de la nouvelle maquette Accueil — 24/12/2026
+- [x] Analyse Flutter réussie : `No issues found!`.
+- [x] Lire le log complet du job 87.
+- [x] 14 tests réussis, 2 tests échoués ; aucun APK fabriqué.
+- [x] Première erreur : le test des cinq onglets cherchait « Rejoignez notre communauté » avant d'avoir fait défiler assez loin la nouvelle page Accueil (ligne 156 de `test/widget_test.dart`). Correction : faire défiler jusqu'à cette carte avec `scrollUntilVisible`, assertion conservée.
+- [x] Deuxième erreur : le test de redémarrage attendait l'ancien libellé « Activation en attente », remplacé dans la nouvelle maquette. Correction : vérifier le nouvel état d'accueil « Go restant · En attente » et le contrôle « Glisser pour connecter », puis continuer à vérifier le nom dans Compte.
+- [x] Aucun test supprimé ni assoupli. Version conservée à 0.9.9+19 car aucun APK n'a été publié.
+- [ ] Confirmer tous les tests, l'APK signé, les empreintes et l'artefact du prochain run.

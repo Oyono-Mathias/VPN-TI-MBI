@@ -520,3 +520,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Analyse Flutter et totalité des tests.
 - [ ] APK signé, empreintes vérifiées et artefact publié.
 - [ ] Test physique de la nouvelle version.
+
+
+## Diagnostic run 87 — corrections de tests — 24/12/2026
+- [x] Analyse réussie.
+- [x] Test de la carte communauté : défilement jusqu'au widget réellement présent plus bas dans la page.
+- [x] Test de redémarrage : assertions alignées sur le nouvel Accueil, tout en vérifiant que le profil local reste présent dans Compte.
+- [x] Les contrôles fonctionnels restent présents ; aucun test supprimé ou affaibli.
+- [ ] Relancer tous les tests, construire l'APK signé et vérifier les empreintes.
