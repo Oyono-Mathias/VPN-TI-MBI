@@ -14,7 +14,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.9+19';
+const _appVersion = '0.9.10+20';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -840,15 +840,22 @@ class _UserHomeState extends State<UserHome> {
             const icons = [Icons.home_rounded, Icons.person_rounded, Icons.share_rounded, Icons.receipt_long_rounded, Icons.settings_rounded];
             const labels = ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages'];
             final selected = _tab == index;
-            return Expanded(child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => setState(() => _tab = index),
-              child: Padding(padding: const EdgeInsets.symmetric(vertical: 5),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(icons[index], color: selected ? _purple : _muted, size: 21),
-                  const SizedBox(height: 3),
-                  Text(labels[index], maxLines: 1, style: TextStyle(color: selected ? _purple : _muted, fontSize: 9, fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
-                ])),
+            return Expanded(child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: InkWell(
+                key: ValueKey('homeTabItem$index'),
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => setState(() => _tab = index),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  decoration: BoxDecoration(color: selected ? _purple : Colors.transparent, borderRadius: BorderRadius.circular(18)),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(icons[index], color: selected ? Colors.white : _muted, size: 21),
+                    const SizedBox(height: 3),
+                    Text(labels[index], maxLines: 1, style: TextStyle(color: selected ? Colors.white : _muted, fontSize: 9, fontWeight: selected ? FontWeight.w900 : FontWeight.w600)),
+                  ]),
+                ),
+              ),
             ));
           })),
         ),
@@ -922,31 +929,33 @@ Widget _page(List<Widget> children) => ListView(
         const SizedBox(height: 16),
         Container(width: double.infinity, padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [_purple, _blue], begin: Alignment.centerLeft, end: Alignment.centerRight),
+            gradient: const LinearGradient(colors: [Color(0xFF303451), Color(0xFF26314B)], begin: Alignment.centerLeft, end: Alignment.centerRight),
             borderRadius: BorderRadius.circular(25),
-            boxShadow: [BoxShadow(color: _purple.withValues(alpha: .22), blurRadius: 20, offset: const Offset(0, 8))]),
+            border: Border.all(color: const Color(0xFF454B69)),
+          ),
           child: Row(children: [
             const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Glisser pour connecter', style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900)),
               SizedBox(height: 7),
-              Text('En attente d’activation par ton revendeur', style: TextStyle(color: Colors.white, fontSize: 11, height: 1.35)),
+              Text('En attente d’activation par ton revendeur', style: TextStyle(color: Color(0xFFD0D2DF), fontSize: 11, height: 1.35)),
             ])),
-            Container(width: 58, height: 58, decoration: const BoxDecoration(color: _green, shape: BoxShape.circle),
-              child: const Icon(Icons.power_settings_new_rounded, color: Colors.white, size: 31)),
+            Container(width: 58, height: 58,
+              decoration: const BoxDecoration(color: Color(0xFF687084), shape: BoxShape.circle),
+              child: const Icon(Icons.power_settings_new_rounded, color: Color(0xFFFFC46B), size: 31)),
           ])),
         const SizedBox(height: 15),
         GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 11, mainAxisSpacing: 11, childAspectRatio: 1.28,
+          crossAxisSpacing: 11, mainAxisSpacing: 11, childAspectRatio: 1.58,
           children: const [
             _HomeMetricCard(label: 'Reçu', value: 'Indisponible', icon: Icons.south_west_rounded),
             _HomeMetricCard(label: 'Envoyé', value: 'Indisponible', icon: Icons.north_east_rounded),
             _HomeMetricCard(label: 'Durée', value: 'Indisponible', icon: Icons.timer_outlined),
-            _HomeMetricCard(label: 'Go restant', value: 'En attente', icon: Icons.data_usage_rounded, showProgress: true),
+            _HomeMetricCard(label: 'Go restant', value: 'En attente', icon: Icons.data_usage_rounded),
           ]),
         const SizedBox(height: 13),
         _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Expanded(child: Text('DÉBIT', style: TextStyle(color: _muted, fontSize: 11, fontWeight: FontWeight.w900, letterSpacing: 1))),
+            const Expanded(child: Text('Débit', style: TextStyle(color: _muted, fontSize: 13, fontWeight: FontWeight.w800))),
             Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(color: _orange.withValues(alpha: .12), borderRadius: BorderRadius.circular(14)),
               child: const Text('En attente', style: TextStyle(color: _orange, fontSize: 10, fontWeight: FontWeight.w800))),
@@ -970,18 +979,18 @@ Widget _page(List<Widget> children) => ListView(
         ])),
         const SizedBox(height: 13),
         _card(Row(children: [
-          Container(width: 42, height: 42, decoration: BoxDecoration(color: _blue.withValues(alpha: .13), shape: BoxShape.circle),
-            child: const Icon(Icons.send_rounded, color: _blue)),
+          Container(width: 46, height: 46,
+            decoration: BoxDecoration(color: _blue.withValues(alpha: .13), borderRadius: BorderRadius.circular(13)),
+            child: const Center(child: CustomPaint(key: ValueKey('telegramCommunityIcon'), size: Size(27, 27), painter: _TelegramMarkPainter()))),
           const SizedBox(width: 12),
           const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Rejoignez notre communauté', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
             SizedBox(height: 4),
             Text('Retrouve nos actualités et nos conseils.', style: TextStyle(color: _muted, fontSize: 10)),
           ])),
-          const Text('Bientôt', style: TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w800)),
         ])),
         const SizedBox(height: 15),
-        const Text('ACCÈS RAPIDE', style: TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1)),
+        const Text('Accès rapide', style: TextStyle(color: _muted, fontSize: 13, fontWeight: FontWeight.w800)),
         const SizedBox(height: 10),
         Row(children: [
           Expanded(child: _QuickAction(icon: Icons.copy_rounded, label: 'Partager mon HWID', onTap: _shareHomeHwid)),
@@ -1130,37 +1139,73 @@ Widget _accountTab() => _page([
 
 
 class _HomeMetricCard extends StatelessWidget {
-  const _HomeMetricCard({required this.label, required this.value, required this.icon, this.showProgress = false});
+  const _HomeMetricCard({required this.label, required this.value, required this.icon});
   final String label;
   final String value;
   final IconData icon;
-  final bool showProgress;
+
+  Color get _iconBackground => switch (label) {
+    'Reçu' => const Color(0xFF123C55),
+    'Envoyé' => const Color(0xFF123F3C),
+    'Durée' => const Color(0xFF3B315E),
+    _ => const Color(0xFF4A3A22),
+  };
+
+  Color get _iconColor => switch (label) {
+    'Reçu' => _blue,
+    'Envoyé' => _green,
+    'Durée' => const Color(0xFFB7A1FF),
+    _ => _orange,
+  };
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
     decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(18), border: Border.all(color: const Color(0xFF30385F))),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Row(children: [
-        Icon(icon, color: _blue, size: 17),
-        const SizedBox(width: 6),
-        Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: _muted, fontSize: 11, fontWeight: FontWeight.w700))),
-      ]),
-      const Spacer(),
-      Row(children: [
-        if (showProgress) SizedBox(width: 42, height: 42,
-          child: Stack(alignment: Alignment.center, children: [
-            const CircularProgressIndicator(value: 0, strokeWidth: 4, backgroundColor: Color(0xFF30385F), valueColor: AlwaysStoppedAnimation<Color>(_green)),
-            const Text('—', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900)),
-          ])),
-        if (showProgress) const SizedBox(width: 9),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(value, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900)),
-          if (showProgress) const Text('Sur En attente', style: TextStyle(color: _muted, fontSize: 9)),
-        ])),
-      ]),
+    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Container(width: 36, height: 36,
+        decoration: BoxDecoration(color: _iconBackground, borderRadius: BorderRadius.circular(11)),
+        child: Icon(icon, color: _iconColor, size: 23)),
+      const SizedBox(height: 6),
+      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 3),
+      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+        style: TextStyle(color: Colors.white, fontSize: value == 'Indisponible' ? 14 : 13, fontWeight: FontWeight.w900)),
     ]),
   );
+}
+
+class _TelegramMarkPainter extends CustomPainter {
+  const _TelegramMarkPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = size.width / 24;
+    final path = Path()
+      ..moveTo(1.2, 11.1)
+      ..lineTo(21.9, 3.1)
+      ..cubicTo(22.9, 2.7, 23.8, 3.3, 23.4, 4.5)
+      ..lineTo(19.9, 21.1)
+      ..cubicTo(19.6, 22.3, 18.9, 22.6, 17.9, 22.0)
+      ..lineTo(12.1, 17.7)
+      ..lineTo(9.2, 20.5)
+      ..cubicTo(8.7, 21.0, 8.3, 20.6, 8.3, 19.9)
+      ..lineTo(8.5, 15.0)
+      ..lineTo(18.5, 6.0)
+      ..cubicTo(18.9, 5.6, 18.4, 5.4, 17.9, 5.7)
+      ..lineTo(5.8, 13.3)
+      ..lineTo(1.0, 11.8)
+      ..cubicTo(0.0, 11.5, 0.2, 11.3, 1.2, 11.1)
+      ..close();
+    canvas.save();
+    canvas.scale(scale);
+    canvas.drawPath(path, Paint()..color = const Color(0xFF229ED9)..style = PaintingStyle.fill);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _TelegramMarkPainter oldDelegate) => false;
 }
 
 class _ChartLegend extends StatelessWidget {

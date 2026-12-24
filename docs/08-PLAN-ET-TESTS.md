@@ -568,3 +568,15 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] SHA-1 et SHA-256 identiques au certificat permanent, voir docs/07-ETAT-DU-PROJET.md.
 - [x] Artefact 17769201201 publié dans le run 92.
 - [ ] Test physique de la version 0.9.9+19 sur le téléphone.
+
+
+## Finition Accueil — version 0.9.10+20 — 24/12/2026
+- [x] Cartes compactes et contenu centré.
+- [x] Valeurs « Indisponible » plus visibles.
+- [x] Aucune mention « Sur En attente » ; le solde reste « En attente » sans total fictif.
+- [x] Bouton non actif assombri ; bouton power gris/orange.
+- [x] Onglet sélectionné violet plein avec texte et icône blancs.
+- [x] Titres en casse normale.
+- [x] Icône Telegram vectorielle bleue, sans faux lien.
+- [x] Tests ajoutés pour absence de « Sur En attente », absence de « Bientôt », titres et version.
+- [ ] Analyse, tests, APK signé et empreintes à confirmer par le run CI.

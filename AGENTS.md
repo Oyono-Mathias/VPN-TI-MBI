@@ -220,3 +220,7 @@ La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`
 - Ne jamais publier deux APK différents avec la même version, même pour une petite correction.
 - Un run échoué qui n'a publié aucun APK ne consomme pas le numéro de version ; un APK signé publié le consomme définitivement.
 - Un commit documentaire seul qui ne doit pas produire d'APK doit porter le marqueur [skip ci] afin d'éviter une deuxième publication avec la même version.
+
+
+## Règle de version confirmée
+La version 0.9.9+19 a été publiée au run 92. La correction suivante doit donc porter un numéro inédit : 0.9.10+20. Ne jamais réutiliser 0.9.9+19 pour un nouvel APK.

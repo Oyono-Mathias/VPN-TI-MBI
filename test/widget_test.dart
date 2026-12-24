@@ -149,11 +149,18 @@ void main() {
     expect(find.text('Connecter'), findsNothing);
     expect(find.text('Glisser pour connecter'), findsOneWidget);
     expect(find.text('Go restant · En attente'), findsOneWidget);
+    expect(find.text('Sur En attente'), findsNothing);
     expect(find.text('En attente'), findsWidgets);
     expect(find.text('Reçu'), findsWidgets);
     expect(find.text('Envoyé'), findsWidgets);
     expect(find.text('Durée'), findsOneWidget);
     expect(find.text('Rejoignez notre communauté'), findsOneWidget);
+    expect(find.text('Bientôt'), findsNothing);
+    expect(find.text('DÉBIT'), findsNothing);
+    expect(find.text('ACCÈS RAPIDE'), findsNothing);
+    expect(find.text('Débit'), findsOneWidget);
+    expect(find.text('Accès rapide'), findsOneWidget);
+    expect(find.byKey(const ValueKey('telegramCommunityIcon')), findsOneWidget);
     expect(find.text('Partager mon HWID'), findsOneWidget);
     expect(find.text('Recharger mes Go'), findsOneWidget);
     expect(find.text('Aide'), findsOneWidget);
@@ -174,7 +181,7 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.9+19'), findsOneWidget);
+    expect(find.text('0.9.10+20'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -183,7 +190,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.9+19'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.10+20'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

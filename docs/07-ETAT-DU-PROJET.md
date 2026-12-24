@@ -586,3 +586,15 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - FAIT : maquette Accueil intégrée ; version 0.9.9+19 signée ; analyse et 16 tests verts.
 - EN COURS : test physique de cette version sur téléphone.
 - RESTE À FAIRE : vérifier l'affichage sur téléphone, puis raccorder ultérieurement les mesures réelles, les Go réels et l'activation serveur. Aucune vraie connexion VPN n'est activée par cette version.
+
+
+## Finition visuelle Accueil — version 0.9.10+20 — 24/12/2026
+- [x] Cartes Reçu, Envoyé, Durée et Go restant compactées ; icônes plus grandes dans des carrés colorés ; contenu centré.
+- [x] Valeur « Indisponible » mise en évidence au centre des trois mesures sans données.
+- [x] Carte et badge Go restant restent sur la même valeur « En attente » ; retrait de « Sur En attente » et de tout pourcentage fictif.
+- [x] Bouton d'attente assombri ; cercle d'alimentation gris avec symbole orange. Le vert est réservé à l'état réellement protégé.
+- [x] Onglet inférieur actif en violet plein, icône et texte blancs.
+- [x] Titres « Débit » et « Accès rapide » en casse normale.
+- [x] Logo Telegram bleu dessiné en vecteur ; suppression du mot « Bientôt ». Aucun lien Telegram inventé.
+- [ ] Résultat du run CI et validation physique à compléter.
+- Version unique prévue : 0.9.10+20 (0.9.9+19 est déjà publiée au run 92).

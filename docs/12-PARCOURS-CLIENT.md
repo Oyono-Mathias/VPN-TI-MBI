@@ -170,3 +170,14 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Reçu, Envoyé, Durée et Débit restent « Indisponible » sans données réelles ; les courbes n'apparaissent pas avant réception de mesures.
 - L'état En attente reste le seul état réel. Le bouton de connexion ne démarre pas de VPN.
 - La carte communauté indique « Bientôt » ; aucun lien Telegram n'a été inventé.
+
+
+## Finition de la maquette Accueil — 24/12/2026
+- Cartes Reçu, Envoyé, Durée et Go restant plus basses, avec contenu centré et icônes agrandies dans des carrés colorés.
+- « Indisponible » apparaît comme valeur principale pour les mesures qui ne sont pas encore fournies par un serveur réel.
+- Go restant : tant qu'aucune donnée réelle n'est disponible, afficher seulement « En attente » ; ne jamais afficher « Sur En attente » ni un pourcentage inventé.
+- En attente : bouton visuellement sombre et inactif, power gris/orange. Vert réservé à l'état Protégé réellement confirmé.
+- Menu inférieur : onglet actif sur fond violet plein #6c5ce7, texte et icône blancs.
+- Titres « Débit » et « Accès rapide » en casse normale.
+- Communauté : symbole Telegram bleu en vecteur, sans mention « Bientôt » ni adresse inventée.
+- Version corrigée : 0.9.10+20, car 0.9.9+19 a déjà été publiée au run 92.
