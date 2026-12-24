@@ -351,3 +351,11 @@ ANDROID_ID est lié au contexte de signature de l'application, au profil Android
 6. Les trois valeurs doivent être identiques entre elles. Envoyer seulement le résultat et les HWID si nécessaire, jamais le certificat ni ses mots de passe.
 
 Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier ANDROID_ID ; ces cas sont hors de ce test de continuité.
+
+## Correction run 71 — secret d'alias — 24 décembre 2026
+
+- [x] Lire le log complet du run 71.
+- [x] Identifier l'échec exact : valeur du secret `ANDROID_KEY_ALIAS` différente de l'alias attendu.
+- [x] Conserver les quatre contrôles de présence des secrets.
+- [x] Nettoyer uniquement les espaces et retours à la ligne accidentels, puis comparer strictement l'alias.
+- [ ] Relancer analyse, tous les tests, compilation signée, vérification SHA-1/SHA-256 et publication.

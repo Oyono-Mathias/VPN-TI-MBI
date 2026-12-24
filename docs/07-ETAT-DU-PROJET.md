@@ -343,3 +343,13 @@ Le propriétaire a confirmé le test physique de l'APK run 69, version `0.8.0+9`
 
 ### Règle commerciale
 Aucun vrai client et aucun vrai Go avant que l'APK signé soit testé sur le téléphone et que le HWID soit identique après les trois contrôles physiques demandés.
+
+## Diagnostic du run 71 — valeur du secret alias — 24 décembre 2026
+
+- Run 71, commit `e75cd4c24af9ecad7a2811247669c9ae397edf89`.
+- Génération Android, configuration Firebase/signature, dépendances, `flutter analyze` et les 13 tests : réussis.
+- Échec pendant l'étape « Construire et vérifier l'APK signé », avant la compilation Release.
+- Première erreur exacte : `Le secret ANDROID_KEY_ALIAS ne correspond pas à l'alias permanent attendu.`
+- Le secret est présent (sinon l'erreur aurait été « Secret GitHub manquant »). Sa valeur contient probablement des espaces ou retours à la ligne ajoutés au collage ; la valeur réelle n'est jamais affichée.
+- Correction ciblée : retirer les espaces et retours à la ligne de la valeur en mémoire avant de comparer à l'alias confirmé `vpn-ti-mbi-release`. Le contrôle strict reste actif. Aucun secret n'est affiché.
+- Aucun APK ni artefact signé n'a été publié par le run 71. Aucun test n'a été supprimé ou affaibli.

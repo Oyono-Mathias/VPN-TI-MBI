@@ -67,6 +67,10 @@ jobs:
             fi
           done
 
+          # GitHub Secret peut contenir un espace ou un retour à la ligne ajouté au collage.
+          ANDROID_KEY_ALIAS="$(printf '%s' "$ANDROID_KEY_ALIAS" | tr -d '[:space:]')"
+          export ANDROID_KEY_ALIAS
+
           if [[ "$ANDROID_KEY_ALIAS" != "vpn-ti-mbi-release" ]]; then
             echo "::error::Le secret ANDROID_KEY_ALIAS ne correspond pas à l'alias permanent attendu."
             exit 1

@@ -51,3 +51,7 @@ Aucun vrai client, aucune vente et aucun Go réel avant :
 5. la confirmation que les trois valeurs de contrôle sont identiques au HWID initial.
 
 La signature de l'APK ne signifie pas que les opérations de quota, stock, recharge ou tunnel VPN sont déjà implémentées.
+
+## Premier contrôle CI — run 71
+
+Le run 71 a réussi l'analyse et les 13 tests, puis a arrêté la signature avant compilation car la valeur du secret d'alias ne correspondait pas strictement à l'alias attendu. Le workflow a été ajusté pour enlever les espaces/retours à la ligne accidentels avant le contrôle. Le secret n'a pas été affiché et aucun APK non signé ou signé par une clé de test n'a été publié.
