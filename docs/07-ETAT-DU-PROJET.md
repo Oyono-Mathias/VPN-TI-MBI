@@ -697,3 +697,10 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Cause : la variable d'état préparatoire était présente mais la version de l'écran Accueil ne lisait pas encore cet état.
 - [x] Correction : l'état est maintenant utilisé pour afficher « Non protégé » gris ou préparer « Protégé » vert ; il reste strictement faux tant que le vrai service VPN n'existe pas.
 - [ ] Relancer analyse, tests, APK signé et empreintes.
+
+
+## Diagnostic run 101 — 24/12/2026
+- [x] Première erreur : import manquant pour `launchUrl` et `LaunchMode` après ajout des raccourcis d’applications.
+- [x] Deux avertissements : ancien partage HWID d’Accueil et ancien composant `_QuickAction` devenus inutilisés.
+- [x] Correction ciblée : ajout de l’import `url_launcher`, retrait du seul ancien partage d’Accueil remplacé par les nouveaux raccourcis, retrait du composant visuel inutilisé. Les autres fonctions de partage restent présentes.
+- [ ] Relancer analyse, tests, APK signé et vérification de signature.

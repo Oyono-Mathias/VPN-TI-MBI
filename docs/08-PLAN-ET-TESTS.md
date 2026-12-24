@@ -653,3 +653,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Analyse bloquée par un champ d'état VPN non utilisé.
 - [x] Correction de l'écran pour lire l'état VPN, toujours verrouillé sur déconnecté avant intégration réelle.
 - [ ] Relancer tous les contrôles sans retirer ni affaiblir de test.
+
+
+## Diagnostic run 101 — 24/12/2026
+- [x] Analyse : import url_launcher manquant ; anciens éléments _shareHomeHwid et _QuickAction inutilisés.
+- [x] Correction des références sans toucher aux autres fonctions de partage ni retirer de tests.
+- [ ] Relancer analyse complète et les 16 tests existants.

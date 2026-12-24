@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'services/app_startup.dart';
 
@@ -894,13 +895,6 @@ Widget _page(List<Widget> children) => ListView(
         children: children,
       );
 
-  Future<void> _shareHomeHwid() async {
-    await SharePlus.instance.share(ShareParams(
-      title: 'Mon identifiant VPN TI MBI',
-      text: 'Bonjour, voici mon HWID VPN TI MBI :\\n${widget.hwid}',
-    ));
-  }
-
   Widget _homeTab() => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1205,28 +1199,5 @@ class _TelegramMarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TelegramMarkPainter oldDelegate) => false;
-}
-
-class _QuickAction extends StatelessWidget {
-  const _QuickAction({required this.icon, required this.label, this.onTap, this.enabled = true});
-  final IconData icon;
-  final String label;
-  final VoidCallback? onTap;
-  final bool enabled;
-
-  @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: enabled ? onTap : null,
-    borderRadius: BorderRadius.circular(15),
-    child: Container(constraints: const BoxConstraints(minHeight: 82),
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 11),
-      decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(15), border: Border.all(color: const Color(0xFF30385F))),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(icon, color: enabled ? _blue : _muted, size: 20),
-        const SizedBox(height: 7),
-        Text(label, textAlign: TextAlign.center, style: TextStyle(color: enabled ? Colors.white : _muted, fontSize: 9, fontWeight: FontWeight.w700)),
-      ]),
-    ),
-  );
 }
 
