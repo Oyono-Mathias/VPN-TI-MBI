@@ -14,7 +14,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.1+11';
+const _appVersion = '0.9.2+12';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -666,17 +666,23 @@ class ActivationScreen extends StatelessWidget {
               )),
               const SizedBox(height: 18),
               if (onRetry != null) OutlinedButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: const Text('Réessayer')),
-              const SizedBox(height: 8),
-              SizedBox(height: 52, child: FilledButton(onPressed: onContinue, child: const Text('Aller à l’accueil'))),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               const Text('Le tunnel VPN reste désactivé tant que le serveur sécurisé ne confirme pas ton compte et ton quota.',
                   textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 11, height: 1.4)),
             ],
           ),
         ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            child: SizedBox(
+              height: 52,
+              child: FilledButton(onPressed: onContinue, child: const Text('Aller à l’accueil')),
+            ),
+          ),
+        ),
       );
 }
-
 enum ActivationStatus { pending, active, suspended }
 
 class _HelpLine extends StatelessWidget {

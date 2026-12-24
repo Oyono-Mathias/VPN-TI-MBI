@@ -145,7 +145,7 @@ void main() {
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.1+11'), findsOneWidget);
+    expect(find.text('0.9.2+12'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -154,7 +154,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.text('Version 0.9.1+11'), findsOneWidget);
+    expect(find.text('Version 0.9.2+12'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {
@@ -177,8 +177,9 @@ void main() {
     await tester.tap(find.text('Suivant'));
     await tester.pumpAndSettle();
     expect(find.text('Activer ton compte'), findsOneWidget);
+    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     await tester.tap(find.text('Suivant'));
     await tester.pumpAndSettle();
-    expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
+    expect(find.text('Connexion protégée'), findsOneWidget);
   });
 }

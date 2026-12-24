@@ -119,7 +119,7 @@ Après validation :
 Chaque modification de code doit être livrée avec les tests et la documentation correspondante dans un seul commit atomique. Ne supprimer ni affaiblir aucun test.
 
 
-## Réalisation de l'interface — version 0.9.1+11
+## Réalisation de l'interface — version 0.9.2+12
 - Le bouton « Passer » conduit directement à l'écran 4 afin de demander le nom une seule fois ; les quatre points restent visibles.
 - Le HWID est affiché sur l'écran 2, avec Copier et Partager.
 - Après « Commencer », l'écran Activation présente les trois états graphiques prévus. Tant que le backend n'existe pas, seul l'état « En attente » est utilisé en production ; les états actif et suspendu sont des vues prêtes à être reliées à une réponse vérifiée du serveur.

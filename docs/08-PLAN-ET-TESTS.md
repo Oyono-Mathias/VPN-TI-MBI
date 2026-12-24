@@ -391,7 +391,7 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Empreintes SHA-1 et SHA-256 conformes au certificat permanent, confirmation du propriétaire.
 - [x] HWID définitif confirmé sur le téléphone de test.
 
-## Tests du parcours client — version 0.9.1+11
+## Tests du parcours client — version 0.9.2+12
 - [ ] Règles User avant bienvenue.
 - [ ] Quatre écrans, bouton Passer, quatre points et Suivant.
 - [ ] HWID visible seulement à partir de l'écran 2, Copier et Partager.
@@ -411,5 +411,16 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Corriger l'import manquant sans retirer l'assertion des quatre points.
 - [x] Remplacer l'import Flutter Material déprécié dans le test par `material_ui`.
 - [x] Corriger les remarques de style de l'analyseur.
-- [x] Augmenter la version APK de `0.9.0+10` à `0.9.1+11`.
+- [x] Augmenter la version APK de `0.9.0+10` à `0.9.2+12`.
 - [ ] Confirmer l'analyse, tous les tests, la compilation signée, les empreintes et l'artefact du nouveau run.
+
+
+## Diagnostic run 76 — bouton Activation et séquence hors ligne
+- [x] Analyse Flutter : `No issues found!`.
+- [x] Lire le log complet des tests.
+- [x] Première erreur : le bouton « Aller à l’accueil » n'était pas construit car placé trop bas dans la liste déroulante.
+- [x] Déplacer le bouton principal dans la barre fixe inférieure de l'écran Activation.
+- [x] Corriger la séquence du test hors ligne pour contrôler le HWID sur l'écran 2 avant d'avancer à l'écran 3.
+- [x] Conserver les assertions et les parcours testés.
+- [x] Attribuer une nouvelle version : `0.9.2+12`.
+- [ ] Confirmer tous les tests, l'APK signé, les empreintes et l'artefact du nouveau run.
