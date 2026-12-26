@@ -1088,6 +1088,9 @@ Widget _page(List<Widget> children) => ListView(
         ),
       ]);
 
+  void _openRecharge() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _RechargeScreen()));
+  void _openHelp() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _HelpScreen()));
+
   Widget _metricCard(String label, String value, IconData icon) => _card(
         Row(
           children: [
@@ -1166,8 +1169,6 @@ class _HelpScreen extends StatelessWidget {
   );
 }
 
-  void _openRecharge() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _RechargeScreen()));
-  void _openHelp() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _HelpScreen()));
 
 class _HomeMetricCard extends StatelessWidget {
   const _HomeMetricCard({required this.label, required this.value, required this.subtitle, required this.icon});
