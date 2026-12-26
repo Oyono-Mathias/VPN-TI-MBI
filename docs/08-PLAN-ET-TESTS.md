@@ -801,3 +801,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - Le code comptable est analysé par Flutter dans le workflow Android, mais le filtre de chemins Android ne surveillait que lib/main.dart et lib/services/**.
 - Ajout de lib/domain/** au filtre pour qu'une correction ou régression dans les modèles et services métier relance aussi l'analyse, les tests Flutter et le build Android.
 - Cette modification ne change ni l'application ni ses règles ; elle évite qu'un changement Dart pertinent échappe au contrôle Android.
+
+
+## Relance du workflow Android après correction du domaine
+
+- Le filtre du workflow Android couvre maintenant lib/domain/**.
+- Un commentaire de documentation a été ajouté dans le simulateur comptable pour faire entrer le fichier Dart du domaine dans les chemins surveillés et déclencher la vérification Android complète après la correction de l'analyse.
+- Aucun comportement ni test n'est modifié par ce commentaire.

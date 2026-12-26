@@ -67,6 +67,7 @@ class LedgerSandbox {
   final Map<String, SandboxResult> _requests = {};
   Future<void> _tail;
 
+  // Sérialise les opérations pour empêcher deux mouvements simultanés dans la simulation.
   Future<T> _serial<T>(FutureOr<T> Function() operation) async {
     final previous = _tail;
     final gate = Completer<void>();
