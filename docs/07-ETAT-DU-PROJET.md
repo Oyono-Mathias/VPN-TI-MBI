@@ -756,3 +756,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Signature Android permanente vérifiée : SHA-1 `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3` ; SHA-256 `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
 - [x] Artefact signé `17904026578`, run `51926574914`, expiration 02/01/2027.
 - [ ] Test physique des 14 écrans sur le téléphone à effectuer par le propriétaire.
+
+
+## Livraison validée — version 0.9.14+24 — run 112 — 26/12/2026
+- [x] Analyse Flutter réussie.
+- [x] 16 tests automatisés réussis.
+- [x] APK Release signé construit (50,6 Mo).
+- [x] Signature vérifiée : SHA-1 `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3` ; SHA-256 `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+- [x] Artefact GitHub Actions ID `17904566453`, run `51927422541`.
+- [ ] Test physique des 14 écrans par le propriétaire sur son téléphone.

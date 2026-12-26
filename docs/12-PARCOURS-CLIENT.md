@@ -253,3 +253,9 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Tests automatisés : 16 réussis au run 111.
 - APK signé permanent : construit et empreintes SHA-1/SHA-256 vérifiées.
 - Validation physique des écrans sur le téléphone : en attente du retour utilisateur.
+
+
+## Contrôle de livraison 0.9.14+24 — 26/12/2026
+- Run 112 : analyse Flutter réussie, 16 tests réussis, APK Release signé et empreintes permanentes conformes.
+- Les 14 écrans sont documentés et le parcours est couvert par les tests automatisés existants.
+- La validation visuelle finale sur téléphone reste à faire.

@@ -702,3 +702,12 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] 16 tests réussis, aucun test supprimé.
 - [x] APK Release signé construit et empreintes permanentes conformes.
 - [ ] Installer la version 0.9.14+24 sur le téléphone et vérifier les 14 écrans.
+
+
+## Résultat final run 112 — version 0.9.14+24 — 26/12/2026
+- [x] Analyse Flutter : succès.
+- [x] Tests Flutter : 16/16 réussis.
+- [x] APK Release : succès, 50,6 Mo.
+- [x] Empreintes du certificat permanent contrôlées et identiques à celles attendues.
+- [x] Artefact signé publié : `17904566453`.
+- [ ] Test manuel sur téléphone : vérifier bienvenue, activation, 5 onglets, Recharger et Aide.
