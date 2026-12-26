@@ -874,3 +874,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Correction du texte affiché en français simple : « Aucune mesure disponible pour le moment. » Les compteurs restent indisponibles tant qu'aucune mesure réelle n'est disponible ; aucune donnée fictive n'est ajoutée.
 - Aucun test n'est supprimé ou affaibli. Le test existant continue de vérifier l'absence du mot technique.
 - Le build Android et les tests Firestore n'ont pas été atteints après l'échec des tests Flutter. Aucun nouvel APK n'est disponible à ce stade.
+
+
+## Diagnostic du run 118 — test d'accueil contradictoire
+
+- Run : 52024791195 ; commit testé : 36bc3edfc2070fb4bf2299e9c6a2cd4d79e3fa39.
+- Compilation de libXray, préparation Android, intégration AAR et analyse Flutter réussies.
+- Échec de la suite Flutter : 34 tests réussis, 1 échec dans test/widget_test.dart.
+- Cause exacte : le même test exigeait successivement zéro puis trois widgets « Indisponible » sur le même écran, après la même stabilisation. La deuxième attente correspond au comportement attendu : les trois compteurs sans mesure réelle restent indisponibles.
+- Le test est corrigé en retirant uniquement l'attente impossible et en conservant l'exigence des trois compteurs indisponibles. Les attentes de version sont alignées sur 0.9.15+25.
+- Aucun test n'est supprimé ou affaibli. Le build APK n'a pas été lancé après l'échec des tests.
+- Xray n'est pas encore livré dans un APK validé ; aucun serveur ni profil VLESS/REALITY signé n'existe. Aucun état Protégé ne doit être annoncé.

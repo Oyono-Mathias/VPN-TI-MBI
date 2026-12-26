@@ -177,8 +177,8 @@ void main() {
     expect(find.textContaining('tunnel'), findsNothing);
     expect(find.text('Serveur · Auto ⚡'), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.text('Indisponible'), findsNothing);
     expect(find.text('0 Go'), findsNWidgets(1));
+    // Les trois compteurs sans mesure réelle doivent rester indisponibles.
     expect(find.text('Indisponible'), findsNWidgets(3));
     expect(find.text('Total : Indisponible'), findsOneWidget);
     expect(find.text('Activation en attente'), findsNWidgets(2));
@@ -191,7 +191,7 @@ void main() {
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Version application'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.14+24'), findsOneWidget);
+    expect(find.text('0.9.15+25'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -200,7 +200,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.14+24'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.15+25'), findsOneWidget);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

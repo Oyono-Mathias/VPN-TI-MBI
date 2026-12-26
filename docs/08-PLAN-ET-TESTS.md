@@ -817,3 +817,14 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - Correction du texte affiché en français simple : « Aucune mesure disponible pour le moment. » Les compteurs restent indisponibles tant qu'aucune mesure réelle n'est disponible ; aucune donnée fictive n'est ajoutée.
 - Aucun test n'est supprimé ou affaibli. Le test existant continue de vérifier l'absence du mot technique.
 - Le build Android et les tests Firestore n'ont pas été atteints après l'échec des tests Flutter. Aucun nouvel APK n'est disponible à ce stade.
+
+
+## Run 118 — correction du test d'accueil
+
+- [x] Analyse Flutter réussie ; moteur libXray compilé et AAR intégré au projet Android temporaire.
+- [x] Cause exacte identifiée : deux attentes incompatibles sur le nombre de widgets « Indisponible » dans test/widget_test.dart.
+- [x] Attente contradictoire retirée ; vérification des trois compteurs indisponibles conservée.
+- [x] Numéro de version attendu dans les tests aligné sur 0.9.15+25.
+- [ ] Relancer toute la suite Flutter.
+- [ ] Si tous les tests passent, construire l'APK signé, vérifier SHA-1/SHA-256 et mesurer sa taille.
+- [ ] Installer sur téléphone et vérifier autorisation Android, absence de faux état Protégé et arrêt propre.

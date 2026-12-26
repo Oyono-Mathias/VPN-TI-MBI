@@ -259,3 +259,8 @@ Le run 116 (ID 52019979858, commit bba6b0b5b1c8e649bcb7cd0b09cea139de9d74ae) a c
 - Correction du texte affiché en français simple : « Aucune mesure disponible pour le moment. » Les compteurs restent indisponibles tant qu'aucune mesure réelle n'est disponible ; aucune donnée fictive n'est ajoutée.
 - Aucun test n'est supprimé ou affaibli. Le test existant continue de vérifier l'absence du mot technique.
 - Le build Android et les tests Firestore n'ont pas été atteints après l'échec des tests Flutter. Aucun nouvel APK n'est disponible à ce stade.
+
+
+## Audit du run 118 — test d'accueil
+
+Le run 118 (52024791195) a correctement compilé libXray et intégré son AAR au projet Android généré. L'analyse Flutter est passée. Les tests se sont arrêtés à 34 réussites et 1 échec : test/widget_test.dart exigeait d'abord zéro widget « Indisponible », puis trois widgets du même texte, sans changement d'écran entre les deux attentes. La règle fonctionnelle attendue est bien trois compteurs indisponibles lorsque les mesures réelles ne sont pas disponibles. Le test conserve cette vérification et l'attente impossible a été retirée. Les vérifications de version ont été mises à jour vers 0.9.15+25. Aucun APK n'a été construit dans le run 118. La relance doit encore prouver tests verts, signature et taille APK. Le tunnel réel reste impossible sans VPS et profil VLESS/REALITY signé.
