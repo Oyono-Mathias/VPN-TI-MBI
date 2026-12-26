@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/widgets.dart' show AnimatedContainer, SizedBox, ValueKey;
+import 'package:flutter/widgets.dart' show AnimatedContainer, Scrollable, SizedBox, ValueKey;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 import 'package:vpn_ti_mbi/services/app_startup.dart';
