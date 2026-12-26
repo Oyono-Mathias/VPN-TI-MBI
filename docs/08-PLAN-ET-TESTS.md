@@ -770,3 +770,16 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Cause relevée : l'action Android demandait un paquet SDK supprimé nommé tools.
 - [x] Le workflow utilise maintenant le sdkmanager déjà installé et son chemin exact.
 - [ ] Relancer compilation, analyse, tests et signature APK.
+
+
+## Diagnostic et correction du run 115 — intégration libXray
+
+- [x] Compilation de libXray pour Android réussie.
+- [x] Copie de `libXray.aar` dans le projet Android généré réussie.
+- [x] Cause exacte identifiée : absence possible du bloc Gradle `dependencies` dans le modèle Flutter.
+- [x] Script corrigé pour créer le bloc si nécessaire, sans changer les tests.
+- [ ] Relancer l'analyse Flutter.
+- [ ] Exécuter tous les tests Flutter.
+- [ ] Construire l'APK signé et vérifier les empreintes du certificat permanent.
+- [ ] Vérifier la taille de l'APK et la taille ajoutée par libXray.
+- [ ] Installer et tester sur téléphone : autorisation Android, refus, état sans profil, arrêt propre.

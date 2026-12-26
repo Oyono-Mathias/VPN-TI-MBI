@@ -238,3 +238,10 @@ Le premier build du tunnel s'est arrêté sur sdkmanager: command not found. Le 
 
 ### Run 114 — paquet Android obsolète
 L'action android-actions/setup-android a échoué avec « Failed to find package 'tools' ». Le runner possède déjà le SDK sous /usr/local/lib/android/sdk/cmdline-tools/16.0. Le workflow a été simplifié pour appeler directement sdkmanager, accepter les licences et installer le NDK sans installer le paquet obsolète.
+
+
+## Audit tunnel VPN — run 115
+
+Le build 115 a réussi à compiler libXray depuis les sources officielles et à créer son archive Android AAR. L'échec est survenu ensuite dans le script qui prépare Gradle : le modèle Android Flutter généré ne contenait pas de bloc `dependencies`, et le script supposait qu'il existait toujours. Le script est corrigé pour ajouter la dépendance dans le bloc existant ou créer un nouveau bloc si nécessaire.
+
+À cette étape, aucun APK contenant Xray n'a encore été construit. La taille finale ajoutée à l'APK reste à mesurer après compilation Release. Le tunnel ne dispose d'aucune configuration serveur signée ; aucune connexion ne doit être déclarée Protégé.

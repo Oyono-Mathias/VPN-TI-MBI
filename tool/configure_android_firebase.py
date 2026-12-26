@@ -240,10 +240,13 @@ def main() -> None:
         if dependency in content:
             return
         match = re.search(r"(?ms)^dependencies\s*\{.*?^\}", content)
-        if not match:
-            raise RuntimeError(f"Bloc dependencies introuvable dans {path}")
-        block = match.group(0)
-        content = content[:match.start()] + block[:-1] + dependency + "\n}" + content[match.end():]
+        if match:
+            block = match.group(0)
+            content = content[:match.start()] + block[:-1] + dependency + "\n}" + content[match.end():]
+        else:
+            # Les modèles Flutter récents peuvent ne pas créer de bloc dependencies.
+            # On le crée explicitement pour déclarer la bibliothèque locale libXray.
+            content = content.rstrip() + "\n\ndependencies {\n" + dependency + "\n}\n"
         path.write_text(content, encoding="utf-8")
 
     if app_kts.exists():

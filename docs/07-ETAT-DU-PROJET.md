@@ -828,3 +828,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Le SDK et sdkmanager sont présents sous /usr/local/lib/android/sdk/cmdline-tools/16.0/bin ; seul le chemin n'était pas correctement préparé.
 - Correction : retirer l'action qui demandait le paquet obsolète, détecter sdkmanager directement, accepter les licences et installer le NDK avec son chemin complet.
 - Aucun APK ni test Flutter n'a été produit pendant ce run.
+
+
+## Diagnostic tunnel VPN — run 115
+
+- Run GitHub Actions : 52019225412, commit testé : a208be651aa2be70340a221677051296a0aef879.
+- Compilation du moteur officiel libXray : réussie.
+- Génération des fichiers Android et copie du fichier AAR : réussies.
+- Échec dans `tool/configure_android_firebase.py`, fonction `add_xray_dependency` : le modèle Android généré par Flutter ne contient pas toujours de bloc Gradle `dependencies`.
+- Correction : si le bloc existe, ajouter la dépendance locale dedans ; sinon, créer le bloc Gradle avec `implementation(files("libs/libXray.aar"))`.
+- Analyse Flutter, tests, APK et vérification de signature non exécutés pendant ce run.
+- Aucun APK tunnel n'est disponible. Le service reste sans profil réel et ne doit jamais annoncer Protégé sans tunnel ouvert.
