@@ -120,6 +120,20 @@ class LedgerSandbox {
     return SandboxResult(true, 'Code créé et stock gelé.', amountBytes: amountBytes);
   });
 
+  Future<SandboxResult> cancelCode({required String codeId}) => _serial(() {
+    final code = codes[codeId];
+    if (code == null || code.status != SandboxCodeStatus.available) {
+      return const SandboxResult(false, 'Code introuvable, utilisé ou déjà annulé.');
+    }
+    if (now().isAfter(code.createdAt.add(const Duration(hours: 24)))) {
+      return const SandboxResult(false, 'Délai de 24 heures dépassé.');
+    }
+    code.status = SandboxCodeStatus.cancelled;
+    reseller.frozenBytes -= code.amountBytes;
+    reseller.availableBytes += code.amountBytes;
+    return SandboxResult(true, 'Code annulé, stock restitué.', amountBytes: code.amountBytes);
+  });
+
   Future<SandboxResult> useCode({required String codeId, required String clientId}) => _serial(() {
     final code = codes[codeId];
     final client = clients[clientId];

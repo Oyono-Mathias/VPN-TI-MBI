@@ -772,9 +772,9 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Audit du dépôt et du dernier run 112 : version 0.9.14+24, 16 tests réussis, APK Release signé construit.
 - [x] Conclusion prudente : environ 20 % vers un lancement commercial réel.
 - [x] Fonctions non réalisées identifiées : tunnel Xray/VLESS, configuration signée, activation et comptabilité des Go, panneaux Revendeur/Admin, partage et sécurité de production.
-- [x] Risque urgent identifié : l'API GitHub indique que le dépôt est PUBLIC, contrairement aux anciens documents. Voir docs/14-AUDIT-TECHNIQUE.md.
+- [x] Dépôt GitHub public volontaire pour conserver les builds GitHub Actions gratuits ; passage en privé prévu avant le code serveur sensible.
 - [x] Audit détaillé et plan de finalisation ajoutés dans docs/14-AUDIT-TECHNIQUE.md.
-- [ ] Le propriétaire doit rendre le dépôt privé et tester physiquement les 14 écrans de la version 0.9.14+24.
+- [x] Le propriétaire confirme que les 14 écrans User de la version 0.9.14+24 sont testés et validés ; design fermé.
 - [ ] Aucune dépense serveur autorisée par cet audit.
 
 

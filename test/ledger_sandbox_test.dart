@@ -119,11 +119,11 @@ void main() {
 
   test('un code annulé ne peut pas être utilisé', () async {
     await ledger.createCode(codeId: 'CODE-2', amountBytes: bytesPerGo);
-    // Une annulation de code non utilisé rend son montant au stock.
-    ledger.codes['CODE-2']!.status = SandboxCodeStatus.cancelled;
-    ledger.reseller.frozenBytes -= bytesPerGo;
-    ledger.reseller.availableBytes += bytesPerGo;
+    final cancelled = await ledger.cancelCode(codeId: 'CODE-2');
     final result = await ledger.useCode(codeId: 'CODE-2', clientId: client.id);
+    expect(cancelled.success, isTrue);
+    expect(ledger.reseller.frozenBytes, 0);
+    expect(ledger.reseller.availableBytes, 20 * bytesPerGo);
     expect(result.success, isFalse);
     expect(client.remainingBytes, 0);
   });

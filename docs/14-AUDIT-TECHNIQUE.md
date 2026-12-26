@@ -127,9 +127,9 @@ Services prévus sur l'infrastructure :
 
 ## 7. Risques et points fragiles
 
-### Blocage urgent : dépôt GitHub public
+### Visibilité du dépôt GitHub — choix volontaire du propriétaire
 
-L'API GitHub indique que le dépôt Oyono-Mathias/VPN-TI-MBI est actuellement **public** (visibility=public, private=false), alors que les documents du projet disent qu'il est privé. Toute personne peut donc consulter et copier le code et les fichiers suivis. Le propriétaire doit corriger la visibilité dans GitHub Settings > General > Danger Zone > Change repository visibility > Make private, après avoir vérifié les éventuelles conséquences sur les accès et intégrations. Ne pas publier de secrets dans les commits.
+Le dépôt est public volontairement pour conserver les builds GitHub Actions gratuits. Le propriétaire prévoit de le rendre privé avant l'ajout du code serveur sensible. Ce choix n'est pas un blocage urgent. Pendant cette période, aucun secret serveur, mot de passe, clé privée, compte de service ou jeton ne doit être ajouté au dépôt.
 
 ### Configuration Firebase
 
