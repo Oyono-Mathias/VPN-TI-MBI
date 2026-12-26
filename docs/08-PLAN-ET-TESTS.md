@@ -745,3 +745,16 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Cas vérifiés : solde avant/après, stock insuffisant, code à usage unique, code annulé, annulation 24 h avec retour de la seule partie non consommée, zéro Go, expiration, blocage client, blocage revendeur, idempotence et concurrence.
 - [x] Aucun APK fabriqué ; version inchangée 0.9.14+24.
 - [ ] Traduire les mêmes règles en transactions du backend sécurisé et refaire les tests contre un vrai environnement de test avant toute opération réelle.
+
+
+## Tunnel Android — tests ajoutés
+
+- [ ] Premier glissement : demande officielle d'autorisation Android.
+- [ ] Refus : état Erreur, aucun tunnel ouvert.
+- [ ] Autorisation acceptée sans profil signé : erreur et message d'attente revendeur.
+- [ ] Aucun appel à VpnService.Builder.establish() sans profil vérifié.
+- [ ] Aucun faux état Protégé.
+- [ ] Reçu, Envoyé, Durée et Débit restent Indisponible sans mesures réelles.
+- [ ] Arrêt : état Non connecté.
+- [ ] HWID, signature et fondations financières inchangés.
+- [ ] Vérifier taille APK, empreintes SHA-1/SHA-256 et artefact après build.

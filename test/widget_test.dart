@@ -149,7 +149,7 @@ void main() {
     await enterHome(tester);
     expect(find.text('Connecter'), findsNothing);
     expect(find.text('Glisser pour se connecter  »'), findsOneWidget);
-    expect(find.text('Non protégé'), findsOneWidget);
+    expect(find.text('Non connecté'), findsOneWidget);
     expect(find.byKey(const ValueKey('homeConnectControl')), findsOneWidget);
     expect(find.text('Go restant · En attente'), findsNothing);
     expect(find.text('Activation en attente'), findsWidgets);
@@ -178,9 +178,9 @@ void main() {
     expect(find.text('Serveur · Auto ⚡'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text('Indisponible'), findsNothing);
-    expect(find.text('0 Go'), findsNWidgets(3));
-    expect(find.text('00:00:00'), findsOneWidget);
-    expect(find.text('Total : 0 Ko/s'), findsOneWidget);
+    expect(find.text('0 Go'), findsNWidgets(1));
+    expect(find.text('Indisponible'), findsNWidgets(4));
+    expect(find.text('Total : Indisponible'), findsOneWidget);
     expect(find.text('Activation en attente'), findsNWidgets(2));
     for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
       expect(find.text(label), findsOneWidget);

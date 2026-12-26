@@ -234,3 +234,13 @@ La version 0.9.9+19 a été publiée au run 92. La correction suivante doit donc
 - Aucun secret serveur, mot de passe, clé privée, compte de service ou jeton ne doit être ajouté au dépôt public.
 - La priorité actuelle est la fondation financière : modèles Firestore, règles restrictives et tests automatiques sans vraie recharge ni vrai Go.
 - Toute simulation comptable doit être isolée des écrans et des services de production. Elle ne doit jamais être présentée comme une opération réelle.
+
+
+## Règles supplémentaires — tunnel Android
+
+- Protégé est interdit tant que Xray tourne réellement et que le TUN Android a été établi.
+- Sans profil serveur signé, la tentative doit s'arrêter proprement après l'autorisation Android.
+- Ne jamais appeler VpnService.Builder.establish() avec un profil vide, de démonstration ou non vérifié.
+- Reçu, Envoyé, Durée et Débit restent Indisponible sans mesures réelles.
+- Moteur retenu : Xray-core via libXray officiel XTLS. Respecter MIT et MPL-2.0.
+- Le service VPN est généré par tool/configure_android_firebase.py ; toute source native doit être conservée dans tool/android/.

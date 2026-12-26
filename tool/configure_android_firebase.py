@@ -9,6 +9,10 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 KOTLIN_MAIN_ACTIVITY = r"""package com.vpntimbi.vpn_ti_mbi
 
+import android.content.Intent
+import android.net.VpnService
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -17,51 +21,97 @@ import java.security.MessageDigest
 import java.util.Locale
 
 class MainActivity : FlutterActivity() {
-    private val channelName = "vpn_ti_mbi/device_identity"
+    private val identityChannelName = "vpn_ti_mbi/device_identity"
+    private val vpnChannelName = "vpn_ti_mbi/vpn"
+    private var pendingVpnResult: MethodChannel.Result? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, identityChannelName)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
-                    "getStableHwid" -> {
-                        try {
-                            result.success(createStableHwid())
-                        } catch (error: Exception) {
-                            result.error(
-                                "HWID_UNAVAILABLE",
-                                "Impossible de lire l'identifiant Android de cet appareil.",
-                                null
-                            )
-                        }
+                    "getStableHwid" -> try {
+                        result.success(createStableHwid())
+                    } catch (error: Exception) {
+                        result.error("HWID_UNAVAILABLE", "Impossible de lire l'identifiant Android de cet appareil.", null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, vpnChannelName)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getVpnStatus" -> result.success(VpnTunnelService.readStatus(this))
+                    "connectVpn" -> requestVpnPermission(result)
+                    "disconnectVpn" -> {
+                        VpnTunnelService.setDisconnected(this)
+                        stopService(Intent(this, VpnTunnelService::class.java))
+                        result.success(VpnTunnelService.readStatus(this))
                     }
                     else -> result.notImplemented()
                 }
             }
     }
 
-    private fun createStableHwid(): String {
-        val androidId = Settings.Secure.getString(
-            applicationContext.contentResolver,
-            Settings.Secure.ANDROID_ID
-        )?.trim()?.lowercase(Locale.ROOT)
+    private fun requestVpnPermission(result: MethodChannel.Result) {
+        if (pendingVpnResult != null) {
+            result.error("VPN_REQUEST_PENDING", "Une demande VPN est déjà en cours.", null)
+            return
+        }
+        val permissionIntent = VpnService.prepare(this)
+        if (permissionIntent == null) {
+            startVpnService(result)
+        } else {
+            pendingVpnResult = result
+            try {
+                startActivityForResult(permissionIntent, REQUEST_VPN_PERMISSION)
+            } catch (error: Exception) {
+                pendingVpnResult = null
+                VpnTunnelService.setError(this, "Connexion impossible pour le moment")
+                result.success(VpnTunnelService.readStatus(this))
+            }
+        }
+    }
 
+    @Deprecated("Réponse de l’autorisation VPN Android.")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_VPN_PERMISSION) return
+        val result = pendingVpnResult ?: return
+        pendingVpnResult = null
+        if (resultCode == RESULT_OK) startVpnService(result)
+        else {
+            VpnTunnelService.setError(this, "Autorisation VPN refusée.")
+            result.success(VpnTunnelService.readStatus(this))
+        }
+    }
+
+    private fun startVpnService(result: MethodChannel.Result) {
+        try {
+            startService(Intent(this, VpnTunnelService::class.java).setAction(VpnTunnelService.ACTION_CONNECT))
+            mainHandler.postDelayed({ result.success(VpnTunnelService.readStatus(this)) }, 350)
+        } catch (error: Exception) {
+            VpnTunnelService.setError(this, "Connexion impossible pour le moment")
+            result.success(VpnTunnelService.readStatus(this))
+        }
+    }
+
+    private fun createStableHwid(): String {
+        val androidId = Settings.Secure.getString(applicationContext.contentResolver, Settings.Secure.ANDROID_ID)
+            ?.trim()?.lowercase(Locale.ROOT)
         if (androidId.isNullOrEmpty() || androidId == "9774d56d682e549c") {
             throw IllegalStateException("ANDROID_ID absent ou invalide")
         }
-
-        // Préfixe propre à l'application : ce n'est pas un secret cryptographique.
-        // L'ANDROID_ID brut reste dans le processus Android et n'est jamais transmis.
+        // L'ANDROID_ID brut reste local et n'est jamais transmis.
         val input = "VPN_TI_MBI_HWID_V1|$androidId"
-        val digest = MessageDigest.getInstance("SHA-256")
-            .digest(input.toByteArray(Charsets.UTF_8))
-        val hex = digest.joinToString("") {
-            "%02X".format(Locale.ROOT, it.toInt() and 0xFF)
-        }
+        val digest = MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))
+        val hex = digest.joinToString("") { "%02X".format(Locale.ROOT, it.toInt() and 0xFF) }
         return "TI-" + hex.take(16).chunked(4).joinToString("-")
     }
-}
-"""
+
+    companion object { private const val REQUEST_VPN_PERMISSION = 7201 }
+}"""
 CONFIG = ROOT / "firebase" / "google-services.json"
 APP_CONFIG = ROOT / "android" / "app" / "google-services.json"
 
@@ -174,7 +224,49 @@ def main() -> None:
     else:
         raise RuntimeError("Fichier app/build.gradle(.kts) introuvable.")
 
+    # Installer le service VPN depuis une source conservée hors du projet Android généré.
+    kotlin_dir = ROOT / "android" / "app" / "src" / "main" / "kotlin" / "com" / "vpntimbi" / "vpn_ti_mbi"
+    kotlin_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "tool" / "android" / "VpnTunnelService.kt", kotlin_dir / "VpnTunnelService.kt")
+
+    # L'AAR officiel est construit depuis les sources dans GitHub Actions.
+    aar = ROOT / "android" / "app" / "libs" / "libXray.aar"
+    if not aar.is_file() or aar.stat().st_size < 1_000_000:
+        raise RuntimeError("Moteur Xray absent ou incomplet : android/app/libs/libXray.aar")
+
+    def add_xray_dependency(path: Path) -> None:
+        content = path.read_text(encoding="utf-8")
+        dependency = '    implementation(files("libs/libXray.aar"))'
+        if dependency in content:
+            return
+        match = re.search(r"(?ms)^dependencies\s*\{.*?^\}", content)
+        if not match:
+            raise RuntimeError(f"Bloc dependencies introuvable dans {path}")
+        block = match.group(0)
+        content = content[:match.start()] + block[:-1] + dependency + "\n}" + content[match.end():]
+        path.write_text(content, encoding="utf-8")
+
+    if app_kts.exists():
+        add_xray_dependency(app_kts)
+    elif app_groovy.exists():
+        add_xray_dependency(app_groovy)
+
     manifest = ROOT / "android" / "app" / "src" / "main" / "AndroidManifest.xml"
+    manifest_text = manifest.read_text(encoding="utf-8")
+    if ".VpnTunnelService" not in manifest_text:
+        service_entry = '''
+        <service
+            android:name=".VpnTunnelService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+'''
+        manifest_text = manifest_text.replace("</application>", service_entry + "    </application>")
+        manifest.write_text(manifest_text, encoding="utf-8")
+
     manifest_text = manifest.read_text(encoding="utf-8")
     if "android.permission.INTERNET" not in manifest_text:
         manifest_text = re.sub(

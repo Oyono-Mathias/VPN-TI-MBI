@@ -181,3 +181,12 @@ Cette configuration client Firebase n'est pas une clé privée serveur. Aucun co
 - Le dépôt sera rendu privé avant l'ajout de code serveur sensible. Aucun secret serveur ne doit être committé entre-temps.
 - Prochaine priorité : modèles de données Firestore, règles restrictives et tests automatiques de comptabilité sans vraies opérations.
 - Les opérations réelles restent bloquées jusqu'à la mise en place d'un backend de confiance et au choix du financement Blaze ou VPS.
+
+
+## Décision — moteur VPN Android
+
+- Retenir Xray-core via libXray officiel XTLS.
+- VLESS + REALITY reste le protocole prévu.
+- Construire le moteur depuis les sources épinglées dans GitHub Actions, sans committer l'AAR.
+- Respecter MIT pour libXray et MPL-2.0 pour Xray-core.
+- Aucun tunnel réel avant profil signé et serveur. Aucun faux état Protégé ou compteur.

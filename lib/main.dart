@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'services/app_startup.dart';
+import 'services/vpn_service.dart';
 
 const _navy = Color(0xFF0A0E27);
 const _panel = Color(0xFF141A3D);
@@ -15,7 +16,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.14+24';
+const _appVersion = '0.9.15+25';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -818,8 +819,38 @@ class UserHome extends StatefulWidget {
 
 class _UserHomeState extends State<UserHome> {
   int _tab = 0;
-  // Faux état interdit : reste false jusqu'au retour du vrai service VPN.
-  final bool _vpnConnected = false;
+  VpnConnectionStatus _vpnStatus = const VpnConnectionStatus.disconnected();
+  double _dragOffset = 0;
+  bool get _vpnConnected => _vpnStatus.state == VpnConnectionState.protected;
+
+  @override
+  void initState() {
+    super.initState();
+    VpnService.instance.getStatus().then((status) { if (mounted) setState(() => _vpnStatus = status); });
+  }
+
+  Future<void> _toggleVpn() async {
+    if (_vpnStatus.state == VpnConnectionState.connecting) return;
+    setState(() => _vpnStatus = const VpnConnectionStatus.connecting());
+    final status = _vpnConnected ? await VpnService.instance.disconnect() : await VpnService.instance.connect();
+    if (!mounted) return;
+    setState(() => _vpnStatus = status);
+    if (status.state == VpnConnectionState.error && status.message.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(status.message)));
+    }
+  }
+
+  void _onVpnDragUpdate(DragUpdateDetails details) {
+    setState(() => _dragOffset = (_dragOffset + details.delta.dx).clamp(-64.0, 64.0));
+  }
+
+  void _onVpnDragEnd(DragEndDetails details) {
+    final shouldToggle = _vpnConnected
+        ? _dragOffset < -36 || details.velocity.pixelsPerSecond.dx < -500
+        : _dragOffset > 36 || details.velocity.pixelsPerSecond.dx > 500;
+    setState(() => _dragOffset = 0);
+    if (shouldToggle) _toggleVpn();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -917,37 +948,43 @@ Widget _page(List<Widget> children) => ListView(
           Row(children: [
             Icon(Icons.circle, color: _vpnConnected ? _green : const Color(0xFF9AA4C5), size: 11),
             const SizedBox(width: 9),
-            Expanded(child: Text(_vpnConnected ? 'Protégé' : 'Non protégé', style: TextStyle(color: _vpnConnected ? _green : const Color(0xFFAAB2D0), fontSize: 20, fontWeight: FontWeight.w900))),
+            Expanded(child: Text(switch (_vpnStatus.state) { VpnConnectionState.disconnected => 'Non connecté', VpnConnectionState.connecting => 'Connexion en cours', VpnConnectionState.protected => 'Protégé', VpnConnectionState.error => 'Erreur' }, style: TextStyle(color: _vpnConnected ? _green : _vpnStatus.state == VpnConnectionState.error ? _red : const Color(0xFFAAB2D0), fontSize: 20, fontWeight: FontWeight.w900))),
             Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
               decoration: BoxDecoration(color: const Color(0xFF101735), borderRadius: BorderRadius.circular(22)),
               child: const Text('Serveur · Auto ⚡', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800))),
           ]),
           const SizedBox(height: 18),
-          AnimatedContainer(duration: const Duration(milliseconds: 350), key: const ValueKey('homeConnectControl'), height: 88, padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(color: const Color(0xFF171D49), borderRadius: BorderRadius.circular(48), border: Border.all(color: _vpnConnected ? _blue : const Color(0xFF766BFF), width: 2), boxShadow: [BoxShadow(color: (_vpnConnected ? _blue : _purple).withValues(alpha: _vpnConnected ? .48 : .20), blurRadius: _vpnConnected ? 22 : 15)]),
-            child: Row(children: [
-              if (_vpnConnected) const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('Glisser pour déconnecter  «', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900)))),
-              Container(width: 68, height: 68, decoration: BoxDecoration(color: _vpnConnected ? _green : const Color(0xFF5148C9), shape: BoxShape.circle, border: Border.all(color: _vpnConnected ? _green : const Color(0xFF7169FF), width: 2)),
-                child: const Icon(Icons.power_settings_new_rounded, color: Colors.white, size: 43)),
-              if (!_vpnConnected) const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('Glisser pour se connecter  »', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFAAB2D0), fontSize: 15, fontWeight: FontWeight.w900)))),
-            ])),
+          GestureDetector(
+            onHorizontalDragUpdate: _onVpnDragUpdate,
+            onHorizontalDragEnd: _onVpnDragEnd,
+            onHorizontalDragCancel: () => setState(() => _dragOffset = 0),
+            child: AnimatedContainer(duration: const Duration(milliseconds: 180), key: const ValueKey('homeConnectControl'), height: 88, padding: const EdgeInsets.symmetric(horizontal: 8),
+              decoration: BoxDecoration(color: const Color(0xFF171D49), borderRadius: BorderRadius.circular(48), border: Border.all(color: _vpnConnected ? _blue : const Color(0xFF766BFF), width: 2), boxShadow: [BoxShadow(color: (_vpnConnected ? _blue : _purple).withValues(alpha: _vpnConnected ? .48 : .20), blurRadius: _vpnConnected ? 22 : 15)]),
+              child: Row(children: [
+                if (_vpnConnected) const Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('Glisser pour déconnecter  «', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900)))),
+                Transform.translate(offset: Offset(_dragOffset, 0), child: Container(width: 68, height: 68, decoration: BoxDecoration(color: _vpnConnected ? _green : const Color(0xFF5148C9), shape: BoxShape.circle, border: Border.all(color: _vpnConnected ? _green : const Color(0xFF7169FF), width: 2)),
+                  child: Icon(_vpnStatus.state == VpnConnectionState.connecting ? Icons.hourglass_top_rounded : Icons.power_settings_new_rounded, color: Colors.white, size: 43))),
+                if (!_vpnConnected) Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: Text(_vpnStatus.state == VpnConnectionState.connecting ? 'Connexion en cours…' : 'Glisser pour se connecter  »', textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFFAAB2D0), fontSize: 15, fontWeight: FontWeight.w900)))),
+              ])),
+          ),
+          if (_vpnStatus.message.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_vpnStatus.message, textAlign: TextAlign.center, style: const TextStyle(color: _orange, fontSize: 11, height: 1.4))),
           const SizedBox(height: 15),
           GridView.count(crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 1.48,
             children: const [
-              _HomeMetricCard(label: 'Reçu', value: '0 Go', subtitle: '0 Ko/s', icon: Icons.south_west_rounded),
-              _HomeMetricCard(label: 'Envoyé', value: '0 Go', subtitle: '0 Ko/s', icon: Icons.north_east_rounded),
-              _HomeMetricCard(label: 'Durée', value: '00:00:00', subtitle: '', icon: Icons.timer_outlined),
+              _HomeMetricCard(label: 'Reçu', value: 'Indisponible', subtitle: '', icon: Icons.south_west_rounded),
+              _HomeMetricCard(label: 'Envoyé', value: 'Indisponible', subtitle: '', icon: Icons.north_east_rounded),
+              _HomeMetricCard(label: 'Durée', value: 'Indisponible', subtitle: '', icon: Icons.timer_outlined),
               _HomeMetricCard(label: 'Quota restant', value: '0 Go', subtitle: 'Activation en attente', icon: Icons.data_usage_rounded),
             ]),
           const SizedBox(height: 15),
           _card(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Row(children: [
               Expanded(child: Text('Débit', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w900))),
-              Text('Total : 0 Ko/s', style: TextStyle(color: _muted, fontSize: 12)),
+              Text('Total : Indisponible', style: TextStyle(color: _muted, fontSize: 12)),
             ]),
             const SizedBox(height: 12),
             Container(height: 112, width: double.infinity, decoration: BoxDecoration(color: const Color(0xFF101735).withValues(alpha: .65), borderRadius: BorderRadius.circular(15)),
-              child: const Center(child: Text('Les mesures apparaîtront après activation.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12)))),
+              child: const Center(child: Text('Aucune mesure disponible sans tunnel VPN actif.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12)))),
           ])),
           const SizedBox(height: 14),
           _card(InkWell(

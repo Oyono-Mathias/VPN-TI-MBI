@@ -24,7 +24,7 @@ jobs:
   build-apk:
     name: Tester et construire l'APK signé
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Récupérer le code
@@ -42,10 +42,50 @@ jobs:
           channel: stable
           cache: true
 
+
+      - name: Récupérer le moteur officiel Xray
+        uses: actions/checkout@v4
+        with:
+          repository: XTLS/libXray
+          ref: 8c213f5d626af7df39b0878773c4fc960dbf28e4
+          path: .ci/libXray
+
+      - name: Installer Go pour libXray
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: .ci/libXray/go.mod
+          cache: true
+          cache-dependency-path: .ci/libXray/go.sum
+
+      - name: Installer le NDK Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          echo "LIBXRAY_ANDROID_API=23" >> "$GITHUB_ENV"
+
+      - name: Construire le moteur Xray pour Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd .ci/libXray
+          python3 build/main.py android
+          test -s libXray.aar
+          mkdir -p "$RUNNER_TEMP/vpn-ti-mbi-xray"
+          cp libXray.aar "$RUNNER_TEMP/vpn-ti-mbi-xray/libXray.aar"
+          echo "Taille AAR libXray : $(stat -c%s "$RUNNER_TEMP/vpn-ti-mbi-xray/libXray.aar") octets"
+          sha256sum "$RUNNER_TEMP/vpn-ti-mbi-xray/libXray.aar"
+
       - name: Créer les fichiers Android standards
         run: flutter create --platforms=android --project-name vpn_ti_mbi --org com.vpntimbi .
 
-      - name: Brancher Firebase et préparer la signature Android
+      - name: Installer le moteur Xray dans Android
+        run: |
+          mkdir -p android/app/libs
+          cp "$RUNNER_TEMP/vpn-ti-mbi-xray/libXray.aar" android/app/libs/libXray.aar
+
+      - name: Brancher Firebase, le VPN et préparer la signature Android
         run: python3 tool/configure_android_firebase.py
 
       - name: Télécharger les dépendances
@@ -96,6 +136,9 @@ jobs:
             echo "::error::L'APK Release attendu est absent."
             exit 1
           fi
+          echo "Taille APK Release : $(stat -c%s "$APK_PATH") octets"
+          echo "Taille APK Release : $(du -h "$APK_PATH" | cut -f1)"
+          echo "Taille libXray AAR : $(stat -c%s android/app/libs/libXray.aar) octets"
 
           if find . -type f \( -name '*.jks' -o -name '*.keystore' \) -not -path './.git/*' -print -quit | grep -q .; then
             echo "::error::Un fichier de certificat a été trouvé dans le dépôt de travail."

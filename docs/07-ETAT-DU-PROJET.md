@@ -1,6 +1,6 @@
 # État du projet VPN TI MBI
 
-**Dernière mise à jour : 24 décembre 2026**
+**Dernière mise à jour : 26 décembre 2026**
 
 ## FAIT
 - Test physique du premier APK signé run 74, version 0.8.0+9 : quatre lectures HWID identiques `TI-30E9-CFEC-D4CB-4FA7` (installation, effacement des données, désinstallation/réinstallation du même APK, deuxième effacement des données).
@@ -799,3 +799,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Aucun changement dans les écrans User, HWID, Firebase Authentication ou la signature Android.
 - [x] Les 14 écrans User sont confirmés testés et validés par le propriétaire.
 - [ ] Les opérations restent simulées : aucun backend de confiance, aucune vraie recharge et aucun vrai Go.
+
+
+## Préparation du tunnel Android — version 0.9.15+25
+
+- Service Android VpnTunnelService et canal Flutter vpn_ti_mbi/vpn préparés.
+- Le geste Glisser demande l'autorisation officielle Android. Sans profil serveur signé, le service s'arrête avec « En attente d’activation par ton revendeur ».
+- Aucun TUN n'est établi sans configuration valide. Aucun chemin actuel ne peut déclarer Protégé.
+- Reçu, Envoyé, Durée et Débit affichent Indisponible jusqu'à des mesures réelles.
+- Moteur retenu : Xray-core via libXray officiel XTLS, compilé depuis les sources dans GitHub Actions. Licences MIT (libXray) et MPL-2.0 (Xray-core).
+- La taille exacte de l'AAR et de l'APK après intégration sera ajoutée après le build réussi.
+- Aucun VPS ni profil réel n'est utilisé.

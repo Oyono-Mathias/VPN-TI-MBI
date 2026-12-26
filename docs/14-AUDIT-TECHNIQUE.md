@@ -225,3 +225,8 @@ Le code actuel calcule le HWID à partir de ANDROID_ID et SHA-256. Certains anci
 - [x] Run 52017956175 réussi : analyse Flutter sans erreur, 29 tests Flutter réussis et 8 tests Firestore Rules réussis.
 - [x] Aucun APK produit, version toujours 0.9.14+24, signature et HWID inchangés.
 - [ ] Backend sécurisé non construit : les vrais mouvements de stock et de Go restent bloqués.
+
+
+## Préparation du tunnel Android — 26/12/2026
+
+Le service Android est préparé sans serveur. Le moteur retenu est Xray-core via libXray officiel XTLS, compilé depuis les sources en CI. libXray est MIT et Xray-core est MPL-2.0. Le moteur est embarqué dans l'APK, mais l'exécution Xray et la création du TUN restent bloquées en l'absence de profil VLESS/REALITY signé. L'état Protégé est interdit tant que le moteur et le TUN ne sont pas réellement actifs. Les compteurs restent Indisponible. Voir docs/16-TUNNEL-ANDROID.md.
