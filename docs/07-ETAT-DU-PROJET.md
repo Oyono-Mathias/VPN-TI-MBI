@@ -723,3 +723,19 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Analyse Flutter réussie ; 15 tests réussis, 1 test échoué car l'écran Réglages affichait encore la constante 0.9.12+22.
 - [x] Correction ciblée : constante interne `_appVersion` alignée sur pubspec.yaml : 0.9.13+23.
 - [ ] Relancer les 16 tests et construire l'APK signé.
+
+
+## Parcours User — écrans complétés — version 0.9.14+24 — 26/12/2026
+- [x] Conservation du démarrage, du HWID, de Firebase et de la signature Android.
+- [x] Bienvenue 1 à 4 : présentation, HWID, protection expliquée en mots simples, nom obligatoire et code promo facultatif.
+- [x] Bienvenue 2 : carte HWID, Copier, Partager et avertissement de ne pas publier dans un groupe public.
+- [x] Suppression de toute promesse de bonus lié au code promo.
+- [x] Activation : état En attente orange, possibilité de Réessayer et d'aller à l'accueil ; aucun passage automatique au statut actif.
+- [x] Écrans Accueil avec états visuels En attente, Protégé et Non protégé ; Protégé ne doit jamais être simulé sans connexion réelle.
+- [x] Compte, Partage, Logs et Réglages gardent le menu inférieur validé.
+- [x] Ajout des écrans Recharger et Aide, accessibles depuis Compte et Réglages.
+- [x] Partage et Recharger restent informatifs : aucun mouvement de Go ni paiement réel.
+- [x] Textes simplifiés ; aucun terme technique interdit dans les textes client concernés.
+- [x] Version attribuée : 0.9.14+24. Aucun changement de HWID, Firebase, certificat ou secret.
+- [ ] Analyse Flutter, tests complets, APK signé et contrôle des empreintes.
+- [ ] Vérification physique des 14 écrans/parcours sur téléphone.

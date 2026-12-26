@@ -220,3 +220,30 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Le visuel actuellement livré représente l'état « Non protégé ». Le vert « Protégé » reste réservé à une connexion réelle.
 - Aucune mesure, courbe, consommation ou quantité de Go n'est inventée.
 - Test physique de l'affichage sur téléphone encore nécessaire.
+
+
+## Liste officielle des 14 écrans User — version 0.9.14+24 — 26/12/2026
+1. Bienvenue 1 — présentation de VPN TI MBI et de l'identifiant du téléphone.
+2. Bienvenue 2 — HWID au format TI-XXXX-XXXX-XXXX-XXXX, Copier, Partager, avertissement de confidentialité.
+3. Bienvenue 3 — explication simple de la protection, sans mots techniques côté client.
+4. Bienvenue 4 — nom obligatoire, code promo facultatif, aucun bonus promis.
+5. Activation — statut En attente orange, Réessayer et Aller à l'accueil ; pas d'activation automatique.
+6. Accueil — état En attente.
+7. Accueil — état Protégé, réservé à une connexion VPN réellement établie.
+8. Accueil — état Non connecté.
+9. Compte — identité, HWID, version et informations du profil.
+10. Partage — présentation visuelle uniquement tant que le service n'est pas prêt.
+11. Logs — événements compréhensibles du client.
+12. Réglages — informations et réglages disponibles.
+13. Recharger — présentation visuelle uniquement, aucun paiement ni ajout de Go.
+14. Aide — étapes simples pour contacter son revendeur et protéger son HWID.
+
+### Règles de contenu et de design
+- Couleurs : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d68f.
+- Boutons pill, cartes arrondies, menu flottant, illustrations simples.
+- Employer « ton revendeur » ; ne pas afficher « administrateur » au client.
+- Ne pas afficher les termes VLESS, REALITY, tunnel ou Firebase au client.
+- Bienvenue 2 avertit de ne pas publier le HWID dans un groupe public.
+- Aucun chiffre, prix, ville ou disponibilité inventés.
+- Un statut « Protégé » vert est interdit tant que le système VPN ne confirme pas une connexion réelle.
+- Aucune opération de partage, recharge, transfert ou paiement avant serveur sécurisé et transactions validées.

@@ -677,3 +677,14 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] 15 tests réussis ; 1 test a repéré la constante de version obsolète dans l'application.
 - [x] Constante alignée sur 0.9.13+23.
 - [ ] Relancer tous les tests et la compilation signée.
+
+
+## Parcours User — version 0.9.14+24 — 26/12/2026
+- [x] Écrans Bienvenue 1 à 4, activation, Accueil, Compte, Partage, Logs, Réglages, Recharger et Aide présents.
+- [x] Vérifier que le nom est obligatoire et que le code promo peut rester vide.
+- [x] Vérifier qu'aucun bonus n'est promis.
+- [x] Vérifier que l'état En attente ne devient jamais actif automatiquement.
+- [x] Vérifier que les actions Partage/Recharger n'effectuent aucune mutation réelle.
+- [ ] Ajouter/adapter les tests automatisés de navigation et de textes sans retirer de tests existants.
+- [ ] Exécuter analyse et tests complets, puis construire et vérifier l'APK signé.
+- [ ] Tester sur téléphone les 14 écrans/parcours.

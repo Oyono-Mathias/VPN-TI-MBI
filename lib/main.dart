@@ -15,7 +15,7 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.13+23';
+const _appVersion = '0.9.14+24';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -463,7 +463,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     const descriptions = [
       'Ton téléphone reçoit un numéro unique appelé HWID. Ce numéro permet à ton revendeur de retrouver ton compte.',
       'Copie ton HWID et envoie-le à ton revendeur pour charger tes Go.',
-      'Ta connexion sera protégée. Elle sera disponible après activation de ton compte.',
+      'Tu pourras activer la protection après que ton revendeur aura préparé ton accès.',
       'Indique ton nom. Le code promo est facultatif.',
     ];
 
@@ -544,7 +544,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               const SizedBox(height: 12),
               const _Notice(
-                text: 'Le code d’un ami, vous recevez tous les deux un bonus. Ton code sera vérifié avant tout bonus.',
+                text: 'Le code promo est facultatif. Aucun avantage n’est garanti.',
                 color: _orange,
               ),
             ],
@@ -602,8 +602,8 @@ class ActivationScreen extends StatelessWidget {
         ActivationStatus.suspended => 'Compte suspendu',
       };
   String get _statusMessage => switch (status) {
-        ActivationStatus.pending => 'Ton revendeur n’a pas encore chargé tes Go.',
-        ActivationStatus.active => 'Ton compte est actif. Tu peux utiliser ton accès selon les Go disponibles et sa date de validité.',
+        ActivationStatus.pending => 'Ton compte attend encore l’activation par ton revendeur.',
+        ActivationStatus.active => 'Ton accès a été préparé. Vérifie les informations avec ton revendeur.',
         ActivationStatus.suspended => 'Ton compte est suspendu. Contacte ton revendeur pour obtenir de l’aide.',
       };
   IconData get _statusIcon => switch (status) {
@@ -1032,6 +1032,13 @@ Widget _page(List<Widget> children) => ListView(
         _metricCard('Code promo saisi', widget.promo.isEmpty ? 'Aucun' : widget.promo,
             Icons.card_giftcard_outlined),
         const SizedBox(height: 12),
+        _card(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Text('Besoin d’aide ou de Go ?', style: TextStyle(fontWeight: FontWeight.w900)),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(onPressed: _openHelp, icon: const Icon(Icons.help_outline_rounded), label: const Text('Aide')),
+          FilledButton.icon(onPressed: _openRecharge, icon: const Icon(Icons.add_card_rounded), label: const Text('Recharger mes Go')),
+        ])),
+        const SizedBox(height: 12),
         _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
         const SizedBox(height: 12),
         widget.firebaseConnected
@@ -1080,6 +1087,45 @@ Widget _page(List<Widget> children) => ListView(
           color: _orange,
         ),
       ]);
+
+class _RechargeScreen extends StatelessWidget {
+  const _RechargeScreen();
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Recharger mes Go')),
+    body: ListView(padding: const EdgeInsets.all(20), children: [
+      const _FeatureCard(icon: Icons.add_card_rounded, title: 'Reçois des Go', detail: 'Contacte ton revendeur pour demander une recharge.'),
+      const SizedBox(height: 16),
+      Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(22), border: Border.all(color: _purple.withValues(alpha: .5))), child: const Column(children: [
+        Icon(Icons.hourglass_top_rounded, color: _orange, size: 38),
+        SizedBox(height: 10),
+        Text('Recharge bientôt disponible', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+        SizedBox(height: 8),
+        Text('Pour le moment, aucune recharge ni aucun paiement ne peut être effectué dans l’application. Ton revendeur te confirmera le montant et la durée.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5)),
+      ])),
+    ]),
+  );
+}
+
+class _HelpScreen extends StatelessWidget {
+  const _HelpScreen();
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Aide')),
+    body: ListView(padding: const EdgeInsets.all(20), children: [
+      const _FeatureCard(icon: Icons.support_agent_rounded, title: 'Besoin d’aide ?', detail: 'Ton revendeur est ton premier contact pour l’activation et les recharges.'),
+      const SizedBox(height: 12),
+      const _HelpLine(number: '1', text: 'Copie ton HWID depuis la page Compte.'),
+      const _HelpLine(number: '2', text: 'Envoie-le en privé à ton revendeur.'),
+      const _HelpLine(number: '3', text: 'Attends sa confirmation avant de te connecter.'),
+      const SizedBox(height: 12),
+      const _Notice(text: 'Ne publie jamais ton HWID dans un groupe public. Ne partage aucun mot de passe ni code secret.', color: _orange),
+    ]),
+  );
+}
+
+  void _openRecharge() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _RechargeScreen()));
+  void _openHelp() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _HelpScreen()));
 
   Widget _metricCard(String label, String value, IconData icon) => _card(
         Row(
