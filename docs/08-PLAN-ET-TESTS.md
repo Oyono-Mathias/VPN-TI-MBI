@@ -722,3 +722,16 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Aucun test tunnel VPN réel : le service Android VpnService, le moteur Xray et le VPS ne sont pas encore présents.
 - [ ] Aucun test de comptage réel, coupure quota, partage HTTP/SOCKS, panneau Revendeur ou Admin.
 - [ ] Ne pas lancer de vente avant réussite des tests de bout en bout définis dans docs/14-AUDIT-TECHNIQUE.md.
+
+
+## Fondations financières — périmètre et tests préparés
+
+- [x] Modèles typés préparés pour clients, revendeurs, admins, codes, recharges, historique et serveurs dans `lib/domain/ledger/ledger_models.dart`.
+- [x] Montants représentés en octets entiers ; aucun calcul de Go décimal.
+- [x] Simulateur comptable isolé pour les tests uniquement dans `lib/domain/ledger/ledger_sandbox.dart`. Il n'est connecté ni à Firebase ni à l'application.
+- [x] Règles Firestore initiales : lecture du seul document User correspondant à l'UID connecté ; toutes les écritures client et les autres lectures sont refusées par défaut.
+- [x] Tests automatisés Dart prévus pour les soldes, codes à usage unique, stock insuffisant, annulation 24 h, clients refusés, revendeur bloqué et demandes concurrentes.
+- [x] Tests des règles Firestore prévus dans l'émulateur pour les lectures croisées et les tentatives de modification de solde, statut et revendeur.
+- [ ] Exécuter le workflow « Tester les fondations financières » et noter le nombre exact de tests verts.
+- [ ] Ces tests ne remplacent pas les transactions Firestore exécutées par un backend de confiance.
+- [ ] Aucune recharge réelle, aucun code commercial réel et aucun quota réel n'est activé dans cette étape.

@@ -4,8 +4,15 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'lib/main.dart'
+      - 'lib/services/**'
+      - 'android/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'firebase/google-services.json'
+      - 'tool/**'
   workflow_dispatch:
-
 concurrency:
   group: android-apk-${{ github.ref }}
   cancel-in-progress: true

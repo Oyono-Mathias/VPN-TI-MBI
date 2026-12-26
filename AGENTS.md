@@ -224,3 +224,13 @@ La spécification officielle du parcours client est `docs/12-PARCOURS-CLIENT.md`
 
 ## Règle de version confirmée
 La version 0.9.9+19 a été publiée au run 92. La correction suivante doit donc porter un numéro inédit : 0.9.10+20. Ne jamais réutiliser 0.9.9+19 pour un nouvel APK.
+
+
+## Décision propriétaire — design User fermé et dépôt public volontaire — 26/12/2026
+
+- Le propriétaire confirme que les 14 écrans User 0.9.14+24 sont testés sur téléphone et validés.
+- Le design est fermé : ne plus demander de test design, ne pas modifier les écrans User, ni le HWID, ni la signature sans demande explicite.
+- Le dépôt GitHub reste public volontairement pour utiliser les builds GitHub Actions gratuits. Ne pas le signaler comme urgence. Il sera rendu privé avant l'ajout de code serveur sensible.
+- Aucun secret serveur, mot de passe, clé privée, compte de service ou jeton ne doit être ajouté au dépôt public.
+- La priorité actuelle est la fondation financière : modèles Firestore, règles restrictives et tests automatiques sans vraie recharge ni vrai Go.
+- Toute simulation comptable doit être isolée des écrans et des services de production. Elle ne doit jamais être présentée comme une opération réelle.

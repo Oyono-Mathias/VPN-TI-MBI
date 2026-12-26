@@ -1,0 +1,59 @@
+name: Tester les fondations financières
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/domain/ledger/**'
+      - 'test/ledger_sandbox_test.dart'
+      - 'firestore.rules'
+      - 'firebase.json'
+      - 'test/firestore_rules.test.mjs'
+      - 'package.json'
+      - '.github/workflows/fondations-financieres.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ledger-and-rules:
+    name: Tester la comptabilité et les règles Firestore
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Vérifier les dépendances Flutter
+        run: flutter pub get
+
+      - name: Analyser le code Dart
+        run: flutter analyze
+
+      - name: Exécuter tous les tests Flutter
+        run: flutter test --reporter expanded
+
+      - name: Installer Java pour l'émulateur Firestore
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Installer les outils de test Firestore
+        run: npm install --no-audit --no-fund
+
+      - name: Tester les règles Firestore dans l'émulateur
+        run: npx firebase emulators:exec --only firestore --project demo-vpn-ti-mbi "npm run test:firestore-rules"

@@ -171,3 +171,13 @@ Cette configuration client Firebase n'est pas une clé privée serveur. Aucun co
 - Le HWID pourra changer lors de la première installation de l'APK portant ce nouveau certificat. Après cela, les builds futurs doivent conserver le même certificat. Android peut toujours modifier ANDROID_ID après reset usine ou changement d'appareil/profil.
 - Aucun vrai client ni vrai Go avant le test physique de l'APK signé et la stabilité du HWID après effacement des données et réinstallation.
 - Détails techniques et procédure : [docs/13-SIGNATURE-ANDROID.md](13-SIGNATURE-ANDROID.md).
+
+
+## 13. Décisions du propriétaire — écrans et dépôt public — 26/12/2026
+
+- Les 14 écrans User de la version 0.9.14+24 ont été testés sur téléphone et validés par le propriétaire.
+- Le design est fermé. Ne plus demander de test visuel et ne modifier aucun écran sans demande explicite.
+- Le dépôt reste public volontairement afin de conserver les builds GitHub Actions gratuits.
+- Le dépôt sera rendu privé avant l'ajout de code serveur sensible. Aucun secret serveur ne doit être committé entre-temps.
+- Prochaine priorité : modèles de données Firestore, règles restrictives et tests automatiques de comptabilité sans vraies opérations.
+- Les opérations réelles restent bloquées jusqu'à la mise en place d'un backend de confiance et au choix du financement Blaze ou VPS.

@@ -119,3 +119,32 @@ Voir la procédure et les tests dans [docs/11-GARDIEN-ANTI-TORRENT.md](11-GARDIE
 ## 15. Limite avant backend
 
 Sur Firebase Spark, les authentifications et Firestore dans les quotas gratuits peuvent être utilisés, mais Cloud Functions ne peut pas être déployé. Sans Cloud Functions sous Blaze ou backend privé équivalent, les opérations de stock et de quota restent interdites. Les règles Firestore bloquent les écritures sensibles venant des applications. Ne jamais remplacer cette protection par une transaction exécutée directement par le client.
+
+
+## 16. Fondations Firestore — première version restrictive
+
+Les modèles de documents sont préparés dans `lib/domain/ledger/ledger_models.dart`. Les montants sont des nombres entiers d'octets.
+
+Collections prévues :
+- `users/{uid}` : HWID, revendeur lié, total, restant, consommé, expiration, état et dates.
+- `resellers/{uid}` : nom, état, stock disponible, alloué, gelé, distribué et dates.
+- `admins/{uid}` : identité de connexion, état et date de création. Les droits Admin devront venir de l'authentification de confiance, jamais d'un champ modifiable par le client.
+- `recharge_codes/{codeId}` : revendeur créateur, montant en octets, durée, état, utilisateur et dates d'utilisation.
+- `recharges/{rechargeId}` : émetteur, client, montant, part consommée, état, création et limite de modification de 24 h.
+- `audit_logs/{eventId}` : acteur, action, cible, montant, valeurs avant/après et date.
+- `vpn_servers/{serverId}` : nom, pays, adresse publique, état, charge, visibilité et dates. Aucun secret de connexion dans ce document public au client.
+
+Tailles indicatives à surveiller : HWID 20 à 40 octets en UTF-8 ; UID 20 à 128 octets ; noms 1 à 100 octets ; état 5 à 20 octets ; un entier de quota Firestore est stocké comme nombre (8 octets logiques) ; une date Firestore comme Timestamp ; journaux avant/après limités et sans secrets. Un document Firestore est limité à 1 Mio : les historiques détaillés doivent être des documents séparés, pas un tableau qui grossit dans le document client.
+
+### Règles Firestore initiales
+
+- Un utilisateur connecté peut lire uniquement `users/{son UID Firebase}`.
+- Un utilisateur ne peut créer, modifier ou supprimer aucun document.
+- Les sous-collections, revendeurs, admins, codes, recharges, historiques et serveurs sont fermés par défaut à ce stade.
+- Les droits Revendeur/Admin ne sont pas encore ouverts depuis le client.
+- Le backend Admin SDK, lorsqu'il sera créé, contournera les règles Firestore : il devra donc vérifier les rôles, valider chaque champ et exécuter les transactions lui-même.
+- Les règles ne constituent pas le backend et ne peuvent pas distribuer les Go.
+
+### Simulateur et limite
+
+`ledger_sandbox.dart` est une simulation en mémoire réservée aux tests automatiques. Ses valeurs ne sont pas écrites dans Firestore, affichées dans l'application ou utilisables par un client. Il vérifie la logique attendue avant de la reproduire plus tard dans des transactions backend.

@@ -776,3 +776,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Audit détaillé et plan de finalisation ajoutés dans docs/14-AUDIT-TECHNIQUE.md.
 - [ ] Le propriétaire doit rendre le dépôt privé et tester physiquement les 14 écrans de la version 0.9.14+24.
 - [ ] Aucune dépense serveur autorisée par cet audit.
+
+
+## Corrections et nouvelle priorité — 26/12/2026
+
+- [x] Le propriétaire confirme que les 14 écrans User de la version 0.9.14+24 ont été testés sur téléphone et validés.
+- [x] Le design User est fermé. Ne plus demander de test design et ne modifier aucun écran User sans demande explicite.
+- [x] Le dépôt GitHub reste public volontairement pour les builds GitHub Actions gratuits. Ce n'est pas un blocage urgent. Passage en privé prévu avant l'ajout du code serveur sensible.
+- [x] Aucun secret serveur ne doit être ajouté au dépôt public.
+- [ ] Fondations comptables : modèles Firestore, règles restrictives et tests automatiques. Cette étape ne doit pas effectuer de vraies recharges ni écrire de vrais Go.
+- [ ] Backend sécurisé et exécution réelle des opérations : étape ultérieure après décision de financement (Firebase Blaze ou backend privé/VPS).

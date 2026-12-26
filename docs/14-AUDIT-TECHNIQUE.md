@@ -202,3 +202,11 @@ Le code actuel calcule le HWID à partir de ANDROID_ID et SHA-256. Certains anci
 **RESTE À FAIRE**
 - Toutes les fonctions VPN réelles, backend financier, panneaux Revendeur/Admin, partage, Gardien et audit de sécurité de production.
 - Aucun VPS acheté ; aucun client payant à accepter pour le moment.
+
+
+## Corrections du propriétaire — 26/12/2026
+
+- Les 14 écrans User de la version 0.9.14+24 ont été testés sur le téléphone par le propriétaire et sont VALIDÉS. Le design est fermé : aucun nouveau test de design ni changement d'écran ne doit être demandé ou entrepris, sauf demande explicite du propriétaire.
+- Le dépôt GitHub reste PUBLIC volontairement pour profiter du fonctionnement gratuit des builds GitHub Actions. Ce n'est pas un incident à signaler comme urgent. Le propriétaire prévoit de passer le dépôt en privé avant l'ajout du code serveur sensible.
+- Règle de prudence maintenue : aucun secret serveur, mot de passe, certificat privé, compte de service ou jeton ne doit être ajouté au dépôt public. La configuration cliente Firebase n'est pas une clé privée serveur.
+- La priorité validée après l'audit est la fondation comptable : modèles Firestore, règles en refus par défaut et tests automatisés locaux/émulateur. Aucun backend qui exécute les opérations réelles n'est ajouté dans cette étape.

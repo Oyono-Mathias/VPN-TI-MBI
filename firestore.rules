@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Le client ne peut lire que son propre document, identifié par UID Firebase.
+    match /users/{userId} {
+      allow get, list: if signedIn() && request.auth.uid == userId;
+      // Toutes les écritures client sont interdites, y compris quota, statut et revendeur.
+      allow create, update, delete: if false;
+
+      // Aucune sous-collection n'est accessible tant que les droits précis
+      // n'ont pas été ajoutés et testés avec le backend.
+      match /{nested=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Codes, revendeurs, admins, recharges, historique et serveurs :
+    // accès fermé par défaut. Le backend de confiance sera ajouté ensuite.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
