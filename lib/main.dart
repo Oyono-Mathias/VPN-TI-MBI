@@ -1088,45 +1088,6 @@ Widget _page(List<Widget> children) => ListView(
         ),
       ]);
 
-class _RechargeScreen extends StatelessWidget {
-  const _RechargeScreen();
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Recharger mes Go')),
-    body: ListView(padding: const EdgeInsets.all(20), children: [
-      const _FeatureCard(icon: Icons.add_card_rounded, title: 'Reçois des Go', detail: 'Contacte ton revendeur pour demander une recharge.'),
-      const SizedBox(height: 16),
-      Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(22), border: Border.all(color: _purple.withValues(alpha: .5))), child: const Column(children: [
-        Icon(Icons.hourglass_top_rounded, color: _orange, size: 38),
-        SizedBox(height: 10),
-        Text('Recharge bientôt disponible', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
-        SizedBox(height: 8),
-        Text('Pour le moment, aucune recharge ni aucun paiement ne peut être effectué dans l’application. Ton revendeur te confirmera le montant et la durée.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5)),
-      ])),
-    ]),
-  );
-}
-
-class _HelpScreen extends StatelessWidget {
-  const _HelpScreen();
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Aide')),
-    body: ListView(padding: const EdgeInsets.all(20), children: [
-      const _FeatureCard(icon: Icons.support_agent_rounded, title: 'Besoin d’aide ?', detail: 'Ton revendeur est ton premier contact pour l’activation et les recharges.'),
-      const SizedBox(height: 12),
-      const _HelpLine(number: '1', text: 'Copie ton HWID depuis la page Compte.'),
-      const _HelpLine(number: '2', text: 'Envoie-le en privé à ton revendeur.'),
-      const _HelpLine(number: '3', text: 'Attends sa confirmation avant de te connecter.'),
-      const SizedBox(height: 12),
-      const _Notice(text: 'Ne publie jamais ton HWID dans un groupe public. Ne partage aucun mot de passe ni code secret.', color: _orange),
-    ]),
-  );
-}
-
-  void _openRecharge() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _RechargeScreen()));
-  void _openHelp() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _HelpScreen()));
-
   Widget _metricCard(String label, String value, IconData icon) => _card(
         Row(
           children: [
@@ -1168,6 +1129,45 @@ class _HelpScreen extends StatelessWidget {
       );
 }
 
+
+class _RechargeScreen extends StatelessWidget {
+  const _RechargeScreen();
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Recharger mes Go')),
+    body: ListView(padding: const EdgeInsets.all(20), children: [
+      const _FeatureCard(icon: Icons.add_card_rounded, title: 'Reçois des Go', detail: 'Contacte ton revendeur pour demander une recharge.'),
+      const SizedBox(height: 16),
+      Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: _panel, borderRadius: BorderRadius.circular(22), border: Border.all(color: _purple.withValues(alpha: .5))), child: const Column(children: [
+        Icon(Icons.hourglass_top_rounded, color: _orange, size: 38),
+        SizedBox(height: 10),
+        Text('Recharge bientôt disponible', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+        SizedBox(height: 8),
+        Text('Pour le moment, aucune recharge ni aucun paiement ne peut être effectué dans l’application. Ton revendeur te confirmera le montant et la durée.', textAlign: TextAlign.center, style: TextStyle(color: _muted, height: 1.5)),
+      ])),
+    ]),
+  );
+}
+
+class _HelpScreen extends StatelessWidget {
+  const _HelpScreen();
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Aide')),
+    body: ListView(padding: const EdgeInsets.all(20), children: [
+      const _FeatureCard(icon: Icons.support_agent_rounded, title: 'Besoin d’aide ?', detail: 'Ton revendeur est ton premier contact pour l’activation et les recharges.'),
+      const SizedBox(height: 12),
+      const _HelpLine(number: '1', text: 'Copie ton HWID depuis la page Compte.'),
+      const _HelpLine(number: '2', text: 'Envoie-le en privé à ton revendeur.'),
+      const _HelpLine(number: '3', text: 'Attends sa confirmation avant de te connecter.'),
+      const SizedBox(height: 12),
+      const _Notice(text: 'Ne publie jamais ton HWID dans un groupe public. Ne partage aucun mot de passe ni code secret.', color: _orange),
+    ]),
+  );
+}
+
+  void _openRecharge() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _RechargeScreen()));
+  void _openHelp() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _HelpScreen()));
 
 class _HomeMetricCard extends StatelessWidget {
   const _HomeMetricCard({required this.label, required this.value, required this.subtitle, required this.icon});
