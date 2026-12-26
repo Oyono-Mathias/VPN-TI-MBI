@@ -885,3 +885,5 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Le test est corrigé en retirant uniquement l'attente impossible et en conservant l'exigence des trois compteurs indisponibles. Les attentes de version sont alignées sur 0.9.15+25.
 - Aucun test n'est supprimé ou affaibli. Le build APK n'a pas été lancé après l'échec des tests.
 - Xray n'est pas encore livré dans un APK validé ; aucun serveur ni profil VLESS/REALITY signé n'existe. Aucun état Protégé ne doit être annoncé.
+
+- Le filtre de déclenchement du workflow Android a été étendu à `test/**` : toute modification d'un test Flutter relance désormais automatiquement la suite complète et le build si les tests passent.

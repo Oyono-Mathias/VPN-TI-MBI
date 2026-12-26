@@ -8,6 +8,7 @@ on:
       - 'lib/main.dart'
       - 'lib/services/**'
       - 'lib/domain/**'
+      - 'test/**'
       - 'android/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'

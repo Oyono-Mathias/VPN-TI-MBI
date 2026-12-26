@@ -828,3 +828,5 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Relancer toute la suite Flutter.
 - [ ] Si tous les tests passent, construire l'APK signé, vérifier SHA-1/SHA-256 et mesurer sa taille.
 - [ ] Installer sur téléphone et vérifier autorisation Android, absence de faux état Protégé et arrêt propre.
+
+- Le filtre de déclenchement du workflow Android a été étendu à `test/**` : toute modification d'un test Flutter relance désormais automatiquement la suite complète et le build si les tests passent.
