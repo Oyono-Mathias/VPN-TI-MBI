@@ -711,3 +711,14 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Empreintes du certificat permanent contrôlées et identiques à celles attendues.
 - [x] Artefact signé publié : `17904566453`.
 - [ ] Test manuel sur téléphone : vérifier bienvenue, activation, 5 onglets, Recharger et Aide.
+
+
+## Audit de lancement — 26/12/2026
+
+- [x] État réel distingué entre décrit, codé, construit et testé.
+- [x] Run 112 contrôlé : analyse, 16 tests, APK signé et artefact présents.
+- [ ] Test physique complet des 14 écrans User de la version 0.9.14+24.
+- [ ] Ajouter les tests Firestore Rules, transactions financières, anti-doublons et permissions avant toute recharge réelle.
+- [ ] Aucun test tunnel VPN réel : le service Android VpnService, le moteur Xray et le VPS ne sont pas encore présents.
+- [ ] Aucun test de comptage réel, coupure quota, partage HTTP/SOCKS, panneau Revendeur ou Admin.
+- [ ] Ne pas lancer de vente avant réussite des tests de bout en bout définis dans docs/14-AUDIT-TECHNIQUE.md.

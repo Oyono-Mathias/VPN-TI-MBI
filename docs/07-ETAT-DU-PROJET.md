@@ -765,3 +765,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Signature vérifiée : SHA-1 `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3` ; SHA-256 `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
 - [x] Artefact GitHub Actions ID `17904566453`, run `51927422541`.
 - [ ] Test physique des 14 écrans par le propriétaire sur son téléphone.
+
+
+## Audit complet du projet — 26/12/2026
+
+- [x] Audit du dépôt et du dernier run 112 : version 0.9.14+24, 16 tests réussis, APK Release signé construit.
+- [x] Conclusion prudente : environ 20 % vers un lancement commercial réel.
+- [x] Fonctions non réalisées identifiées : tunnel Xray/VLESS, configuration signée, activation et comptabilité des Go, panneaux Revendeur/Admin, partage et sécurité de production.
+- [x] Risque urgent identifié : l'API GitHub indique que le dépôt est PUBLIC, contrairement aux anciens documents. Voir docs/14-AUDIT-TECHNIQUE.md.
+- [x] Audit détaillé et plan de finalisation ajoutés dans docs/14-AUDIT-TECHNIQUE.md.
+- [ ] Le propriétaire doit rendre le dépôt privé et tester physiquement les 14 écrans de la version 0.9.14+24.
+- [ ] Aucune dépense serveur autorisée par cet audit.
