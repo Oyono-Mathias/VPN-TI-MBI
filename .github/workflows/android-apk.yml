@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Installer Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -56,6 +56,9 @@ jobs:
           go-version-file: .ci/libXray/go.mod
           cache: true
           cache-dependency-path: .ci/libXray/go.sum
+
+      - name: Préparer le SDK Android
+        uses: android-actions/setup-android@v3
 
       - name: Installer le NDK Android
         shell: bash

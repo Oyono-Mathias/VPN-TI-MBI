@@ -758,3 +758,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Arrêt : état Non connecté.
 - [ ] HWID, signature et fondations financières inchangés.
 - [ ] Vérifier taille APK, empreintes SHA-1/SHA-256 et artefact après build.
+
+
+## Correction run 113
+- [x] Cause relevée dans les logs : sdkmanager absent du PATH.
+- [x] Préparation explicite du SDK Android ajoutée avant l'installation du NDK.
+- [ ] Relancer analyse, tests, compilation du moteur et APK signé.

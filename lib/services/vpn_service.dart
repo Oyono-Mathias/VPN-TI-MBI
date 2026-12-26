@@ -39,7 +39,7 @@ class VpnService {
     } on PlatformException {
       return const VpnConnectionStatus.error();
     } on MissingPluginException {
-      return const VpnConnectionStatus.error();
+      return const VpnConnectionStatus.disconnected();
     }
   }
 

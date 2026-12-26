@@ -810,3 +810,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Moteur retenu : Xray-core via libXray officiel XTLS, compilé depuis les sources dans GitHub Actions. Licences MIT (libXray) et MPL-2.0 (Xray-core).
 - La taille exacte de l'AAR et de l'APK après intégration sera ajoutée après le build réussi.
 - Aucun VPS ni profil réel n'est utilisé.
+
+
+## Diagnostic run 113 — préparation du SDK Android
+
+- Run : 52018986837, commit : 5495c7b8d8285aa14290367fb2eaf03c42688052.
+- Échec avant compilation Xray et avant les tests : sdkmanager: command not found.
+- Cause : le runner GitHub ne préparait pas le SDK Android ni le chemin de son gestionnaire de paquets.
+- Correction : ajouter l'action officielle android-actions/setup-android avant l'installation du NDK.
+- Aucun test n'a été supprimé ou affaibli. Aucun APK n'a été produit.

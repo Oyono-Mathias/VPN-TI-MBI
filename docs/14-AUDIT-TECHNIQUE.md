@@ -230,3 +230,7 @@ Le code actuel calcule le HWID à partir de ANDROID_ID et SHA-256. Certains anci
 ## Préparation du tunnel Android — 26/12/2026
 
 Le service Android est préparé sans serveur. Le moteur retenu est Xray-core via libXray officiel XTLS, compilé depuis les sources en CI. libXray est MIT et Xray-core est MPL-2.0. Le moteur est embarqué dans l'APK, mais l'exécution Xray et la création du TUN restent bloquées en l'absence de profil VLESS/REALITY signé. L'état Protégé est interdit tant que le moteur et le TUN ne sont pas réellement actifs. Les compteurs restent Indisponible. Voir docs/16-TUNNEL-ANDROID.md.
+
+
+### Run 113 — blocage SDK Android
+Le premier build du tunnel s'est arrêté sur sdkmanager: command not found. Le SDK Android n'était pas initialisé sur le runner GitHub. L'action officielle de préparation du SDK Android a été ajoutée avant l'installation du NDK. Aucun code applicatif n'a été compilé pendant ce run.

@@ -3,19 +3,16 @@ package com.vpntimbi.vpn_ti_mbi
 import android.content.Context
 import android.content.Intent
 import android.net.VpnService
-import android.os.IBinder
 
 /**
  * Service de préparation. Sans profil serveur signé, aucun TUN n'est créé.
  */
 class VpnTunnelService : VpnService() {
-    override fun onBind(intent: Intent?): IBinder? = super.onBind(intent)
-
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_CONNECT -> {
                 setState(this, STATE_CONNECTING, "")
-                if (prepare(this) != null) {
+                if (VpnService.prepare(this) != null) {
                     setState(this, STATE_ERROR, "Autorisation VPN nécessaire.")
                 } else {
                     // Aucun serveur/profil signé : ne pas appeler Builder.establish().

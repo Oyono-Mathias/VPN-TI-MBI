@@ -831,8 +831,9 @@ class _UserHomeState extends State<UserHome> {
 
   Future<void> _toggleVpn() async {
     if (_vpnStatus.state == VpnConnectionState.connecting) return;
+    final shouldDisconnect = _vpnConnected;
     setState(() => _vpnStatus = const VpnConnectionStatus.connecting());
-    final status = _vpnConnected ? await VpnService.instance.disconnect() : await VpnService.instance.connect();
+    final status = shouldDisconnect ? await VpnService.instance.disconnect() : await VpnService.instance.connect();
     if (!mounted) return;
     setState(() => _vpnStatus = status);
     if (status.state == VpnConnectionState.error && status.message.isNotEmpty) {

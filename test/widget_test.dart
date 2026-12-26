@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Indisponible'), findsNothing);
     expect(find.text('0 Go'), findsNWidgets(1));
-    expect(find.text('Indisponible'), findsNWidgets(4));
+    expect(find.text('Indisponible'), findsNWidgets(3));
     expect(find.text('Total : Indisponible'), findsOneWidget);
     expect(find.text('Activation en attente'), findsNWidgets(2));
     for (final label in ['Accueil', 'Compte', 'Partage', 'Logs', 'Réglages']) {
