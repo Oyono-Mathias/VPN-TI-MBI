@@ -234,3 +234,7 @@ Le service Android est préparé sans serveur. Le moteur retenu est Xray-core vi
 
 ### Run 113 — blocage SDK Android
 Le premier build du tunnel s'est arrêté sur sdkmanager: command not found. Le SDK Android n'était pas initialisé sur le runner GitHub. L'action officielle de préparation du SDK Android a été ajoutée avant l'installation du NDK. Aucun code applicatif n'a été compilé pendant ce run.
+
+
+### Run 114 — paquet Android obsolète
+L'action android-actions/setup-android a échoué avec « Failed to find package 'tools' ». Le runner possède déjà le SDK sous /usr/local/lib/android/sdk/cmdline-tools/16.0. Le workflow a été simplifié pour appeler directement sdkmanager, accepter les licences et installer le NDK sans installer le paquet obsolète.

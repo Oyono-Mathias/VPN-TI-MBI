@@ -842,7 +842,7 @@ class _UserHomeState extends State<UserHome> {
   }
 
   void _onVpnDragUpdate(DragUpdateDetails details) {
-    setState(() => _dragOffset = (_dragOffset + details.delta.dx).clamp(-64.0, 64.0));
+    setState(() => _dragOffset = (_dragOffset + details.delta.dx).clamp(-64.0, 64.0).toDouble());
   }
 
   void _onVpnDragEnd(DragEndDetails details) {

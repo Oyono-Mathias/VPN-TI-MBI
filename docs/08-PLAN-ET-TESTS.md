@@ -764,3 +764,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Cause relevée dans les logs : sdkmanager absent du PATH.
 - [x] Préparation explicite du SDK Android ajoutée avant l'installation du NDK.
 - [ ] Relancer analyse, tests, compilation du moteur et APK signé.
+
+
+## Correction run 114
+- [x] Cause relevée : l'action Android demandait un paquet SDK supprimé nommé tools.
+- [x] Le workflow utilise maintenant le sdkmanager déjà installé et son chemin exact.
+- [ ] Relancer compilation, analyse, tests et signature APK.

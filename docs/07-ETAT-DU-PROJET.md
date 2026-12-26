@@ -819,3 +819,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Cause : le runner GitHub ne préparait pas le SDK Android ni le chemin de son gestionnaire de paquets.
 - Correction : ajouter l'action officielle android-actions/setup-android avant l'installation du NDK.
 - Aucun test n'a été supprimé ou affaibli. Aucun APK n'a été produit.
+
+
+## Diagnostic run 114 — action SDK Android
+
+- Run : 52019119133, commit : 7307669ebcd364040c18cf706738aa77c6ca28c2.
+- L'action android-actions/setup-android a échoué car elle a demandé le paquet Android obsolète « tools » : « Failed to find package 'tools' ».
+- Le SDK et sdkmanager sont présents sous /usr/local/lib/android/sdk/cmdline-tools/16.0/bin ; seul le chemin n'était pas correctement préparé.
+- Correction : retirer l'action qui demandait le paquet obsolète, détecter sdkmanager directement, accepter les licences et installer le NDK avec son chemin complet.
+- Aucun APK ni test Flutter n'a été produit pendant ce run.
