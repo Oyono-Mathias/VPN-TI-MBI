@@ -865,3 +865,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Le filtre du workflow Android couvre maintenant lib/domain/**.
 - Un commentaire de documentation a été ajouté dans le simulateur comptable pour faire entrer le fichier Dart du domaine dans les chemins surveillés et déclencher la vérification Android complète après la correction de l'analyse.
 - Aucun comportement ni test n'est modifié par ce commentaire.
+
+
+## Diagnostic des runs 117 et fondations 5 — correction du texte des mesures
+
+- Analyse Dart réussie dans les deux workflows.
+- Les tests échouaient sur une seule attente de test d'interface : le texte visible « Aucune mesure disponible sans tunnel VPN actif. » contenait le mot technique « tunnel », interdit par le contrôle de vocabulaire client.
+- Correction du texte affiché en français simple : « Aucune mesure disponible pour le moment. » Les compteurs restent indisponibles tant qu'aucune mesure réelle n'est disponible ; aucune donnée fictive n'est ajoutée.
+- Aucun test n'est supprimé ou affaibli. Le test existant continue de vérifier l'absence du mot technique.
+- Le build Android et les tests Firestore n'ont pas été atteints après l'échec des tests Flutter. Aucun nouvel APK n'est disponible à ce stade.

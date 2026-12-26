@@ -985,7 +985,7 @@ Widget _page(List<Widget> children) => ListView(
             ]),
             const SizedBox(height: 12),
             Container(height: 112, width: double.infinity, decoration: BoxDecoration(color: const Color(0xFF101735).withValues(alpha: .65), borderRadius: BorderRadius.circular(15)),
-              child: const Center(child: Text('Aucune mesure disponible sans tunnel VPN actif.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12)))),
+              child: const Center(child: Text('Aucune mesure disponible pour le moment.', textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12)))),
           ])),
           const SizedBox(height: 14),
           _card(InkWell(

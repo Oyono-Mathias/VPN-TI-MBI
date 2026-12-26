@@ -250,3 +250,12 @@ Le build 115 a réussi à compiler libXray depuis les sources officielles et à 
 ## Audit du run 116 — échec de l'analyse Flutter
 
 Le run 116 (ID 52019979858, commit bba6b0b5b1c8e649bcb7cd0b09cea139de9d74ae) a compilé libXray et créé son AAR (53 749 672 octets). L'étape d'analyse Flutter a ensuite échoué sur deux diagnostics dans ledger_sandbox.dart : absence de directive library; après le commentaire documentaire et Future retournée sans await dans un bloc try. Le fichier est corrigé sans modifier la logique métier ni les tests. Les tests Flutter et la construction APK ont été ignorés après cet échec ; aucun APK n'est disponible pour cette version. L'AAR ne permet pas de déduire la taille ajoutée à l'APK. La mesure attend le build Release. Aucun profil serveur signé n'existe ; aucun état Protégé ne doit être affiché.
+
+
+## Diagnostic des runs 117 et fondations 5 — correction du texte des mesures
+
+- Analyse Dart réussie dans les deux workflows.
+- Les tests échouaient sur une seule attente de test d'interface : le texte visible « Aucune mesure disponible sans tunnel VPN actif. » contenait le mot technique « tunnel », interdit par le contrôle de vocabulaire client.
+- Correction du texte affiché en français simple : « Aucune mesure disponible pour le moment. » Les compteurs restent indisponibles tant qu'aucune mesure réelle n'est disponible ; aucune donnée fictive n'est ajoutée.
+- Aucun test n'est supprimé ou affaibli. Le test existant continue de vérifier l'absence du mot technique.
+- Le build Android et les tests Firestore n'ont pas été atteints après l'échec des tests Flutter. Aucun nouvel APK n'est disponible à ce stade.
