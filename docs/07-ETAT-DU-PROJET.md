@@ -747,3 +747,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Promesse de bonus supprimée comme demandé ; version application replacée avant les nouveaux raccourcis pour rester visible.
 - [x] Texte de statut actif conservé uniquement pour les cas où le statut actif est explicitement fourni ; le parcours normal reste En attente.
 - [ ] Relancer tous les tests et produire l’APK signé.
+
+
+## Livraison validée — run 111 — 26/12/2026
+- [x] Version 0.9.14+24 : analyse Flutter `No issues found!`.
+- [x] 16 tests automatisés réussis.
+- [x] APK Release construit : `build/app/outputs/flutter-apk/app-release.apk` (50,6 Mo).
+- [x] Signature Android permanente vérifiée : SHA-1 `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3` ; SHA-256 `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
+- [x] Artefact signé `17904026578`, run `51926574914`, expiration 02/01/2027.
+- [ ] Test physique des 14 écrans sur le téléphone à effectuer par le propriétaire.

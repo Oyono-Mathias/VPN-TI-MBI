@@ -247,3 +247,9 @@ Palette : fond #0a0e27, cartes #141a3d, violet #6c5ce7, bleu #00b4d8, vert #00d6
 - Aucun chiffre, prix, ville ou disponibilité inventés.
 - Un statut « Protégé » vert est interdit tant que le système VPN ne confirme pas une connexion réelle.
 - Aucune opération de partage, recharge, transfert ou paiement avant serveur sécurisé et transactions validées.
+
+
+## Livraison version 0.9.14+24
+- Tests automatisés : 16 réussis au run 111.
+- APK signé permanent : construit et empreintes SHA-1/SHA-256 vérifiées.
+- Validation physique des écrans sur le téléphone : en attente du retour utilisateur.

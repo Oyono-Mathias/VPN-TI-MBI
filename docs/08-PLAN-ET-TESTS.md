@@ -695,3 +695,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Tests ont repéré une assertion de bonus obsolète et la version application déplacée sous la ligne de flottaison.
 - [x] Aucun test supprimé ; correction du contenu attendu et ordre des cartes.
 - [ ] Rejouer tous les tests et construire l’APK signé.
+
+
+## Résultat final run 111 — 26/12/2026
+- [x] Analyse Flutter sans erreur.
+- [x] 16 tests réussis, aucun test supprimé.
+- [x] APK Release signé construit et empreintes permanentes conformes.
+- [ ] Installer la version 0.9.14+24 sur le téléphone et vérifier les 14 écrans.
