@@ -121,6 +121,7 @@ void main() {
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     expect(find.text('Copier'), findsOneWidget);
     expect(find.text('Partager'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Si l’activation tarde'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Si l’activation tarde'), findsOneWidget);
     expect(find.textContaining('Active tes données mobiles'), findsOneWidget);
     expect(find.text('Aller à l’accueil'), findsOneWidget);
@@ -188,6 +189,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('IDENTIFIANT HWID'), findsOneWidget);
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Version application'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Version application'), findsOneWidget);
     expect(find.text('0.9.14+24'), findsOneWidget);
     await tester.tap(find.text('Partage'));

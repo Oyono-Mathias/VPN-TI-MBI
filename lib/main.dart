@@ -1041,13 +1041,6 @@ Widget _page(List<Widget> children) => ListView(
         const SizedBox(height: 12),
         _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
         const SizedBox(height: 12),
-        _card(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Text('Besoin d’aide ou de Go ?', style: TextStyle(fontWeight: FontWeight.w900)),
-          const SizedBox(height: 10),
-          OutlinedButton.icon(onPressed: _openHelp, icon: const Icon(Icons.help_outline_rounded), label: const Text('Aide')),
-          FilledButton.icon(onPressed: _openRecharge, icon: const Icon(Icons.add_card_rounded), label: const Text('Recharger mes Go')),
-        ])),
-        const SizedBox(height: 12),
 
         widget.firebaseConnected
             ? const _Notice(text: 'Ton compte est prêt. Pas besoin d’e-mail ni de mot de passe.', color: _green)
