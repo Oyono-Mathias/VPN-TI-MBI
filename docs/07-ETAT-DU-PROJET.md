@@ -851,3 +851,10 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Les tests et la compilation n'ont pas été lancés par le run 116 ; aucun APK n'a été construit ni publié.
 - La taille de l'AAR (environ 51,3 Mio) n'est pas la taille ajoutée à l'APK. La taille finale et l'écart APK seront mesurés après un build Release réussi.
 - Aucun profil VLESS/REALITY signé ni VPS n'est disponible : l'application ne doit toujours pas afficher « Protégé ».
+
+
+## Déclenchement CI Android — correction du filtre de fichiers
+
+- Le code comptable est analysé par Flutter dans le workflow Android, mais le filtre de chemins Android ne surveillait que lib/main.dart et lib/services/**.
+- Ajout de lib/domain/** au filtre pour qu'une correction ou régression dans les modèles et services métier relance aussi l'analyse, les tests Flutter et le build Android.
+- Cette modification ne change ni l'application ni ses règles ; elle évite qu'un changement Dart pertinent échappe au contrôle Android.

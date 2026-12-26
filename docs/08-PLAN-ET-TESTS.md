@@ -794,3 +794,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Relancer flutter analyze, tous les tests Flutter, APK Release et contrôle de signature.
 - [ ] Mesurer la taille réelle de l'APK final et la comparer à l'APK précédent.
 - [ ] Tester sur téléphone le service Android sans profil serveur : autorisation, attente d'activation, arrêt et absence de faux état Protégé.
+
+
+## Déclenchement CI Android — correction du filtre de fichiers
+
+- Le code comptable est analysé par Flutter dans le workflow Android, mais le filtre de chemins Android ne surveillait que lib/main.dart et lib/services/**.
+- Ajout de lib/domain/** au filtre pour qu'une correction ou régression dans les modèles et services métier relance aussi l'analyse, les tests Flutter et le build Android.
+- Cette modification ne change ni l'application ni ses règles ; elle évite qu'un changement Dart pertinent échappe au contrôle Android.
