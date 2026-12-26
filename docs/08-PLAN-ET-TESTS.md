@@ -688,3 +688,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Ajouter/adapter les tests automatisés de navigation et de textes sans retirer de tests existants.
 - [ ] Exécuter analyse et tests complets, puis construire et vérifier l'APK signé.
 - [ ] Tester sur téléphone les 14 écrans/parcours.
+
+
+## Diagnostic run 108 — 26/12/2026
+- [x] Analyse Flutter sans erreur.
+- [x] Tests ont repéré une assertion de bonus obsolète et la version application déplacée sous la ligne de flottaison.
+- [x] Aucun test supprimé ; correction du contenu attendu et ordre des cartes.
+- [ ] Rejouer tous les tests et construire l’APK signé.

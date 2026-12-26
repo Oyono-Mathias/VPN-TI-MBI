@@ -739,3 +739,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Version attribuée : 0.9.14+24. Aucun changement de HWID, Firebase, certificat ou secret.
 - [ ] Analyse Flutter, tests complets, APK signé et contrôle des empreintes.
 - [ ] Vérification physique des 14 écrans/parcours sur téléphone.
+
+
+## Diagnostic run 108 — tests parcours User — 26/12/2026
+- [x] Analyse Flutter réussie après déplacement des écrans Aide et Recharger au niveau principal.
+- [x] Échec des tests dû aux attentes historiques sur la promesse de bonus et à la position de la version dans l’écran Compte.
+- [x] Promesse de bonus supprimée comme demandé ; version application replacée avant les nouveaux raccourcis pour rester visible.
+- [x] Texte de statut actif conservé uniquement pour les cas où le statut actif est explicitement fourni ; le parcours normal reste En attente.
+- [ ] Relancer tous les tests et produire l’APK signé.

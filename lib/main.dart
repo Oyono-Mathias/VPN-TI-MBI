@@ -603,7 +603,7 @@ class ActivationScreen extends StatelessWidget {
       };
   String get _statusMessage => switch (status) {
         ActivationStatus.pending => 'Ton compte attend encore l’activation par ton revendeur.',
-        ActivationStatus.active => 'Ton accès a été préparé. Vérifie les informations avec ton revendeur.',
+        ActivationStatus.active => 'Ton compte est actif. Tu peux utiliser ton accès selon les Go disponibles et sa date de validité.',
         ActivationStatus.suspended => 'Ton compte est suspendu. Contacte ton revendeur pour obtenir de l’aide.',
       };
   IconData get _statusIcon => switch (status) {
@@ -1041,6 +1041,14 @@ Widget _page(List<Widget> children) => ListView(
         const SizedBox(height: 12),
         _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
         const SizedBox(height: 12),
+        _card(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Text('Besoin d’aide ou de Go ?', style: TextStyle(fontWeight: FontWeight.w900)),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(onPressed: _openHelp, icon: const Icon(Icons.help_outline_rounded), label: const Text('Aide')),
+          FilledButton.icon(onPressed: _openRecharge, icon: const Icon(Icons.add_card_rounded), label: const Text('Recharger mes Go')),
+        ])),
+        const SizedBox(height: 12),
+
         widget.firebaseConnected
             ? const _Notice(text: 'Ton compte est prêt. Pas besoin d’e-mail ni de mot de passe.', color: _green)
             : const _Notice(text: 'Ton profil est conservé sur ce téléphone. Vérifie ta connexion Internet puis réessaie.', color: _orange),

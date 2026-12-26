@@ -87,7 +87,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Votre nom'), findsOneWidget);
     expect(find.text('Code promo (facultatif)'), findsOneWidget);
-    expect(find.textContaining('Le code d’un ami, vous recevez tous les deux un bonus.'), findsOneWidget);
+    expect(find.textContaining('Aucun avantage n’est garanti.'), findsOneWidget);
     expect(find.text('Commencer'), findsOneWidget);
     expect(find.text('e-mail'), findsNothing);
     expect(find.text('mot de passe'), findsNothing);
