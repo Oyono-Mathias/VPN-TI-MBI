@@ -717,8 +717,8 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 
 - [x] État réel distingué entre décrit, codé, construit et testé.
 - [x] Run 112 contrôlé : analyse, 16 tests, APK signé et artefact présents.
-- [ ] Test physique complet des 14 écrans User de la version 0.9.14+24.
-- [ ] Ajouter les tests Firestore Rules, transactions financières, anti-doublons et permissions avant toute recharge réelle.
+- [x] Test physique complet des 14 écrans User de la version 0.9.14+24 confirmé par le propriétaire.
+- [x] Ajouter et exécuter les tests des règles Firestore : 8/8 réussis. Les tests de transactions backend, anti-doublons réels et permissions serveur restent à faire après construction du backend.
 - [ ] Aucun test tunnel VPN réel : le service Android VpnService, le moteur Xray et le VPS ne sont pas encore présents.
 - [ ] Aucun test de comptage réel, coupure quota, partage HTTP/SOCKS, panneau Revendeur ou Admin.
 - [ ] Ne pas lancer de vente avant réussite des tests de bout en bout définis dans docs/14-AUDIT-TECHNIQUE.md.
@@ -730,9 +730,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Montants représentés en octets entiers ; aucun calcul de Go décimal.
 - [x] Simulateur comptable isolé pour les tests uniquement dans `lib/domain/ledger/ledger_sandbox.dart`. Il n'est connecté ni à Firebase ni à l'application.
 - [x] Règles Firestore initiales : lecture du seul document User correspondant à l'UID connecté ; toutes les écritures client et les autres lectures sont refusées par défaut.
-- [x] Tests automatisés Dart prévus pour les soldes, codes à usage unique, stock insuffisant, annulation 24 h, clients refusés, revendeur bloqué et demandes concurrentes.
+- [x] Tests automatisés Dart exécutés : 12 tests de simulation comptable réussis (soldes, codes, stock, annulation 24 h, refus et concurrence).
 - [x] Tests des règles Firestore prévus dans l'émulateur pour les lectures croisées et les tentatives de modification de solde, statut et revendeur.
-- [ ] Exécuter le workflow « Tester les fondations financières » et noter le nombre exact de tests verts.
+- [x] Workflow 52017956175 terminé avec succès : 29 tests Flutter et 8 tests Firestore Rules réussis.
 - [ ] Ces tests ne remplacent pas les transactions Firestore exécutées par un backend de confiance.
 - [ ] Aucune recharge réelle, aucun code commercial réel et aucun quota réel n'est activé dans cette étape.
 

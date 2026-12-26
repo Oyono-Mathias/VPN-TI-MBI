@@ -194,10 +194,13 @@ Le code actuel calcule le HWID à partir de ANDROID_ID et SHA-256. Certains anci
 - Version 0.9.14+24 construite avec 16 tests réussis.
 - Audit écrit et risques principaux identifiés.
 
+**FAIT**
+- Les 14 écrans User 0.9.14+24 sont testés et validés sur téléphone.
+- Le dépôt reste public volontairement pour les builds gratuits ; il passera en privé avant le code serveur sensible.
+- Les fondations de données et de comptabilité simulée sont préparées ; 29 tests Flutter et 8 tests Firestore Rules réussis.
+
 **EN COURS**
-- Test physique des 14 écrans de la version 0.9.14+24.
-- Sécurisation de la visibilité du dépôt GitHub.
-- Harmonisation des documents sur le HWID.
+- Traduction de la simulation en backend sécurisé, après décision de financement.
 
 **RESTE À FAIRE**
 - Toutes les fonctions VPN réelles, backend financier, panneaux Revendeur/Admin, partage, Gardien et audit de sécurité de production.

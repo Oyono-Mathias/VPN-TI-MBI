@@ -784,7 +784,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Le design User est fermé. Ne plus demander de test design et ne modifier aucun écran User sans demande explicite.
 - [x] Le dépôt GitHub reste public volontairement pour les builds GitHub Actions gratuits. Ce n'est pas un blocage urgent. Passage en privé prévu avant l'ajout du code serveur sensible.
 - [x] Aucun secret serveur ne doit être ajouté au dépôt public.
-- [ ] Fondations comptables : modèles Firestore, règles restrictives et tests automatiques. Cette étape ne doit pas effectuer de vraies recharges ni écrire de vrais Go.
+- [x] Fondations comptables : modèles Firestore, règles restrictives et tests automatiques. Run 52017956175 vert : 29 tests Flutter et 8 tests Firestore Rules. Aucune vraie recharge ni aucun vrai Go.
 - [ ] Backend sécurisé et exécution réelle des opérations : étape ultérieure après décision de financement (Firebase Blaze ou backend privé/VPS).
 
 
