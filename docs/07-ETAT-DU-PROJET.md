@@ -839,3 +839,15 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Correction : si le bloc existe, ajouter la dépendance locale dedans ; sinon, créer le bloc Gradle avec `implementation(files("libs/libXray.aar"))`.
 - Analyse Flutter, tests, APK et vérification de signature non exécutés pendant ce run.
 - Aucun APK tunnel n'est disponible. Le service reste sans profil réel et ne doit jamais annoncer Protégé sans tunnel ouvert.
+
+
+## Diagnostic et correction du run 116 — analyse Flutter
+
+- Run : 52019979858 ; commit testé : bba6b0b5b1c8e649bcb7cd0b09cea139de9d74ae.
+- La compilation du moteur officiel libXray a réussi ; l'AAR a été créé (53 749 672 octets) puis intégré au projet Android généré.
+- Échec à l'étape « Vérifier le code » (flutter analyze), avant les tests Flutter et la fabrication de l'APK.
+- Deux problèmes exacts dans lib/domain/ledger/ledger_sandbox.dart : commentaire de bibliothèque sans directive library; et retour de operation() sans await dans un bloc try.
+- Correction ciblée : ajout de la directive library; après le commentaire documentaire et remplacement par return await operation(). La simulation comptable et ses règles ne changent pas.
+- Les tests et la compilation n'ont pas été lancés par le run 116 ; aucun APK n'a été construit ni publié.
+- La taille de l'AAR (environ 51,3 Mio) n'est pas la taille ajoutée à l'APK. La taille finale et l'écart APK seront mesurés après un build Release réussi.
+- Aucun profil VLESS/REALITY signé ni VPS n'est disponible : l'application ne doit toujours pas afficher « Protégé ».

@@ -783,3 +783,14 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Construire l'APK signé et vérifier les empreintes du certificat permanent.
 - [ ] Vérifier la taille de l'APK et la taille ajoutée par libXray.
 - [ ] Installer et tester sur téléphone : autorisation Android, refus, état sans profil, arrêt propre.
+
+
+## Run 116 — correction de l'analyse Flutter
+
+- [x] Lecture des logs complets du job 160841839373.
+- [x] Cause exacte : deux diagnostics dans lib/domain/ledger/ledger_sandbox.dart : directive de bibliothèque manquante et Future retournée sans await dans un bloc try.
+- [x] Correction ciblée du fichier ; aucun test supprimé, désactivé ou affaibli.
+- [x] Compilation libXray et création de l'AAR déjà réussies dans ce run.
+- [ ] Relancer flutter analyze, tous les tests Flutter, APK Release et contrôle de signature.
+- [ ] Mesurer la taille réelle de l'APK final et la comparer à l'APK précédent.
+- [ ] Tester sur téléphone le service Android sans profil serveur : autorisation, attente d'activation, arrêt et absence de faux état Protégé.

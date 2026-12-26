@@ -1,5 +1,7 @@
 /// Simulation locale de comptabilité pour tests uniquement.
 /// Ce fichier ne se connecte ni à Firebase ni à un serveur et ne crédite aucun vrai compte.
+library;
+
 import 'dart:async';
 
 const int bytesPerGo = 1024 * 1024 * 1024;
@@ -71,7 +73,7 @@ class LedgerSandbox {
     _tail = gate.future;
     await previous;
     try {
-      return operation();
+      return await operation();
     } finally {
       gate.complete();
     }

@@ -245,3 +245,8 @@ L'action android-actions/setup-android a échoué avec « Failed to find package
 Le build 115 a réussi à compiler libXray depuis les sources officielles et à créer son archive Android AAR. L'échec est survenu ensuite dans le script qui prépare Gradle : le modèle Android Flutter généré ne contenait pas de bloc `dependencies`, et le script supposait qu'il existait toujours. Le script est corrigé pour ajouter la dépendance dans le bloc existant ou créer un nouveau bloc si nécessaire.
 
 À cette étape, aucun APK contenant Xray n'a encore été construit. La taille finale ajoutée à l'APK reste à mesurer après compilation Release. Le tunnel ne dispose d'aucune configuration serveur signée ; aucune connexion ne doit être déclarée Protégé.
+
+
+## Audit du run 116 — échec de l'analyse Flutter
+
+Le run 116 (ID 52019979858, commit bba6b0b5b1c8e649bcb7cd0b09cea139de9d74ae) a compilé libXray et créé son AAR (53 749 672 octets). L'étape d'analyse Flutter a ensuite échoué sur deux diagnostics dans ledger_sandbox.dart : absence de directive library; après le commentaire documentaire et Future retournée sans await dans un bloc try. Le fichier est corrigé sans modifier la logique métier ni les tests. Les tests Flutter et la construction APK ont été ignorés après cet échec ; aucun APK n'est disponible pour cette version. L'AAR ne permet pas de déduire la taille ajoutée à l'APK. La mesure attend le build Release. Aucun profil serveur signé n'existe ; aucun état Protégé ne doit être affiché.
