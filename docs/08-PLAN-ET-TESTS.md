@@ -735,3 +735,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Exécuter le workflow « Tester les fondations financières » et noter le nombre exact de tests verts.
 - [ ] Ces tests ne remplacent pas les transactions Firestore exécutées par un backend de confiance.
 - [ ] Aucune recharge réelle, aucun code commercial réel et aucun quota réel n'est activé dans cette étape.
+
+
+## Résultat du workflow fondations financières — 26/12/2026
+
+- [x] Analyse Dart : succès, aucun problème.
+- [x] Suite Flutter : 29 tests réussis, dont 12 tests comptables isolés.
+- [x] Suite Firestore Rules Emulator : 8 tests réussis, 0 échec.
+- [x] Cas vérifiés : solde avant/après, stock insuffisant, code à usage unique, code annulé, annulation 24 h avec retour de la seule partie non consommée, zéro Go, expiration, blocage client, blocage revendeur, idempotence et concurrence.
+- [x] Aucun APK fabriqué ; version inchangée 0.9.14+24.
+- [ ] Traduire les mêmes règles en transactions du backend sécurisé et refaire les tests contre un vrai environnement de test avant toute opération réelle.

@@ -210,3 +210,15 @@ Le code actuel calcule le HWID à partir de ANDROID_ID et SHA-256. Certains anci
 - Le dépôt GitHub reste PUBLIC volontairement pour profiter du fonctionnement gratuit des builds GitHub Actions. Ce n'est pas un incident à signaler comme urgent. Le propriétaire prévoit de passer le dépôt en privé avant l'ajout du code serveur sensible.
 - Règle de prudence maintenue : aucun secret serveur, mot de passe, certificat privé, compte de service ou jeton ne doit être ajouté au dépôt public. La configuration cliente Firebase n'est pas une clé privée serveur.
 - La priorité validée après l'audit est la fondation comptable : modèles Firestore, règles en refus par défaut et tests automatisés locaux/émulateur. Aucun backend qui exécute les opérations réelles n'est ajouté dans cette étape.
+
+
+## Résultat des fondations financières — 26/12/2026
+
+- [x] Les 14 écrans User sont confirmés testés et validés sur téléphone par le propriétaire ; design fermé.
+- [x] Le dépôt reste public volontairement pour les builds gratuits ; passage en privé avant le code serveur sensible.
+- [x] Modèles Firestore préparés pour 7 types de documents, montants en octets entiers.
+- [x] Règles Firestore ajoutées : chaque User authentifié lit uniquement son document ; toutes les écritures depuis l'application sont refusées ; les autres collections restent fermées.
+- [x] Simulateur comptable isolé des données réelles.
+- [x] Run 52017956175 réussi : analyse Flutter sans erreur, 29 tests Flutter réussis et 8 tests Firestore Rules réussis.
+- [x] Aucun APK produit, version toujours 0.9.14+24, signature et HWID inchangés.
+- [ ] Backend sécurisé non construit : les vrais mouvements de stock et de Go restent bloqués.

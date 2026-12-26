@@ -71,7 +71,7 @@ class LedgerSandbox {
     _tail = gate.future;
     await previous;
     try {
-      return await operation();
+      return operation();
     } finally {
       gate.complete();
     }

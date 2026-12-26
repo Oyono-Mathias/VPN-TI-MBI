@@ -738,7 +738,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Textes simplifiés ; aucun terme technique interdit dans les textes client concernés.
 - [x] Version attribuée : 0.9.14+24. Aucun changement de HWID, Firebase, certificat ou secret.
 - [ ] Analyse Flutter, tests complets, APK signé et contrôle des empreintes.
-- [ ] Vérification physique des 14 écrans/parcours sur téléphone.
+- [x] Vérification physique des 14 écrans/parcours sur téléphone — propriétaire : validés.
 
 
 ## Diagnostic run 108 — tests parcours User — 26/12/2026
@@ -755,7 +755,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] APK Release construit : `build/app/outputs/flutter-apk/app-release.apk` (50,6 Mo).
 - [x] Signature Android permanente vérifiée : SHA-1 `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3` ; SHA-256 `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
 - [x] Artefact signé `17904026578`, run `51926574914`, expiration 02/01/2027.
-- [ ] Test physique des 14 écrans sur le téléphone à effectuer par le propriétaire.
+- [x] Test physique des 14 écrans effectué et validé par le propriétaire.
 
 
 ## Livraison validée — version 0.9.14+24 — run 112 — 26/12/2026
@@ -764,7 +764,7 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] APK Release signé construit (50,6 Mo).
 - [x] Signature vérifiée : SHA-1 `26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3` ; SHA-256 `BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16`.
 - [x] Artefact GitHub Actions ID `17904566453`, run `51927422541`.
-- [ ] Test physique des 14 écrans par le propriétaire sur son téléphone.
+- [x] Test physique des 14 écrans effectué et validé par le propriétaire.
 
 
 ## Audit complet du projet — 26/12/2026
@@ -786,3 +786,16 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Aucun secret serveur ne doit être ajouté au dépôt public.
 - [ ] Fondations comptables : modèles Firestore, règles restrictives et tests automatiques. Cette étape ne doit pas effectuer de vraies recharges ni écrire de vrais Go.
 - [ ] Backend sécurisé et exécution réelle des opérations : étape ultérieure après décision de financement (Firebase Blaze ou backend privé/VPS).
+
+
+## Fondations financières — workflow réussi — 26/12/2026
+
+- [x] Commit de code : `5b57f8ea50b10f08c1b1ea8f975a7e840689ed7e`.
+- [x] Workflow fondations financières : run 52017956175, succès complet.
+- [x] Analyse Flutter : `No issues found!`.
+- [x] Tests Flutter : **29/29 réussis**, dont 12 tests de simulation comptable.
+- [x] Tests des règles Firestore dans l'émulateur : **8/8 réussis**, 0 échec.
+- [x] Aucun workflow de fabrication APK déclenché pour cette étape ; version conservée à 0.9.14+24.
+- [x] Aucun changement dans les écrans User, HWID, Firebase Authentication ou la signature Android.
+- [x] Les 14 écrans User sont confirmés testés et validés par le propriétaire.
+- [ ] Les opérations restent simulées : aucun backend de confiance, aucune vraie recharge et aucun vrai Go.

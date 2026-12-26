@@ -148,3 +148,16 @@ Tailles indicatives à surveiller : HWID 20 à 40 octets en UTF-8 ; UID 20 à 12
 ### Simulateur et limite
 
 `ledger_sandbox.dart` est une simulation en mémoire réservée aux tests automatiques. Ses valeurs ne sont pas écrites dans Firestore, affichées dans l'application ou utilisables par un client. Il vérifie la logique attendue avant de la reproduire plus tard dans des transactions backend.
+
+
+## 17. Résultats des tests de fondation — 26/12/2026
+
+Le workflow 52017956175 valide :
+- 29 tests Flutter réussis, dont 12 tests de simulation comptable.
+- 8 tests des règles Firestore réussis dans l'émulateur, aucun échec.
+- Le User lit son propre document et ne lit pas celui d'un autre.
+- Les écritures du User sur solde, statut, revendeur, codes et recharges sont refusées.
+- Les accès aux collections revendeurs et serveurs restent fermés depuis l'application.
+- Même un client présentant une revendication de rôle Admin ou Revendeur ne peut pas écrire.
+
+Ces règles sont volontairement restrictives. Le backend de confiance devra effectuer les opérations autorisées via Admin SDK, vérifier chaque rôle et utiliser des transactions Firestore. À ce stade, aucune écriture sensible n'est ouverte au client.
