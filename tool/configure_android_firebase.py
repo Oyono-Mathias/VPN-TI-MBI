@@ -215,12 +215,17 @@ def main() -> None:
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", content)
         content = re.sub(r"versionCode\s*=\s*flutter\.versionCode", "versionCode = 2027", content)
         content = re.sub(r"versionName\s*=\s*flutter\.versionName", 'versionName = "0.9.18"', content)
-        if "abiFilters" not in content:
+        ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
+        if ndk_block.search(content):
+            content = ndk_block.sub('        ndk {\n            abiFilters += setOf("arm64-v8a")\n        }', content, count=1)
+        else:
             match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
             if not match:
                 raise RuntimeError("Bloc defaultConfig introuvable pour limiter les architectures.")
             pos = match.end()
             content = content[:pos] + '\n        ndk {\n            abiFilters += setOf("arm64-v8a")\n        }' + content[pos:]
+        if re.search(r'abiFilters[^\n]*(armeabi-v7a|x86_64)', content):
+            raise RuntimeError("Le filtrage Gradle contient encore une architecture non arm64.")
         app_kts.write_text(content, encoding="utf-8")
         configure_release_signing(app_kts, kotlin_dsl=True)
     elif app_groovy.exists():
@@ -229,12 +234,17 @@ def main() -> None:
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 24", content)
         content = re.sub(r"versionCode\s+flutter\.versionCode", "versionCode 2027", content)
         content = re.sub(r"versionName\s+flutter\.versionName", 'versionName "0.9.18"', content)
-        if "abiFilters" not in content:
+        ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
+        if ndk_block.search(content):
+            content = ndk_block.sub("        ndk {\n            abiFilters 'arm64-v8a'\n        }", content, count=1)
+        else:
             match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
             if not match:
                 raise RuntimeError("Bloc defaultConfig introuvable pour limiter les architectures.")
             pos = match.end()
             content = content[:pos] + "\n        ndk {\n            abiFilters 'arm64-v8a'\n        }" + content[pos:]
+        if re.search(r'abiFilters[^\n]*(armeabi-v7a|x86_64)', content):
+            raise RuntimeError("Le filtrage Gradle contient encore une architecture non arm64.")
         app_groovy.write_text(content, encoding="utf-8")
         configure_release_signing(app_groovy, kotlin_dsl=False)
     else:

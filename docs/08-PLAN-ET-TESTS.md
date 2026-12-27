@@ -882,3 +882,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Vérification stricte des ABI à l'intérieur de libXray.aar.
 - [x] Vérification stricte des ABI à l'intérieur de l'APK avant taille et publication.
 - [ ] Build vert requis avant toute livraison.
+
+
+## ABI Gradle : correction après run 52107457298
+- [x] Diagnostic : bloc ndk/abiFilters préexistant non remplacé.
+- [x] Configuration Android met désormais à jour le bloc existant au lieu de simplement vérifier sa présence.
+- [x] Vérification que le bloc Gradle ne contient plus armeabi-v7a ni x86_64.
+- [ ] Nouveau build doit prouver que l'APK ne contient que arm64-v8a.

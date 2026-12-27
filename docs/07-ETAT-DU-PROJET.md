@@ -952,3 +952,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Contrôle APK : inspecter réellement les dossiers lib/*.so avant le contrôle de taille.
 - [ ] Refaire le build et vérifier taille, versionCode 2027, minSdk 24, targetSdk 36, alignement, signature et empreintes.
 - [ ] Installation physique par-dessus 0.9.16 sans désinstallation.
+
+
+## Diagnostic build 0.9.18+2027 — seconde tentative
+- [x] Build 52107457298 : tests Flutter et compilation Xray réussis.
+- [x] APK assemblé à 50,8 Mo, mais rejeté : trois ABI natives présentes dans l'APK.
+- [x] Cause exacte : le script de configuration ne remplaçait pas le bloc Gradle `ndk { abiFilters ... }` préexistant, car il sautait toute modification dès que le mot abiFilters était déjà présent.
+- [x] Correction : remplacer explicitement le bloc NDK existant par arm64-v8a uniquement, ou le créer s'il est absent.
+- [x] Garde-fou : arrêter la configuration si armeabi-v7a ou x86_64 reste dans le filtrage Gradle.
+- [ ] Nouveau build requis ; aucun APK précédent n'a été publié.
