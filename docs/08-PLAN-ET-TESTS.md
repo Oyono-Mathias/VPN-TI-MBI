@@ -855,3 +855,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Confirmer les tests Flutter complets.
 - [ ] Installer le nouvel APK arm64-v8a et vérifier HWID, attente, état Non connecté et compteurs Indisponible.
 - [ ] Vérifier mise à jour par-dessus 0.9.15+25.
+
+
+## Vérification glisser et backend — 27/12/2026
+- [ ] Test interface glisser → réponse Android sans activation → Non connecté, sans Erreur/Protégé.
+- [ ] Vérifier refus d'autorisation VPN = Non connecté et panne technique = Erreur.
+- [ ] Exécuter les transactions backend dans l'émulateur Firestore local.
+- [ ] Vérifier APK arm64-v8a seul, taille exacte, SHA-1/SHA-256 et artefact après build vert.
+- [ ] Installer 0.9.17+27 sur téléphone et confirmer l'état après glissement.

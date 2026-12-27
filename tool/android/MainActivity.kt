@@ -73,7 +73,7 @@ class MainActivity : FlutterActivity() {
         pendingVpnResult = null
         if (resultCode == RESULT_OK) startVpnService(result)
         else {
-            VpnTunnelService.setError(this, "Autorisation VPN refusée.")
+            VpnTunnelService.setDisconnected(this, "Autorisation VPN non accordée.")
             result.success(VpnTunnelService.readStatus(this))
         }
     }

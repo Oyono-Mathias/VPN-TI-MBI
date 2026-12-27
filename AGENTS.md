@@ -244,3 +244,11 @@ La version 0.9.9+19 a été publiée au run 92. La correction suivante doit donc
 - Reçu, Envoyé, Durée et Débit restent Indisponible sans mesures réelles.
 - Moteur retenu : Xray-core via libXray officiel XTLS. Respecter MIT et MPL-2.0.
 - Le service VPN est généré par tool/configure_android_firebase.py ; toute source native doit être conservée dans tool/android/.
+
+
+## Backend privé et opérations financières
+- Toute opération stock, recharge, code, annulation ou activation doit être une transaction Firestore dans `backend/src/index.js`.
+- Les tests backend s'exécutent contre l'émulateur Firestore ; aucun secret de service ne va dans GitHub.
+- Ne jamais écrire le code secret en clair dans Firestore. Une opération répétée ne doit pas créer un deuxième mouvement.
+- Le serveur HTTP doit vérifier le jeton Firebase et les rôles issus de claims attribués côté serveur.
+- Ne pas déployer ni activer un service payant sans accord explicite.

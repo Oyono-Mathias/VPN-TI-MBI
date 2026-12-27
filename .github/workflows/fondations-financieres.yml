@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'backend/**'
       - 'lib/domain/ledger/**'
       - 'test/ledger_sandbox_test.dart'
       - 'firestore.rules'
@@ -55,4 +56,4 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Tester les règles Firestore dans l'émulateur
-        run: npx firebase emulators:exec --only firestore --project demo-vpn-ti-mbi "npm run test:firestore-rules"
+        run: npx firebase emulators:exec --only firestore --project demo-vpn-ti-mbi "npm run test:firestore-rules && npm run test:backend"

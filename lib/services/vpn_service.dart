@@ -15,15 +15,20 @@ class VpnConnectionStatus {
   factory VpnConnectionStatus.fromPlatform(Object? value) {
     if (value is! Map) return const VpnConnectionStatus.error();
     final raw = value['state']?.toString();
+    final message = value['message']?.toString() ?? '';
+    // Une autorisation refusée ou une activation absente n'est pas une panne technique.
+    final lowerMessage = message.toLowerCase();
+    final nonTechnicalStop = raw == 'error' &&
+        (lowerMessage.contains('autorisation') || lowerMessage.contains('activation'));
     return VpnConnectionStatus(
-      state: switch (raw) {
+      state: nonTechnicalStop ? VpnConnectionState.disconnected : switch (raw) {
         'disconnected' => VpnConnectionState.disconnected,
         'connecting' => VpnConnectionState.connecting,
         'protected' => VpnConnectionState.protected,
         'error' => VpnConnectionState.error,
         _ => VpnConnectionState.error,
       },
-      message: value['message']?.toString() ?? '',
+      message: message,
     );
   }
 }

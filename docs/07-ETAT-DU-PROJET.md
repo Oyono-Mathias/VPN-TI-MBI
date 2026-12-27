@@ -909,3 +909,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Chaque APK sera contrôlé séparément avec le certificat permanent. Les tailles exactes seront renseignées après le build.
 - Version préparée : 0.9.16+26. Résultat CI et artefacts en attente.
 - Conception backend ajoutée dans docs/17-BACKEND-SECURISE.md. Aucun achat et aucune activation Blaze.
+
+
+## Correction du statut après glissement et backend local — 27/12/2026
+
+- Version préparée : 0.9.17+27. Les réponses Android indiquant un refus d'autorisation ou une activation en attente sont normalisées en « Non connecté » ; les pannes techniques réelles restent « Erreur ».
+- Le fichier Kotlin source du projet est aligné sur cette règle.
+- Un test d'interface couvre le glissement réel dans Flutter, la réponse du canal Android et le texte visible : « Non connecté », sans « Erreur » ni « Protégé ».
+- Le workflow est préparé pour fabriquer et publier uniquement l'APK arm64-v8a, avec vérification de la signature permanente.
+- Le backend privé transactionnel est en cours de préparation dans backend/ et sera vérifié dans l'émulateur Firestore local. Aucun VPS, déploiement, vrai Go ni secret de production n'est utilisé.
+- Ces changements ne sont pas déclarés validés avant le résultat GitHub Actions.

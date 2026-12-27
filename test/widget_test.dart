@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart' show AnimatedContainer, Scrollable, SizedBox, ValueKey;
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 import 'package:vpn_ti_mbi/services/app_startup.dart';
@@ -192,7 +193,7 @@ void main() {
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Version application'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.16+26'), findsOneWidget);
+    expect(find.text('0.9.17+27'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -201,7 +202,32 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.16+26'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.17+27'), findsOneWidget);
+  });
+
+  testWidgets('glisser sans activation garde Non connecté et jamais Erreur (Android vers Flutter)', (tester) async {
+    const channel = MethodChannel('vpn_ti_mbi/vpn');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'getVpnStatus' || call.method == 'connectVpn') {
+        return <String, String>{
+          'state': 'disconnected',
+          'message': 'En attente d’activation par ton revendeur',
+        };
+      }
+      return <String, String>{'state': 'disconnected', 'message': ''};
+    });
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance
+        .defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+
+    await enterHome(tester);
+    await tester.drag(find.byKey(const ValueKey('homeConnectControl')), const Offset(150, 0));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Non connecté'), findsOneWidget);
+    expect(find.text('Erreur'), findsNothing);
+    expect(find.text('En attente d’activation par ton revendeur'), findsOneWidget);
+    expect(find.text('Protégé'), findsNothing);
   });
 
   testWidgets('le profil local reste présent après redémarrage', (tester) async {

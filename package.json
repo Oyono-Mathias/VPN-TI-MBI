@@ -1,13 +1,18 @@
 {
-  "name": "vpn-ti-mbi-firestore-rules-tests",
+  "name": "vpn-ti-mbi-backend-tests",
   "private": true,
   "type": "module",
   "scripts": {
-    "test:firestore-rules": "node --test test/firestore_rules.test.mjs"
+    "test:firestore-rules": "node --test test/firestore_rules.test.mjs",
+    "test:backend": "node --test backend/test/backend.test.mjs"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "4.0.1",
     "firebase": "11.10.0",
     "firebase-tools": "14.11.2"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "firebase-admin": "13.5.0"
   }
 }
