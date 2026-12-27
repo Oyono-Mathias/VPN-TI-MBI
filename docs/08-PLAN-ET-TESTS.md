@@ -906,3 +906,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Confirmer par un nouveau build que l'APK séparé contient uniquement arm64-v8a.
 - [ ] Confirmer taille, SHA-1, SHA-256, nombre de tests et artefact avant livraison.
 - [ ] Installer sur le téléphone par-dessus 0.9.16 sans désinstaller.
+
+
+## Run 131 — diagnostic et correction du conflit ABI — 27/12/2026
+- [x] Log complet consulté : erreur Gradle explicite de conflit entre ndk abiFilters et splits abi filters.
+- [x] Ne pas répéter les tentatives en cas d'erreur de configuration déterministe.
+- [x] Script configure_android_firebase.py modifié pour retirer le bloc ndk et refuser tout abiFilters restant.
+- [x] --split-per-abi reste la méthode de génération ; AAR Xray reste arm64 uniquement ; contrôle APK reste strict.
+- [ ] Confirmer build vert, taille, empreintes, nombre exact de tests et artefact.

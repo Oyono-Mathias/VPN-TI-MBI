@@ -980,3 +980,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Correction choisie : utiliser --split-per-abi, exiger le fichier app-arm64-v8a-release.apk, puis le copier sous le nom contrôlé app-release.apk pour les vérifications communes et la publication.
 - [x] Le contrôle strict des architectures, la limite de taille, la version 0.9.18+2027, l'alignement et la signature restent obligatoires.
 - [ ] Le nouveau run doit confirmer que le fichier séparé ne contient que arm64-v8a et que l'installation par-dessus 0.9.16 est possible.
+
+
+## Run 131 — conflit Gradle ABI — 27/12/2026
+- [x] Analyse et tests Flutter terminés avec succès dans le job.
+- [x] Cause exacte du build : Gradle refuse la combinaison de ndk.abiFilters et splits.abi.filters, même si les deux demandent arm64-v8a.
+- [x] Les 4 tentatives n'étaient pas utiles : il s'agit d'un conflit de configuration, pas d'une panne réseau.
+- [x] Correction : ne plus écrire ndk.abiFilters dans le script de configuration ; laisser Flutter --split-per-abi gérer les filtres Gradle et garder l'AAR Xray compilé en arm64 uniquement.
+- [ ] Nouveau build : vérifier que le script supprime le bloc NDK, que l'APK arm64 est généré, puis contrôler ABI, taille, version, alignement et certificat.
