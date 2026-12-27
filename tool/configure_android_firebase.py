@@ -212,7 +212,7 @@ def main() -> None:
     if app_kts.exists():
         plugin_block(app_kts, 'id("com.google.gms.google-services")')
         content = app_kts.read_text(encoding="utf-8")
-        content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 23", content)
+        content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", content)
         if "abiFilters" not in content:
             match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
             if not match:
@@ -224,7 +224,7 @@ def main() -> None:
     elif app_groovy.exists():
         plugin_block(app_groovy, "id 'com.google.gms.google-services'")
         content = app_groovy.read_text(encoding="utf-8")
-        content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 23", content)
+        content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 24", content)
         if "abiFilters" not in content:
             match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
             if not match:

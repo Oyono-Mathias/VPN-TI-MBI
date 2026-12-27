@@ -931,6 +931,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] La signature 0.9.17 a été contrôlée par apksigner selon les empreintes permanentes ; versionCode 27 supérieur à 26.
 - [x] Correction : abiFilters force arm64-v8a dans le projet Android généré à chaque build.
 - [x] Contrôles automatiques ajoutés : taille maximale 70 000 000 octets, architecture unique arm64, bibliothèques indispensables, absence de symboles séparés, zipalign, package/version/minSdk.
-- [ ] Construire 0.9.18+28 et vérifier taille, manifeste, alignement et empreintes.
+- [x] Cause probable du refus de mise à jour confirmée dans le manifeste : versionCode 2026 pour 0.9.16, mais 27 pour 0.9.17 ; Android refuse un downgrade.
+- [x] minSdk et targetSdk identiques entre les deux APK : 24 et 36.
+- [x] Package identique : com.vpntimbi.vpn_ti_mbi.
+- [x] Version corrigée pour la prochaine livraison : 0.9.18+2027, versionCode 2027, supérieur à 2026.
+- [x] Le contrôle automatique vérifie désormais minSdk 24 et versionCode 2027.
+- [ ] Construire 0.9.18+2027 et vérifier taille, manifeste, alignement et empreintes.
 - [ ] Installer par-dessus 0.9.16 sur téléphone réel ; ne pas désinstaller l'ancienne version.
 - Note : la cause de la taille anormale est confirmée. Sans journal PackageInstaller du téléphone, le code exact du refus Android ne peut pas être affirmé ; signature et version sont conformes aux contrôles CI.

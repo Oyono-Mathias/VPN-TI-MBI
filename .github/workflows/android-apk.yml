@@ -170,8 +170,8 @@ jobs:
           [[ -x "$AAPT" ]] || { echo "::error::aapt absent"; exit 1; }
           "$ZIPALIGN" -c -v 4 "$ARM64_APK"
           BADGING="$("$AAPT" dump badging "$ARM64_APK")"
-          echo "$BADGING" | grep -F "package: name='com.vpntimbi.vpn_ti_mbi' versionCode='28' versionName='0.9.18'"
-          echo "$BADGING" | grep -F "sdkVersion:'23'"
+          echo "$BADGING" | grep -F "package: name='com.vpntimbi.vpn_ti_mbi' versionCode='2027' versionName='0.9.18'"
+          echo "$BADGING" | grep -F "sdkVersion:'24'"
           export ARM64_APK
           python3 - <<'PYAPK'
           import os, sys, zipfile
