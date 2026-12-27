@@ -889,3 +889,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Configuration Android met désormais à jour le bloc existant au lieu de simplement vérifier sa présence.
 - [x] Vérification que le bloc Gradle ne contient plus armeabi-v7a ni x86_64.
 - [ ] Nouveau build doit prouver que l'APK ne contient que arm64-v8a.
+
+
+## Résilience téléchargements Gradle
+- [x] Réessayer jusqu'à 4 fois l'assemblage APK en cas d'erreur réseau temporaire.
+- [x] Attentes croissantes entre tentatives (30, 60, 90 secondes).
+- [x] Publication bloquée si toutes les tentatives échouent.
+- [x] Les contrôles ABI, versionCode, taille, alignement et signature restent obligatoires.

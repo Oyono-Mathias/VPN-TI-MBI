@@ -961,3 +961,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Correction : remplacer explicitement le bloc NDK existant par arm64-v8a uniquement, ou le créer s'il est absent.
 - [x] Garde-fou : arrêter la configuration si armeabi-v7a ou x86_64 reste dans le filtrage Gradle.
 - [ ] Nouveau build requis ; aucun APK précédent n'a été publié.
+
+
+## Build 52111231216 — diagnostic et correction
+- [x] Build échoué pendant résolution Gradle, avant assemblage APK.
+- [x] Cause exacte : Maven Central a répondu HTTP 429 (trop de requêtes) lors du téléchargement Kotlin stdlib / BOM.
+- [x] Ce run ne démontre aucun défaut du filtrage arm64 : il n'a pas atteint la fabrication APK.
+- [x] Workflow modifié : jusqu'à 4 tentatives de compilation, avec pauses croissantes 30, 60 et 90 secondes.
+- [x] Aucun contrôle ABI, version, taille, signature ou test n'est retiré.
+- [ ] Nouveau build doit réussir avant toute livraison.
