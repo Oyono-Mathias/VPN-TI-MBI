@@ -914,3 +914,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Script configure_android_firebase.py modifié pour retirer le bloc ndk et refuser tout abiFilters restant.
 - [x] --split-per-abi reste la méthode de génération ; AAR Xray reste arm64 uniquement ; contrôle APK reste strict.
 - [ ] Confirmer build vert, taille, empreintes, nombre exact de tests et artefact.
+
+
+## Run 133 — correction du chemin Android Build Tools — 27/12/2026
+- [x] Analyse Flutter et tests Flutter terminés avec succès avant la fabrication APK.
+- [x] APK arm64-v8a séparé construit ; contrôle ABI réussi : arm64-v8a uniquement.
+- [x] Cause exacte de l'échec : une barre oblique inverse empêchait Bash d'interpréter ${ANDROID_HOME...} dans la recherche de zipalign ; le chemin littéral était recherché et zipalign était déclaré absent.
+- [x] Correction du chemin Build Tools pour utiliser l'expansion réelle de la variable SDK Android.
+- [ ] Refaire le build et vérifier taille exacte, package/version/SDK, zipalign, signature SHA-1/SHA-256 et artefact avant livraison.

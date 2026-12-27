@@ -227,7 +227,7 @@ jobs:
             echo "::error::APK trop volumineux (> 70 000 000 octets). Livraison interdite."
             exit 1
           fi
-          BUILD_TOOLS="$(dirname "$(find "\${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
+          BUILD_TOOLS="$(dirname "$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
           ZIPALIGN="$BUILD_TOOLS/zipalign"
           AAPT="$BUILD_TOOLS/aapt"
           [[ -x "$ZIPALIGN" ]] || { echo "::error::zipalign absent"; exit 1; }

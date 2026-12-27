@@ -988,3 +988,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Les 4 tentatives n'étaient pas utiles : il s'agit d'un conflit de configuration, pas d'une panne réseau.
 - [x] Correction : ne plus écrire ndk.abiFilters dans le script de configuration ; laisser Flutter --split-per-abi gérer les filtres Gradle et garder l'AAR Xray compilé en arm64 uniquement.
 - [ ] Nouveau build : vérifier que le script supprime le bloc NDK, que l'APK arm64 est généré, puis contrôler ABI, taille, version, alignement et certificat.
+
+
+## Run 133 — correction du chemin Android Build Tools — 27/12/2026
+- [x] Analyse Flutter et tests Flutter terminés avec succès avant la fabrication APK.
+- [x] APK arm64-v8a séparé construit ; contrôle ABI réussi : arm64-v8a uniquement.
+- [x] Cause exacte de l'échec : une barre oblique inverse empêchait Bash d'interpréter ${ANDROID_HOME...} dans la recherche de zipalign ; le chemin littéral était recherché et zipalign était déclaré absent.
+- [x] Correction du chemin Build Tools pour utiliser l'expansion réelle de la variable SDK Android.
+- [ ] Refaire le build et vérifier taille exacte, package/version/SDK, zipalign, signature SHA-1/SHA-256 et artefact avant livraison.
