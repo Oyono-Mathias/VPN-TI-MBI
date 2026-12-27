@@ -183,7 +183,7 @@ jobs:
           BUILD_OK=0
           for attempt in 1 2 3 4; do
             echo "Compilation APK arm64 — tentative $attempt/4"
-            if flutter build apk --release --target-platform android-arm64; then
+            if flutter build apk --release --split-per-abi --target-platform android-arm64; then
               BUILD_OK=1
               break
             fi
@@ -197,11 +197,14 @@ jobs:
             echo "::error::Compilation APK impossible après 4 tentatives. Aucun APK ne sera publié."
             exit 1
           fi
-          ARM64_APK="$APK_DIR/app-release.apk"
-          if [[ ! -s "$ARM64_APK" ]]; then
-            echo "::error::L'APK arm64-v8a obligatoire est absent."
+          SPLIT_ARM64_APK="$APK_DIR/app-arm64-v8a-release.apk"
+          if [[ ! -s "$SPLIT_ARM64_APK" ]]; then
+            echo "::error::L'APK séparé arm64-v8a est absent. Aucun APK universel ne sera accepté."
             exit 1
           fi
+          ARM64_APK="$APK_DIR/app-release.apk"
+          cp "$SPLIT_ARM64_APK" "$ARM64_APK"
+          echo "APK arm64 séparé sélectionné : $SPLIT_ARM64_APK"
           # Vérifier les architectures réelles avant même le contrôle de taille.
           export ARM64_APK
           python3 - <<'PYAPKABI'

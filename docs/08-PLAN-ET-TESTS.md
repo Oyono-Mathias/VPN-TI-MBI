@@ -896,3 +896,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Attentes croissantes entre tentatives (30, 60, 90 secondes).
 - [x] Publication bloquée si toutes les tentatives échouent.
 - [x] Les contrôles ABI, versionCode, taille, alignement et signature restent obligatoires.
+
+
+## Run 130 — correction de la sélection APK arm64 — 27/12/2026
+- [x] Diagnostic basé sur le log complet : APK universel contenant trois ABI malgré --target-platform android-arm64.
+- [x] Le workflow utilise maintenant --split-per-abi et sélectionne explicitement app-arm64-v8a-release.apk.
+- [x] Si le fichier séparé arm64 n'existe pas, le workflow s'arrête sans publier.
+- [x] Les contrôles ABI exactes, taille maximale, package, version, SDK, bibliothèques natives, zipalign et certificat restent actifs.
+- [ ] Confirmer par un nouveau build que l'APK séparé contient uniquement arm64-v8a.
+- [ ] Confirmer taille, SHA-1, SHA-256, nombre de tests et artefact avant livraison.
+- [ ] Installer sur le téléphone par-dessus 0.9.16 sans désinstaller.

@@ -1,6 +1,6 @@
 # État du projet VPN TI MBI
 
-**Dernière mise à jour : 26 décembre 2026**
+**Dernière mise à jour : 27 décembre 2026**
 
 ## FAIT
 - Test physique du premier APK signé run 74, version 0.8.0+9 : quatre lectures HWID identiques `TI-30E9-CFEC-D4CB-4FA7` (installation, effacement des données, désinstallation/réinstallation du même APK, deuxième effacement des données).
@@ -970,3 +970,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Workflow modifié : jusqu'à 4 tentatives de compilation, avec pauses croissantes 30, 60 et 90 secondes.
 - [x] Aucun contrôle ABI, version, taille, signature ou test n'est retiré.
 - [ ] Nouveau build doit réussir avant toute livraison.
+
+
+## Diagnostic run 130 — APK encore multi-architectures — 27/12/2026
+- [x] Analyse Flutter réussie et suite de tests Flutter réussie (étape terminée avec succès dans le job).
+- [x] Compilation Xray/libXray réussie ; l'AAR arm64 a passé son contrôle.
+- [x] APK fabriqué (50,8 Mo), mais il contenait encore arm64-v8a, armeabi-v7a et x86_64.
+- [x] Cause : la commande --target-platform android-arm64 combinée au réglage Gradle n'a pas limité les bibliothèques natives dans l'APK final.
+- [x] Correction choisie : utiliser --split-per-abi, exiger le fichier app-arm64-v8a-release.apk, puis le copier sous le nom contrôlé app-release.apk pour les vérifications communes et la publication.
+- [x] Le contrôle strict des architectures, la limite de taille, la version 0.9.18+2027, l'alignement et la signature restent obligatoires.
+- [ ] Le nouveau run doit confirmer que le fichier séparé ne contient que arm64-v8a et que l'installation par-dessus 0.9.16 est possible.
