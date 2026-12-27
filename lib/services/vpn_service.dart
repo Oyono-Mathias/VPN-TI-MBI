@@ -17,6 +17,7 @@ class VpnConnectionStatus {
     final raw = value['state']?.toString();
     final message = value['message']?.toString() ?? '';
     // Une autorisation refusée ou une activation absente n'est pas une panne technique.
+    // Garder cette distinction jusqu'au libellé visible de l'accueil.
     final lowerMessage = message.toLowerCase();
     final nonTechnicalStop = raw == 'error' &&
         (lowerMessage.contains('autorisation') || lowerMessage.contains('activation'));
