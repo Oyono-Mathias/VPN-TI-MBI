@@ -213,12 +213,24 @@ def main() -> None:
         plugin_block(app_kts, 'id("com.google.gms.google-services")')
         content = app_kts.read_text(encoding="utf-8")
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 23", content)
+        if "abiFilters" not in content:
+            match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
+            if not match:
+                raise RuntimeError("Bloc defaultConfig introuvable pour limiter les architectures.")
+            pos = match.end()
+            content = content[:pos] + '\n        ndk {\n            abiFilters += setOf("arm64-v8a")\n        }' + content[pos:]
         app_kts.write_text(content, encoding="utf-8")
         configure_release_signing(app_kts, kotlin_dsl=True)
     elif app_groovy.exists():
         plugin_block(app_groovy, "id 'com.google.gms.google-services'")
         content = app_groovy.read_text(encoding="utf-8")
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 23", content)
+        if "abiFilters" not in content:
+            match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
+            if not match:
+                raise RuntimeError("Bloc defaultConfig introuvable pour limiter les architectures.")
+            pos = match.end()
+            content = content[:pos] + "\n        ndk {\n            abiFilters 'arm64-v8a'\n        }" + content[pos:]
         app_groovy.write_text(content, encoding="utf-8")
         configure_release_signing(app_groovy, kotlin_dsl=False)
     else:

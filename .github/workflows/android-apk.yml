@@ -158,6 +158,43 @@ jobs:
             echo "::error::L'APK arm64-v8a obligatoire est absent."
             exit 1
           fi
+          # Refuser tout APK qui embarque plusieurs architectures ou dépasse la taille cible.
+          if [[ "$(stat -c%s "$ARM64_APK")" -gt 70000000 ]]; then
+            echo "::error::APK trop volumineux (> 70 000 000 octets). Livraison interdite."
+            exit 1
+          fi
+          BUILD_TOOLS="$(dirname "$(find "\${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
+          ZIPALIGN="$BUILD_TOOLS/zipalign"
+          AAPT="$BUILD_TOOLS/aapt"
+          [[ -x "$ZIPALIGN" ]] || { echo "::error::zipalign absent"; exit 1; }
+          [[ -x "$AAPT" ]] || { echo "::error::aapt absent"; exit 1; }
+          "$ZIPALIGN" -c -v 4 "$ARM64_APK"
+          BADGING="$("$AAPT" dump badging "$ARM64_APK")"
+          echo "$BADGING" | grep -F "package: name='com.vpntimbi.vpn_ti_mbi' versionCode='28' versionName='0.9.18'"
+          echo "$BADGING" | grep -F "sdkVersion:'23'"
+          export ARM64_APK
+          python3 - <<'PYAPK'
+          import os, sys, zipfile
+          from pathlib import Path
+          apk = Path(os.environ["ARM64_APK"])
+          with zipfile.ZipFile(apk) as z:
+              names = z.namelist()
+              native = [n for n in names if n.startswith("lib/") and n.endswith(".so")]
+              abis = sorted({n.split("/")[1] for n in native})
+              if abis != ["arm64-v8a"]:
+                  print(f"::error::Architectures natives inattendues : {abis}")
+                  sys.exit(1)
+              required = {"lib/arm64-v8a/libapp.so", "lib/arm64-v8a/libflutter.so", "lib/arm64-v8a/libgojni.so"}
+              missing = sorted(required - set(names))
+              if missing:
+                  print(f"::error::Bibliothèques arm64 absentes : {missing}")
+                  sys.exit(1)
+              debug = [n for n in names if n.endswith((".dbg", ".so.dbg", ".dSYM"))]
+              if debug:
+                  print(f"::error::Fichiers de débogage inattendus : {debug}")
+                  sys.exit(1)
+              print(f"Architectures natives : {abis}; bibliothèques : {len(native)}; symboles séparés : {len(debug)}")
+          PYAPK
           APK_COUNT=0
           for APK_PATH in "$ARM64_APK"; do
             [[ -s "$APK_PATH" ]] || continue

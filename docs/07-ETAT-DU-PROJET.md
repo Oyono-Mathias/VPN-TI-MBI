@@ -919,3 +919,18 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Le workflow est préparé pour fabriquer et publier uniquement l'APK arm64-v8a, avec vérification de la signature permanente.
 - Le backend privé transactionnel est en cours de préparation dans backend/ et sera vérifié dans l'émulateur Firestore local. Aucun VPS, déploiement, vrai Go ni secret de production n'est utilisé.
 - Ces changements ne sont pas déclarés validés avant le résultat GitHub Actions.
+
+
+## Diagnostic installation APK 0.9.17+27 — 27/12/2026
+- [x] APK 0.9.16 arm64 comparé directement à l'APK 0.9.17.
+- [x] 0.9.16 : un seul dossier natif lib/arm64-v8a, taille 50 560 007 octets.
+- [x] 0.9.17 : trois dossiers natifs arm64-v8a, armeabi-v7a et x86_64, taille 118 974 616 octets.
+- [x] Cause de la hausse : l'AAR libXray contient les bibliothèques Go des trois architectures et Gradle les a toutes embarquées malgré la cible Flutter arm64.
+- [x] Les bibliothèques arm64 libgojni.so, libflutter.so et libdartjni.so sont identiques entre les deux APK ; libapp.so change avec le code de l'application.
+- [x] Aucun fichier de symboles de débogage séparé repéré dans les APK.
+- [x] La signature 0.9.17 a été contrôlée par apksigner selon les empreintes permanentes ; versionCode 27 supérieur à 26.
+- [x] Correction : abiFilters force arm64-v8a dans le projet Android généré à chaque build.
+- [x] Contrôles automatiques ajoutés : taille maximale 70 000 000 octets, architecture unique arm64, bibliothèques indispensables, absence de symboles séparés, zipalign, package/version/minSdk.
+- [ ] Construire 0.9.18+28 et vérifier taille, manifeste, alignement et empreintes.
+- [ ] Installer par-dessus 0.9.16 sur téléphone réel ; ne pas désinstaller l'ancienne version.
+- Note : la cause de la taille anormale est confirmée. Sans journal PackageInstaller du téléphone, le code exact du refus Android ne peut pas être affirmé ; signature et version sont conformes aux contrôles CI.
