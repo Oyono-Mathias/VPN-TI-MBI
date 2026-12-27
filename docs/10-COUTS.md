@@ -97,3 +97,7 @@ Voir [docs/17-BACKEND-SECURISE.md](17-BACKEND-SECURISE.md).
 - OVH VPS-2 : 8,65 € TTC/mois (environ 5 675 FCFA), 4 vCores, 8 Go RAM, 75 Go NVMe, trafic annoncé illimité et jusqu'à 1 Gbit/s. Prix affiché sur la page officielle consultée le 27/12/2026 ; vérifier pays et total au panier.
 - Si l'API partage le VPS VPN, le coût de location supplémentaire peut être nul, mais ressources et risques de panne sont partagés.
 - Aucun Blaze activé et aucun VPS acheté. Ces prix ne sont pas une autorisation de dépense.
+
+## Décision d'hébergement du backend — 27 décembre 2026
+
+Le propriétaire a choisi le même VPS que le VPN au démarrage pour héberger aussi l'API privée. Pas de deuxième serveur initialement, sous réserve de capacité suffisante, isolation et tests de charge. Risque : panne commune VPN/backend. Aucun VPS acheté, aucune activation Blaze.

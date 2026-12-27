@@ -855,3 +855,29 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Confirmer les tests Flutter complets.
 - [ ] Installer le nouvel APK arm64-v8a et vérifier HWID, attente, état Non connecté et compteurs Indisponible.
 - [ ] Vérifier mise à jour par-dessus 0.9.15+25.
+
+
+## Décision propriétaire — backend sur le même VPS que le VPN (27 décembre 2026)
+
+**Décision validée :** au démarrage, l'API privée du backend et Xray/VPN utiliseront le même VPS. Firestore reste le registre officiel des comptes, soldes, codes et historiques. Les deux services devront tourner séparément avec des droits minimaux, des ports non publics inutiles fermés, des sauvegardes et une surveillance.
+
+**Limite connue :** une panne ou saturation du VPS peut arrêter à la fois le VPN et le backend. Avant ouverture commerciale, un test de charge et un audit de sécurité devront décider si le serveur suffit ou s'il faut séparer les services.
+
+**Aucune dépense autorisée par cette décision.** Aucun VPS commandé, aucun service Firebase Blaze activé, aucune opération réelle.
+
+## Vérifications Run 121 — signatures et empreintes
+
+Trois fichiers APK ont été produits et vérifiés individuellement par `apksigner verify --verbose --print-certs`.
+
+| Fichier | Taille exacte | SHA-1 | SHA-256 |
+|---|---:|---|---|
+| app-arm64-v8a-release.apk | 50 560 007 octets | 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3 | BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16 |
+| app-armeabi-v7a-release.apk | 49 436 989 octets | 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3 | BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16 |
+| app-x86_64-release.apk | 54 306 488 octets | 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3 | BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16 |
+
+Les trois fichiers utilisent donc bien le certificat permanent. Archive unique GitHub Actions contenant les trois fichiers : [artefact 17971026535](https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/52095385089/artifacts/17971026535).
+
+- Flutter analyze : `No issues found!`.
+- Tests Flutter : `31 tests passed`.
+- Workflow complet : succès.
+- L'état sans activation est `disconnected` ; l'application affiche « En attente d’activation par ton revendeur ». Le moteur ne crée pas de tunnel sans profil signé. Le test physique 0.9.16+26 doit encore confirmer le rendu sur le téléphone.
