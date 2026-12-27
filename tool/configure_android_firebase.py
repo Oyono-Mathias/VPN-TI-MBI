@@ -213,6 +213,8 @@ def main() -> None:
         plugin_block(app_kts, 'id("com.google.gms.google-services")')
         content = app_kts.read_text(encoding="utf-8")
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", content)
+        content = re.sub(r"versionCode\s*=\s*flutter\.versionCode", "versionCode = 2027", content)
+        content = re.sub(r"versionName\s*=\s*flutter\.versionName", 'versionName = "0.9.18"', content)
         if "abiFilters" not in content:
             match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
             if not match:
@@ -225,6 +227,8 @@ def main() -> None:
         plugin_block(app_groovy, "id 'com.google.gms.google-services'")
         content = app_groovy.read_text(encoding="utf-8")
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 24", content)
+        content = re.sub(r"versionCode\s+flutter\.versionCode", "versionCode 2027", content)
+        content = re.sub(r"versionName\s+flutter\.versionName", 'versionName "0.9.18"', content)
         if "abiFilters" not in content:
             match = re.search(r"(?m)^\s*defaultConfig\s*\{", content)
             if not match:

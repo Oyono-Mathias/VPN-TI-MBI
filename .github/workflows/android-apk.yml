@@ -172,6 +172,7 @@ jobs:
           BADGING="$("$AAPT" dump badging "$ARM64_APK")"
           echo "$BADGING" | grep -F "package: name='com.vpntimbi.vpn_ti_mbi' versionCode='2027' versionName='0.9.18'"
           echo "$BADGING" | grep -F "sdkVersion:'24'"
+          echo "$BADGING" | grep -F "targetSdkVersion:'36'"
           export ARM64_APK
           python3 - <<'PYAPK'
           import os, sys, zipfile
