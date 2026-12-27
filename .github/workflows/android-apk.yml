@@ -55,6 +55,22 @@ jobs:
           ref: 8c213f5d626af7df39b0878773c4fc960dbf28e4
           path: .ci/libXray
 
+      - name: Limiter la fabrication Xray à arm64
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path(".ci/libXray/build/app/android.py")
+          source = path.read_text(encoding="utf-8")
+          old = '"-target",\n                    "android",'
+          new = '"-target",\n                    "android/arm64",'
+          if source.count(old) != 1:
+              raise SystemExit("Impossible de confirmer la commande gomobile attendue ; arrêt du build.")
+          path.write_text(source.replace(old, new), encoding="utf-8")
+          print("gomobile configuré pour android/arm64 uniquement")
+          PY
+
       - name: Installer Go pour libXray
         uses: actions/setup-go@v6
         with:
@@ -94,6 +110,16 @@ jobs:
           cd .ci/libXray
           python3 build/main.py android
           test -s libXray.aar
+          python3 - <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile("libXray.aar") as aar:
+              names = aar.namelist()
+              abis = sorted({n.split("/")[1] for n in names if n.startswith("jni/") and n.endswith(".so")})
+              if abis != ["arm64-v8a"]:
+                  print(f"::error::AAR libXray contient des architectures inattendues : {abis}")
+                  sys.exit(1)
+              print(f"AAR libXray : architecture native {abis[0]} uniquement")
+          PY
           mkdir -p "$RUNNER_TEMP/vpn-ti-mbi-xray"
           cp libXray.aar "$RUNNER_TEMP/vpn-ti-mbi-xray/libXray.aar"
           echo "Taille AAR libXray : $(stat -c%s "$RUNNER_TEMP/vpn-ti-mbi-xray/libXray.aar") octets"
@@ -158,7 +184,19 @@ jobs:
             echo "::error::L'APK arm64-v8a obligatoire est absent."
             exit 1
           fi
-          # Refuser tout APK qui embarque plusieurs architectures ou dépasse la taille cible.
+          # Vérifier les architectures réelles avant même le contrôle de taille.
+          export ARM64_APK
+          python3 - <<'PYAPKABI'
+          import os, sys, zipfile
+          with zipfile.ZipFile(os.environ["ARM64_APK"]) as apk:
+              names = apk.namelist()
+              abis = sorted({n.split("/")[1] for n in names if n.startswith("lib/") and n.endswith(".so")})
+              if abis != ["arm64-v8a"]:
+                  print(f"::error::APK contient plusieurs ou mauvaises architectures : {abis}")
+                  sys.exit(1)
+              print(f"APK : architecture native {abis[0]} uniquement")
+          PYAPKABI
+          # Refuser tout APK qui dépasse la taille cible.
           if [[ "$(stat -c%s "$ARM64_APK")" -gt 70000000 ]]; then
             echo "::error::APK trop volumineux (> 70 000 000 octets). Livraison interdite."
             exit 1

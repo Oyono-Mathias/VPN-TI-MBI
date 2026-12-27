@@ -939,3 +939,16 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [ ] Construire 0.9.18+2027 et vérifier taille, manifeste, alignement et empreintes.
 - [ ] Installer par-dessus 0.9.16 sur téléphone réel ; ne pas désinstaller l'ancienne version.
 - Note : la cause de la taille anormale est confirmée. Sans journal PackageInstaller du téléphone, le code exact du refus Android ne peut pas être affirmé ; signature et version sont conformes aux contrôles CI.
+
+
+## Vérification build 0.9.18+2027 — 27/12/2026
+- [x] Build 52101455507 terminé en échec, sans APK publié.
+- [x] Analyse Flutter et tests Flutter réussis.
+- [x] Compilation Xray réussie.
+- [x] APK assemblé à 119 Mo, rejeté par le contrôle de taille (seuil 70 000 000 octets).
+- [x] Diagnostic approfondi : le script officiel gomobile de libXray utilise la cible générique android, qui fabrique plusieurs ABI dans libXray.aar. Le filtrage NDK Gradle seul ne suffit pas à éliminer ces bibliothèques précompilées.
+- [x] Correction du workflow : demander explicitement gomobile android/arm64.
+- [x] Contrôle de l'AAR : refuser le moteur si ses bibliothèques natives ne sont pas arm64-v8a uniquement.
+- [x] Contrôle APK : inspecter réellement les dossiers lib/*.so avant le contrôle de taille.
+- [ ] Refaire le build et vérifier taille, versionCode 2027, minSdk 24, targetSdk 36, alignement, signature et empreintes.
+- [ ] Installation physique par-dessus 0.9.16 sans désinstallation.

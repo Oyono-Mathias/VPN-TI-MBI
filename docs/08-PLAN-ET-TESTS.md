@@ -874,3 +874,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Le workflow vérifie package, versionCode, versionName, minSdk, targetSdk, architecture native unique, bibliothèques obligatoires, absence de symboles séparés et alignement zipalign.
 - [ ] Le build 0.9.18+2027 doit réussir tous ces contrôles avant publication.
 - [ ] Installation de mise à jour sur téléphone réel sans désinstaller 0.9.16.
+
+
+## Correction du build 0.9.18 après échec
+- [x] Échec 52101455507 diagnostiqué : AAR Xray produit en cible générique Android multi-ABI.
+- [x] Le workflow modifie la commande gomobile en cible android/arm64 uniquement.
+- [x] Vérification stricte des ABI à l'intérieur de libXray.aar.
+- [x] Vérification stricte des ABI à l'intérieur de l'APK avant taille et publication.
+- [ ] Build vert requis avant toute livraison.
