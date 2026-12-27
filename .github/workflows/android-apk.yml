@@ -250,7 +250,7 @@ jobs:
               print(f"::error::aapt dump badging a échoué (code {result.returncode}).")
               sys.exit(result.returncode)
           checks = {
-              "package/version": r"^package: name='com\\.vpntimbi\\.vpn_ti_mbi' versionCode='2027' versionName='0\\.9\\.18'(?: |$)",
+              "package/version": r"^package: name='com[.]vpntimbi[.]vpn_ti_mbi' versionCode='2027' versionName='0[.]9[.]18'(?: |$)",
               "minSdk": r"^sdkVersion:'24'$",
               "targetSdk": r"^targetSdkVersion:'36'$",
           }
