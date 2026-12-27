@@ -863,3 +863,14 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Exécuter les transactions backend dans l'émulateur Firestore local.
 - [ ] Vérifier APK arm64-v8a seul, taille exacte, SHA-1/SHA-256 et artefact après build vert.
 - [ ] Installer 0.9.17+27 sur téléphone et confirmer l'état après glissement.
+
+
+## Contrôle obligatoire des APK avant livraison — 27/12/2026
+- [x] Comparaison réelle des APK 0.9.16 et 0.9.17 : versionCode 2026 contre 27.
+- [x] Version de remplacement fixée à 0.9.18+2027 pour empêcher un downgrade.
+- [x] Filtrage Gradle natif arm64-v8a uniquement, y compris les bibliothèques contenues dans libXray.aar.
+- [x] minSdk 24 et targetSdk 36 conservés.
+- [x] Le workflow refuse tout APK supérieur à 70 000 000 octets.
+- [x] Le workflow vérifie package, versionCode, versionName, minSdk, targetSdk, architecture native unique, bibliothèques obligatoires, absence de symboles séparés et alignement zipalign.
+- [ ] Le build 0.9.18+2027 doit réussir tous ces contrôles avant publication.
+- [ ] Installation de mise à jour sur téléphone réel sans désinstaller 0.9.16.

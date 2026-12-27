@@ -252,3 +252,11 @@ La version 0.9.9+19 a été publiée au run 92. La correction suivante doit donc
 - Ne jamais écrire le code secret en clair dans Firestore. Une opération répétée ne doit pas créer un deuxième mouvement.
 - Le serveur HTTP doit vérifier le jeton Firebase et les rôles issus de claims attribués côté serveur.
 - Ne pas déployer ni activer un service payant sans accord explicite.
+
+
+## Garde-fous APK Android
+- Ne jamais publier une version dont le versionCode est inférieur ou égal à celui de l'APK distribué précédemment.
+- Version de référence installée 0.9.16 : versionCode Android 2026 ; la prochaine livraison doit être supérieure.
+- Pour le build arm64, Gradle doit filtrer toutes les bibliothèques natives sur arm64-v8a, y compris celles de l'AAR libXray.
+- Refuser l'APK si taille > 70 000 000 octets, ABI autre que arm64-v8a, bibliothèques natives requises absentes, manifeste/SDK inattendu ou zipalign en échec.
+- Ne jamais demander à l'utilisateur de désinstaller l'ancienne application pour contourner un versionCode incorrect.
