@@ -47,7 +47,7 @@ export async function grantResellerStock({ db, actor, resellerUid, amountBytes, 
 }
 
 export async function createCode({ db, actor, amountBytes, durationDays, requestId, now = Date.now() }) {
-  requireRole(actor, ['reseller', 'admin']);
+  requireRole(actor, ['reseller']);
   if (!amountOk(amountBytes) || !Number.isInteger(durationDays) || durationDays < 1 || durationDays > 365) throw invalid('INVALID_AMOUNT', 'Montant ou durée invalide.');
   const code = randomBytes(10).toString('hex').toUpperCase(), digest = codeHash(code);
   return db.runTransaction(async tx => {
@@ -61,7 +61,7 @@ export async function createCode({ db, actor, amountBytes, durationDays, request
     tx.update(resellerRef, { availableBytes: available - amountBytes, frozenBytes: frozen, updatedAtMs: now });
     tx.create(codeRef, { codeHash: digest, resellerUid: actor.uid, amountBytes, durationDays, status: 'active', createdAtMs: now, expiresAtMs: now + 30 * DAY });
     const result = { code, amountBytes, durationDays, status: 'active' };
-    tx.create(idem.ref, { result, action: 'create_code', createdAtMs: now });
+    tx.create(idem.ref, { result: { amountBytes, durationDays, status: 'active' }, action: 'create_code', createdAtMs: now });
     audit(tx, db, requestId, actor, 'create_code', digest, amountBytes, { availableBytes: available }, { availableBytes: available - amountBytes, frozenBytes: frozen }, now);
     return result;
   });
@@ -190,11 +190,11 @@ export function createApp(db = getFirestore()) {
     catch (e) { res.status(e.status || 400).json({ ok: false, code: e.code || 'REQUEST_FAILED', error: e.message || 'Demande refusée.' }); }
   };
   app.post('/v1/admin/resellers/:uid/stock', route(req => grantResellerStock({ db, actor: req.actor, resellerUid: req.params.uid, amountBytes: req.body.amountBytes, requestId: req.body.requestId })));
-  app.post('/v1/resellers/codes', route(req => createCode({ db, actor: req.actor, ...req.body })));
-  app.post('/v1/codes/redeem', route(req => redeemCode({ db, actor: req.actor, ...req.body })));
-  app.post('/v1/resellers/recharges', route(req => rechargeClient({ db, actor: req.actor, ...req.body })));
+  app.post('/v1/resellers/codes', route(req => createCode({ ...req.body, db, actor: req.actor })));
+  app.post('/v1/codes/redeem', route(req => redeemCode({ ...req.body, db, actor: req.actor })));
+  app.post('/v1/resellers/recharges', route(req => rechargeClient({ ...req.body, db, actor: req.actor })));
   app.post('/v1/recharges/:id/cancel', route(req => cancelRecharge({ db, actor: req.actor, rechargeId: req.params.id, requestId: req.body.requestId })));
-  app.post('/v1/resellers/activate', route(req => activateHwid({ db, actor: req.actor, ...req.body })));
+  app.post('/v1/resellers/activate', route(req => activateHwid({ ...req.body, db, actor: req.actor })));
   app.get('/v1/users/:uid/state', route(req => getClientState({ db, actor: req.actor, userUid: req.params.uid })));
   return app;
 }
