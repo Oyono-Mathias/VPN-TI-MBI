@@ -996,3 +996,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] Cause exacte de l'échec : une barre oblique inverse empêchait Bash d'interpréter ${ANDROID_HOME...} dans la recherche de zipalign ; le chemin littéral était recherché et zipalign était déclaré absent.
 - [x] Correction du chemin Build Tools pour utiliser l'expansion réelle de la variable SDK Android.
 - [ ] Refaire le build et vérifier taille exacte, package/version/SDK, zipalign, signature SHA-1/SHA-256 et artefact avant livraison.
+
+
+## Run 134 — diagnostic des métadonnées APK — 28/12/2026
+- [x] APK séparé construit et architecture arm64-v8a confirmée.
+- [x] Alignement ZIP confirmé par zipalign (`Verification successful`).
+- [x] Analyse Flutter et tests Flutter réussis.
+- [x] L'arrêt se produit immédiatement après zipalign, pendant le contrôle `aapt dump badging` ou une comparaison exacte de ses champs ; le journal ne montrait pas la sortie utile.
+- [x] Contrôle remplacé par une lecture qui affiche la sortie réelle de aapt et identifie explicitement package/version/minSdk/targetSdk en échec. Tous les contrôles restent obligatoires.
+- [ ] Relancer le workflow et confirmer les métadonnées réelles, puis signature, empreintes, taille et artefact.

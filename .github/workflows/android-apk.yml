@@ -233,10 +233,34 @@ jobs:
           [[ -x "$ZIPALIGN" ]] || { echo "::error::zipalign absent"; exit 1; }
           [[ -x "$AAPT" ]] || { echo "::error::aapt absent"; exit 1; }
           "$ZIPALIGN" -c -v 4 "$ARM64_APK"
-          BADGING="$("$AAPT" dump badging "$ARM64_APK")"
-          echo "$BADGING" | grep -F "package: name='com.vpntimbi.vpn_ti_mbi' versionCode='2027' versionName='0.9.18'"
-          echo "$BADGING" | grep -F "sdkVersion:'24'"
-          echo "$BADGING" | grep -F "targetSdkVersion:'36'"
+          # Afficher les métadonnées réelles et identifier le champ qui ne correspond pas.
+          export AAPT ARM64_APK
+          python3 - <<'PYBADGING'
+          import os, re, subprocess, sys
+          result = subprocess.run(
+              [os.environ["AAPT"], "dump", "badging", os.environ["ARM64_APK"]],
+              capture_output=True, text=True
+          )
+          if result.stdout:
+              print("Métadonnées APK (aapt) :")
+              print(result.stdout, end="")
+          if result.stderr:
+              print("Sortie erreur aapt :", result.stderr, file=sys.stderr)
+          if result.returncode:
+              print(f"::error::aapt dump badging a échoué (code {result.returncode}).")
+              sys.exit(result.returncode)
+          checks = {
+              "package/version": r"^package: name='com\\.vpntimbi\\.vpn_ti_mbi' versionCode='2027' versionName='0\\.9\\.18'(?: |$)",
+              "minSdk": r"^sdkVersion:'24'$",
+              "targetSdk": r"^targetSdkVersion:'36'$",
+          }
+          lines = result.stdout.splitlines()
+          for label, pattern in checks.items():
+              if not any(re.search(pattern, line) for line in lines):
+                  print(f"::error::Métadonnée APK incorrecte ou absente : {label}.")
+                  sys.exit(1)
+              print(f"Contrôle métadonnée réussi : {label}")
+          PYBADGING
           export ARM64_APK
           python3 - <<'PYAPK'
           import os, sys, zipfile
