@@ -887,3 +887,15 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Xray n'est pas encore livré dans un APK validé ; aucun serveur ni profil VLESS/REALITY signé n'existe. Aucun état Protégé ne doit être annoncé.
 
 - Le filtre de déclenchement du workflow Android a été étendu à `test/**` : toute modification d'un test Flutter relance désormais automatiquement la suite complète et le build si les tests passent.
+
+
+## Run 119 — premier APK Android avec libXray intégré
+
+- Run : 52026761597 ; commit : c40005e0b51c659c9272852c17091340d1d05fd0 ; résultat : succès.
+- Analyse Flutter : « No issues found! » ; tests Flutter : 35 réussis.
+- Moteur officiel libXray compilé pour Android et intégré dans l'APK Release.
+- APK Release signé construit : 151 038 386 octets (145M affichés par le build). Artefact GitHub : 17943018353, disponible jusqu'au 2 janvier 2027 : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/52026761597/artifacts/17943018353.
+- Empreintes contrôlées et conformes au certificat permanent : SHA-1 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3 ; SHA-256 BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16.
+- Version du projet : 0.9.15+25.
+- Taille AAR libXray : 53 749 672 octets. L'APK est nettement plus gros que l'ancien APK 0.9.14+24 (50,6 MB) ; l'écart exact ne peut pas être attribué uniquement à l'AAR. Réduire la taille en produisant des APK par architecture Android est une tâche restante.
+- Build réussi ne signifie pas tunnel VPN réellement connecté : aucun VPS ni profil VLESS/REALITY signé n'est configuré. Le test sur téléphone reste obligatoire.

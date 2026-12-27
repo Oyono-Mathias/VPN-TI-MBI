@@ -830,3 +830,15 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Installer sur téléphone et vérifier autorisation Android, absence de faux état Protégé et arrêt propre.
 
 - Le filtre de déclenchement du workflow Android a été étendu à `test/**` : toute modification d'un test Flutter relance désormais automatiquement la suite complète et le build si les tests passent.
+
+
+## Run 119 — résultat de fabrication Android
+
+- [x] Analyse Flutter sans erreur.
+- [x] 35 tests Flutter réussis.
+- [x] Compilation et intégration libXray Android réussies.
+- [x] APK Release construit et signé ; empreintes SHA-1/SHA-256 conformes au certificat permanent.
+- [x] Version 0.9.15+25 ; APK de 151 038 386 octets.
+- [ ] Installer l'APK sur le téléphone et vérifier l'autorisation Android, les états sans profil, l'arrêt propre et l'absence de faux état Protégé.
+- [ ] Réduire la taille du téléchargement en préparant des APK adaptés aux architectures Android, puis refaire les tests et la signature.
+- [ ] Configurer un VPS et un profil VLESS/REALITY signé avant tout essai de connexion VPN réelle.
