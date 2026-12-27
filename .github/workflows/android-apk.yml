@@ -181,20 +181,25 @@ jobs:
           # Maven Central peut limiter temporairement les téléchargements (HTTP 429).
           # Réessayer avec des pauses croissantes sans modifier ni affaiblir les contrôles.
           BUILD_OK=0
+          BUILD_LOG="$RUNNER_TEMP/flutter-apk-build.log"
           for attempt in 1 2 3 4; do
             echo "Compilation APK arm64 — tentative $attempt/4"
-            if flutter build apk --release --split-per-abi --target-platform android-arm64; then
+            if flutter build apk --release --split-per-abi --target-platform android-arm64 2>&1 | tee "$BUILD_LOG"; then
               BUILD_OK=1
               break
             fi
+            if ! grep -Eiq 'HTTP 429|Too Many Requests|Connection reset|Read timed out|Connect timed out|HTTP 5[0-9][0-9]|502 Bad Gateway|503 Service Unavailable' "$BUILD_LOG"; then
+              echo "::error::Échec de configuration ou de compilation non temporaire. Aucune nouvelle tentative automatique."
+              exit 1
+            fi
             if [[ "$attempt" -lt 4 ]]; then
               WAIT=$((attempt * 30))
-              echo "Téléchargement Gradle temporairement indisponible. Nouvelle tentative dans ${WAIT}s."
+              echo "Erreur réseau temporaire confirmée. Nouvelle tentative dans ${WAIT}s."
               sleep "$WAIT"
             fi
           done
           if [[ "$BUILD_OK" -ne 1 ]]; then
-            echo "::error::Compilation APK impossible après 4 tentatives. Aucun APK ne sera publié."
+            echo "::error::Compilation APK impossible après 4 tentatives réseau. Aucun APK ne sera publié."
             exit 1
           fi
           SPLIT_ARM64_APK="$APK_DIR/app-arm64-v8a-release.apk"
