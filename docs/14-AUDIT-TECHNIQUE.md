@@ -278,11 +278,3 @@ Le propriétaire confirme le test physique 0.9.15+25 : HWID inchangé, attente d
 La version 0.9.16+26 prépare la génération d'APK par architecture (arm64-v8a obligatoire, armeabi-v7a et x86_64 selon les bibliothèques natives disponibles). Chaque fichier sera signé et vérifié séparément. Les tailles exactes et les liens ne seront confirmés qu'après succès du workflow.
 
 La conception du backend est ajoutée dans docs/17-BACKEND-SECURISE.md. Elle décrit les transactions recharge, code unique, activation HWID, comptage des octets, coupure à zéro, rôles, idempotence et audit. Aucune opération réelle, activation Blaze ou commande VPS n'est effectuée.
-
-## Run 121 et décision backend — 27 décembre 2026
-
-Run 121 (commit 976cb62300e038c3b9c33c7273b6d8965026e30b) terminé avec succès. Flutter analyze sans problème ; 31 tests réussis. Trois APK séparés ont été produits : arm64-v8a 50 560 007 octets, armeabi-v7a 49 436 989 octets, x86_64 54 306 488 octets. Signature permanente vérifiée séparément sur chacun. Voir docs/08-PLAN-ET-TESTS.md pour empreintes et archive.
-
-Le service Android sans profil signé renvoie l'état `disconnected` et le message d'attente ; il ne crée pas de tunnel et ne signale pas Protégé. L'installation physique 0.9.16+26 reste à confirmer.
-
-Décision propriétaire : backend API et VPN/Xray sur le même VPS au démarrage, Firestore registre officiel. Risque de panne commune à contrôler. Aucun achat VPS, aucune activation Firebase Blaze.

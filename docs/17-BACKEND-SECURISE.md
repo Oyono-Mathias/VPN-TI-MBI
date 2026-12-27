@@ -93,9 +93,3 @@ Les quotas sont des nombres entiers d'octets. Un Go commercial doit suivre une s
 Le choix Blaze/VPS, le partage du VPS, le moyen de paiement, la convention exacte Go/octets et la politique de sauvegarde restent à valider. Aucun achat ni changement de forfait n'est autorisé par cette conception.
 
 **Pas de recharge réelle, pas de code commercial, pas d'activation User, pas de VPN réel.**
-
-## Décision propriétaire — hébergement initial
-
-Le propriétaire valide que l'API privée et le serveur VPN/Xray partagent le même VPS au démarrage. Firestore demeure le registre officiel. L'API et Xray doivent être isolés en processus, droits et ports. Un test de charge et un audit précèdent toute ouverture commerciale. Risque accepté à ce stade : une panne ou saturation du VPS peut affecter simultanément API et VPN.
-
-Aucun VPS n'a été acheté et Firebase Blaze n'a pas été activé. Cette décision ne constitue pas une autorisation de dépense.

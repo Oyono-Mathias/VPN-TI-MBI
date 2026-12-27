@@ -210,10 +210,26 @@ jobs:
               print(f"SHA-256 : {sha256}")
           PY
 
-      - name: Publier l'APK signé
+      - name: Publier APK arm64-v8a
         uses: actions/upload-artifact@v4
         with:
-          name: vpn-ti-mbi-signed-apk
-          path: build/app/outputs/flutter-apk/app-*-release.apk
+          name: vpn-ti-mbi-arm64-v8a
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publier APK armeabi-v7a
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpn-ti-mbi-armeabi-v7a
+          path: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publier APK x86_64
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpn-ti-mbi-x86_64
+          path: build/app/outputs/flutter-apk/app-x86_64-release.apk
           if-no-files-found: error
           retention-days: 7

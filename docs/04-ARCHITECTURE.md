@@ -236,13 +236,3 @@ Ce préfixe est un sel de séparation propre à l'application, mais il est inté
 Le serveur ne doit jamais autoriser une connexion, un changement de compte ou un mouvement de Go sur le seul HWID, qui peut être copié. Une clé de preuve privée distincte doit être créée dans Android Keystore et vérifiée par défi signé côté serveur. Si l'effacement des données détruit cette clé, le client doit suivre une récupération contrôlée avant qu'une nouvelle clé soit liée au même HWID. Cette livraison ne met pas encore en œuvre la clé de preuve ni le backend de récupération. Firebase Authentication anonyme peut également recevoir un nouvel UID après effacement des données.
 
 Tests : les tests Flutter valident le format et le rejet d'une valeur invalide ; le workflow compile l'activité Kotlin. Seul un vrai téléphone peut valider ANDROID_ID après effacement des données et réinstallation. Après reset usine ou changement de téléphone, nouveau HWID attendu ; transfert Admin ou Revendeur contrôlé et historisé.
-
-
-## Décision propriétaire — backend sur le même VPS que le VPN (27 décembre 2026)
-
-**Décision validée :** au démarrage, l'API privée du backend et Xray/VPN utiliseront le même VPS. Firestore reste le registre officiel des comptes, soldes, codes et historiques. Les deux services devront tourner séparément avec des droits minimaux, des ports non publics inutiles fermés, des sauvegardes et une surveillance.
-
-**Limite connue :** une panne ou saturation du VPS peut arrêter à la fois le VPN et le backend. Avant ouverture commerciale, un test de charge et un audit de sécurité devront décider si le serveur suffit ou s'il faut séparer les services.
-
-**Aucune dépense autorisée par cette décision.** Aucun VPS commandé, aucun service Firebase Blaze activé, aucune opération réelle.
-
