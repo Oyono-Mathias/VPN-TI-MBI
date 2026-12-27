@@ -87,3 +87,13 @@ Références officielles à revérifier :
 - https://firebase.google.com/docs/firestore/pricing
 
 Les quotas et tarifs peuvent changer. Aucun achat ni carte demandés dans la Phase 1 initiale.
+
+
+## 9. Comparaison backend Firebase Blaze / VPS — 27 décembre 2026
+
+Voir [docs/17-BACKEND-SECURISE.md](17-BACKEND-SECURISE.md).
+
+- Blaze : quotas gratuits Cloud Functions indiqués à 2 millions d'appels, 400 000 Go-secondes, 200 000 secondes CPU et 5 Go de sortie Internet par mois ; dépassement facturé. Le compte de facturation doit être lié ; une alerte ne bloque pas automatiquement une facture.
+- OVH VPS-2 : 8,65 € TTC/mois (environ 5 675 FCFA), 4 vCores, 8 Go RAM, 75 Go NVMe, trafic annoncé illimité et jusqu'à 1 Gbit/s. Prix affiché sur la page officielle consultée le 27/12/2026 ; vérifier pays et total au panier.
+- Si l'API partage le VPS VPN, le coût de location supplémentaire peut être nul, mais ressources et risques de panne sont partagés.
+- Aucun Blaze activé et aucun VPS acheté. Ces prix ne sont pas une autorisation de dépense.

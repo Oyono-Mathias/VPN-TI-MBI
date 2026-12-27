@@ -842,3 +842,16 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Installer l'APK sur le téléphone et vérifier l'autorisation Android, les états sans profil, l'arrêt propre et l'absence de faux état Protégé.
 - [ ] Réduire la taille du téléchargement en préparant des APK adaptés aux architectures Android, puis refaire les tests et la signature.
 - [ ] Configurer un VPS et un profil VLESS/REALITY signé avant tout essai de connexion VPN réelle.
+
+
+## Version 0.9.16+26 — APK par architecture et état d'attente
+
+- [x] Test physique 0.9.15+25 confirmé : HWID stable, attente d'activation, compteurs indisponibles, pas de faux Protégé.
+- [x] Sans activation/profil : état attendu Non connecté avec message d'attente.
+- [x] Test unitaire : absence d'activation = Non connecté ; erreur technique = Erreur.
+- [x] Workflow configuré pour APK séparés par ABI avec arm64-v8a obligatoire.
+- [x] Vérification de la signature permanente pour chaque APK produit.
+- [ ] Confirmer les architectures réellement produites et mesurer la taille exacte de chaque APK.
+- [ ] Confirmer les tests Flutter complets.
+- [ ] Installer le nouvel APK arm64-v8a et vérifier HWID, attente, état Non connecté et compteurs Indisponible.
+- [ ] Vérifier mise à jour par-dessus 0.9.15+25.

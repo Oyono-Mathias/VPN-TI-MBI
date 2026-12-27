@@ -148,15 +148,25 @@ jobs:
           fi
 
           export ANDROID_KEYSTORE_PATH="$KEYSTORE_PATH"
-          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
-          flutter build apk --release
-
-          if [[ ! -s "$APK_PATH" ]]; then
-            echo "::error::L'APK Release attendu est absent."
+          APK_DIR="build/app/outputs/flutter-apk"
+          flutter build apk --split-per-abi --release --target-platform android-arm,android-arm64,android-x64
+          ARM64_APK="$APK_DIR/app-arm64-v8a-release.apk"
+          if [[ ! -s "$ARM64_APK" ]]; then
+            echo "::error::L'APK arm64-v8a obligatoire est absent."
             exit 1
           fi
-          echo "Taille APK Release : $(stat -c%s "$APK_PATH") octets"
-          echo "Taille APK Release : $(du -h "$APK_PATH" | cut -f1)"
+          APK_COUNT=0
+          for APK_PATH in "$APK_DIR"/app-*-release.apk; do
+            [[ -s "$APK_PATH" ]] || continue
+            APK_COUNT=$((APK_COUNT + 1))
+            echo "APK $(basename "$APK_PATH") : $(stat -c%s "$APK_PATH") octets"
+            echo "APK $(basename "$APK_PATH") : $(du -h "$APK_PATH" | cut -f1)"
+          done
+          if [[ "$APK_COUNT" -lt 1 ]]; then
+            echo "::error::Aucun APK par architecture n'a été produit."
+            exit 1
+          fi
+          echo "Nombre d'APK par architecture : $APK_COUNT"
           echo "Taille libXray AAR : $(stat -c%s android/app/libs/libXray.aar) octets"
 
           if find . -type f \( -name '*.jks' -o -name '*.keystore' \) -not -path './.git/*' -print -quit | grep -q .; then
@@ -170,58 +180,40 @@ jobs:
             exit 1
           fi
 
-          export APK_PATH APKSIGNER
+          export APK_DIR APKSIGNER
           python3 - <<'PY'
-          import os
-          import re
-          import subprocess
-          import sys
-
-          result = subprocess.run(
-              [os.environ["APKSIGNER"], "verify", "--verbose", "--print-certs", os.environ["APK_PATH"]],
-              capture_output=True,
-              text=True,
-              check=False,
-          )
-          if result.returncode != 0:
-              print("::error::La vérification cryptographique de l'APK a échoué.")
-              sys.exit(1)
-
-          output = result.stdout + "\n" + result.stderr
-          def fingerprint(label, expected_length):
-              match = re.search(
-                  rf"certificate {label} digest:\s*([0-9a-fA-F:]+)",
-                  output,
-                  re.IGNORECASE,
-              )
-              if not match:
-                  print(f"::error::Empreinte {label} absente de la signature APK.")
-                  sys.exit(1)
-              raw = re.sub(r"[^0-9a-fA-F]", "", match.group(1)).upper()
-              if len(raw) != expected_length * 2:
-                  print(f"::error::Longueur de l'empreinte {label} invalide.")
-                  sys.exit(1)
-              return ":".join(raw[i:i+2] for i in range(0, len(raw), 2))
-
-          actual_sha1 = fingerprint("SHA-1", 20)
-          actual_sha256 = fingerprint("SHA-256", 32)
+          import os, re, subprocess, sys
+          from pathlib import Path
+          apk_dir = Path(os.environ["APK_DIR"])
+          apks = sorted(apk_dir.glob("app-*-release.apk"))
+          if not any(p.name == "app-arm64-v8a-release.apk" for p in apks):
+              print("::error::APK arm64-v8a absent"); sys.exit(1)
           expected_sha1 = "26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3"
           expected_sha256 = "BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16"
-
-          if actual_sha1 != expected_sha1 or actual_sha256 != expected_sha256:
-              print("::error::Le certificat de l'APK ne correspond pas aux empreintes permanentes attendues.")
-              print(f"SHA-1 APK : {actual_sha1}")
-              print(f"SHA-256 APK : {actual_sha256}")
-              sys.exit(1)
-
-          print(f"SHA-1 APK : {actual_sha1}")
-          print(f"SHA-256 APK : {actual_sha256}")
-          PY
+          def fingerprint(output, label, size):
+              m = re.search(rf"certificate {label} digest:\s*([0-9a-fA-F:]+)", output, re.I)
+              if not m: raise ValueError(f"Empreinte {label} absente")
+              raw = re.sub(r"[^0-9a-fA-F]", "", m.group(1)).upper()
+              if len(raw) != size * 2: raise ValueError(f"Longueur {label} invalide")
+              return ":".join(raw[i:i+2] for i in range(0, len(raw), 2))
+          for apk in apks:
+              r = subprocess.run([os.environ["APKSIGNER"], "verify", "--verbose", "--print-certs", str(apk)], capture_output=True, text=True)
+              if r.returncode: print(f"::error::Signature invalide : {apk.name}"); sys.exit(1)
+              output = r.stdout + "\n" + r.stderr
+              try: sha1, sha256 = fingerprint(output, "SHA-1", 20), fingerprint(output, "SHA-256", 32)
+              except ValueError as e: print(f"::error::{apk.name}: {e}"); sys.exit(1)
+              if sha1 != expected_sha1 or sha256 != expected_sha256:
+                  print(f"::error::Certificat inattendu pour {apk.name}"); print(sha1); print(sha256); sys.exit(1)
+              print(f"Signature valide : {apk.name}")
+              print(f"Taille exacte : {apk.stat().st_size} octets")
+              print(f"SHA-1 : {sha1}")
+              print(f"SHA-256 : {sha256}")
+          PYY
 
       - name: Publier l'APK signé
         uses: actions/upload-artifact@v4
         with:
           name: vpn-ti-mbi-signed-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-*-release.apk
           if-no-files-found: error
           retention-days: 7

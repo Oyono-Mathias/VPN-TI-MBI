@@ -269,3 +269,12 @@ Le run 118 (52024791195) a correctement compilé libXray et intégré son AAR au
 ## Audit du run 119 — APK signé avec libXray
 
 Run 52026761597, commit c40005e0b51c659c9272852c17091340d1d05fd0 : toutes les étapes sont réussies. Flutter analyze ne rapporte aucun problème et 35 tests Flutter passent. libXray est compilé et intégré ; l'APK Release est produit à 151 038 386 octets. Le certificat APK correspond exactement aux empreintes SHA-1 et SHA-256 permanentes attendues. L'artefact signé porte l'ID 17943018353 et expire le 2 janvier 2027. La version déclarée dans pubspec.yaml est 0.9.15+25. La taille est élevée par rapport à l'ancien APK de 50,6 MB ; le AAR libXray fait 53 749 672 octets, mais cela ne permet pas d'attribuer tout l'écart au moteur. Une optimisation par architecture est à faire. Le build ne prouve pas une connexion VPN réelle : aucun VPS ni profil VLESS/REALITY signé n'est disponible. Le test d'installation et du comportement sur téléphone reste à faire.
+
+
+## 11. Mise à jour du 27 décembre 2026 — validation téléphone et version 0.9.16+26
+
+Le propriétaire confirme le test physique 0.9.15+25 : HWID inchangé, attente d'activation, compteurs Indisponible et aucun faux état Protégé. Il demande que l'absence d'activation soit représentée par Non connecté, pas Erreur. Le code natif renvoie maintenant cet état tant qu'aucun profil signé n'existe ; Erreur reste réservé aux exceptions techniques. Un test unitaire distingue les deux cas.
+
+La version 0.9.16+26 prépare la génération d'APK par architecture (arm64-v8a obligatoire, armeabi-v7a et x86_64 selon les bibliothèques natives disponibles). Chaque fichier sera signé et vérifié séparément. Les tailles exactes et les liens ne seront confirmés qu'après succès du workflow.
+
+La conception du backend est ajoutée dans docs/17-BACKEND-SECURISE.md. Elle décrit les transactions recharge, code unique, activation HWID, comptage des octets, coupure à zéro, rôles, idempotence et audit. Aucune opération réelle, activation Blaze ou commande VPS n'est effectuée.

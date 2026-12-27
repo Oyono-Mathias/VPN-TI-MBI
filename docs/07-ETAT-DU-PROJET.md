@@ -899,3 +899,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Version du projet : 0.9.15+25.
 - Taille AAR libXray : 53 749 672 octets. L'APK est nettement plus gros que l'ancien APK 0.9.14+24 (50,6 MB) ; l'écart exact ne peut pas être attribué uniquement à l'AAR. Réduire la taille en produisant des APK par architecture Android est une tâche restante.
 - Build réussi ne signifie pas tunnel VPN réellement connecté : aucun VPS ni profil VLESS/REALITY signé n'est configuré. Le test sur téléphone reste obligatoire.
+
+
+## Version 0.9.16+26 — APK par architecture et état sans activation
+
+- Le propriétaire confirme le test physique 0.9.15+25 : HWID inchangé, activation en attente, compteurs indisponibles, aucun faux état Protégé.
+- Sans profil/activation, le service natif renvoie désormais Non connecté avec un message d'attente ; Erreur reste réservé aux problèmes techniques réels. Le refus d'autorisation n'est pas une panne technique.
+- Le workflow construit des APK séparés : arm64-v8a obligatoire, armeabi-v7a et x86_64 selon les bibliothèques natives disponibles.
+- Chaque APK sera contrôlé séparément avec le certificat permanent. Les tailles exactes seront renseignées après le build.
+- Version préparée : 0.9.16+26. Résultat CI et artefacts en attente.
+- Conception backend ajoutée dans docs/17-BACKEND-SECURISE.md. Aucun achat et aucune activation Blaze.

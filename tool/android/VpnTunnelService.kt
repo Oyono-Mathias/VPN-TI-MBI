@@ -13,10 +13,10 @@ class VpnTunnelService : VpnService() {
             ACTION_CONNECT -> {
                 setState(this, STATE_CONNECTING, "")
                 if (VpnService.prepare(this) != null) {
-                    setState(this, STATE_ERROR, "Autorisation VPN nécessaire.")
+                    setState(this, STATE_DISCONNECTED, "Autorisation VPN nécessaire.")
                 } else {
                     // Aucun serveur/profil signé : ne pas appeler Builder.establish().
-                    setState(this, STATE_ERROR, "En attente d’activation par ton revendeur")
+                    setState(this, STATE_DISCONNECTED, "En attente d’activation par ton revendeur")
                 }
                 stopSelf(startId)
             }
@@ -39,7 +39,7 @@ class VpnTunnelService : VpnService() {
         private const val KEY_STATE = "state"
         private const val KEY_MESSAGE = "message"
 
-        fun setDisconnected(context: Context) = setState(context, STATE_DISCONNECTED, "")
+        fun setDisconnected(context: Context, message: String = "") = setState(context, STATE_DISCONNECTED, message)
         fun setError(context: Context, message: String) = setState(context, STATE_ERROR, message)
 
         private fun setState(context: Context, state: String, message: String) {
