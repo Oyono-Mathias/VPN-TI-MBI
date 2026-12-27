@@ -1005,3 +1005,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - [x] L'arrêt se produit immédiatement après zipalign, pendant le contrôle `aapt dump badging` ou une comparaison exacte de ses champs ; le journal ne montrait pas la sortie utile.
 - [x] Contrôle remplacé par une lecture qui affiche la sortie réelle de aapt et identifie explicitement package/version/minSdk/targetSdk en échec. Tous les contrôles restent obligatoires.
 - [ ] Relancer le workflow et confirmer les métadonnées réelles, puis signature, empreintes, taille et artefact.
+
+
+## Diagnostic du run GitHub Actions n° 136 — numéro de version ABI
+
+- Run 136 : échec après analyse Flutter et tests, pendant le contrôle des métadonnées APK.
+- Les logs réels de `aapt dump badging` confirment : package `com.vpntimbi.vpn_ti_mbi`, versionName `0.9.18`, minSdk `24`, targetSdk `36`, architecture native `arm64-v8a`.
+- Le numéro interne réel de l'APK arm64 est `4027`, et non `2027`. Le projet conserve `0.9.18+2027` comme version de base ; la fabrication Flutter avec `--split-per-abi` applique un décalage propre à l'ABI au numéro Android final.
+- Cause exacte : le contrôle CI attendait à tort `2027` au lieu du numéro réellement produit pour l'APK arm64, `4027`. L'APK n'est pas publié parce que le contrôle strict a correctement arrêté la livraison.
+- Correction : le contrôle attend maintenant le numéro arm64 observé `4027`, sans changer la version de base `0.9.18+2027`, sans retirer de contrôle et sans toucher aux tests.
+- Le nouveau run doit encore confirmer signature, empreintes, taille, tests et publication. Aucun APK n'est disponible au run 136.

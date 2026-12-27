@@ -931,3 +931,11 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] L'arrêt se produit immédiatement après zipalign, pendant le contrôle `aapt dump badging` ou une comparaison exacte de ses champs ; le journal ne montrait pas la sortie utile.
 - [x] Contrôle remplacé par une lecture qui affiche la sortie réelle de aapt et identifie explicitement package/version/minSdk/targetSdk en échec. Tous les contrôles restent obligatoires.
 - [ ] Relancer le workflow et confirmer les métadonnées réelles, puis signature, empreintes, taille et artefact.
+
+
+## Contrôle APK arm64 — version 0.9.18
+
+- Version de base Flutter : `0.9.18+2027` dans `pubspec.yaml`.
+- Avec la compilation séparée `--split-per-abi`, l'APK arm64 produit porte le versionCode Android effectif `4027`. Le contrôle CI doit vérifier ce numéro effectif, tout en conservant versionName `0.9.18`.
+- Contrôles obligatoires inchangés : package exact, minSdk 24, targetSdk 36, arm64-v8a seul, taille maximale 70 000 000 octets, alignement, signature et empreintes du certificat permanent.
+- Le run 136 a révélé ce décalage dans les métadonnées ; correction du numéro attendu dans le workflow. Les tests ne sont ni supprimés ni affaiblis.
