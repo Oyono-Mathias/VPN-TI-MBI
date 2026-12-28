@@ -184,7 +184,7 @@ jobs:
           BUILD_LOG="$RUNNER_TEMP/flutter-apk-build.log"
           for attempt in 1 2 3 4; do
             echo "Compilation APK arm64 — tentative $attempt/4"
-            if flutter build apk --release --split-per-abi --target-platform android-arm64 --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
+            if flutter build apk --release --target-platform android-arm64 --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
               BUILD_OK=1
               break
             fi
@@ -202,14 +202,12 @@ jobs:
             echo "::error::Compilation APK impossible après 4 tentatives réseau. Aucun APK ne sera publié."
             exit 1
           fi
-          SPLIT_ARM64_APK="$APK_DIR/app-arm64-v8a-release.apk"
-          if [[ ! -s "$SPLIT_ARM64_APK" ]]; then
-            echo "::error::L'APK séparé arm64-v8a est absent. Aucun APK universel ne sera accepté."
+          ARM64_APK="$APK_DIR/app-release.apk"
+          if [[ ! -s "$ARM64_APK" ]]; then
+            echo "::error::L'APK arm64 ciblé est absent."
             exit 1
           fi
-          ARM64_APK="$APK_DIR/app-release.apk"
-          cp "$SPLIT_ARM64_APK" "$ARM64_APK"
-          echo "APK arm64 séparé sélectionné : $SPLIT_ARM64_APK"
+          echo "APK arm64 ciblé sélectionné : $ARM64_APK"
           # Vérifier les architectures réelles avant même le contrôle de taille.
           export ARM64_APK
           python3 - <<'PYAPKABI'
@@ -249,11 +247,28 @@ jobs:
           if result.returncode:
               print(f"::error::aapt dump badging a échoué (code {result.returncode}).")
               sys.exit(result.returncode)
+          from pathlib import Path
+          pubspec = Path("pubspec.yaml").read_text(encoding="utf-8")
+          match = re.search(r"(?m)^version:\\s*([0-9]+\\.[0-9]+\\.[0-9]+)\\+([0-9]+)\\s*$", pubspec)
+          if not match:
+              print("::error::Version unique absente ou invalide dans pubspec.yaml.")
+              sys.exit(1)
+          display_version = f"{match.group(1)}+{match.group(2)}"
+          expected_build = match.group(2)
           checks = {
-              "package/version": r"^package: name='com[.]vpntimbi[.]vpn_ti_mbi' versionCode='4027' versionName='0[.]9[.]18'(?: |$)",
+              "package/version": rf"^package: name='com[.]vpntimbi[.]vpn_ti_mbi' versionCode='{re.escape(expected_build)}' versionName='{re.escape(display_version)}'(?: |$)",
               "minSdk": r"^sdkVersion:'24'$",
               "targetSdk": r"^targetSdkVersion:'36'$",
           }
+          dart = Path("lib/main.dart").read_text(encoding="utf-8")
+          kotlin = Path("tool/configure_android_firebase.py").read_text(encoding="utf-8")
+          if re.search(r"0\\.9\\.\\d+\\+\\d+", dart) or "_appVersion =" in dart:
+              print("::error::Une version est encore écrite en dur dans l'écran Flutter.")
+              sys.exit(1)
+          if '"getAppVersion"' not in kotlin:
+              print("::error::Lecture de la version réelle Android absente.")
+              sys.exit(1)
+          print(f"Version unique pubspec -> APK -> écran : {display_version} (versionCode {expected_build})")
           lines = result.stdout.splitlines()
           for label, pattern in checks.items():
               if not any(re.search(pattern, line) for line in lines):

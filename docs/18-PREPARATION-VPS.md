@@ -45,3 +45,9 @@ Les tests CI ne démarrent pas Ubuntu réel, ne contactent pas Xray ni Firebase 
 - 32 tests Flutter réussis ; `zipalign` réussi ; package `com.vpntimbi.vpn_ti_mbi`, versionName `0.9.18`, versionCode Android effectif `4027`, minSdk 24, targetSdk 36.
 - Signature et empreintes SHA-1/SHA-256 conformes au certificat permanent.
 - Artefact APK n° 18009751450. Cette validation de build ne remplace pas le test d'installation physique.
+
+
+## Simulation VPS n° 3
+
+- Résultat : RÉUSSI. Les scripts Bash passent le contrôle de syntaxe ; les fichiers requis existent ; le contrôle statique ne trouve pas de marqueur de clé privée ni de clé API.
+- Cette simulation ne démarre pas un VPS, Xray ou Firebase réel et ne valide pas encore le comptage des Go ni les sauvegardes.

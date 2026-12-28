@@ -971,3 +971,13 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] 32 tests Flutter passés.
 - [x] Métadonnées Android, zipalign, signature et empreintes vérifiés.
 - [ ] Installation et test physique de la version 0.9.18 par le propriétaire.
+
+
+## Contrôle version APK / écran
+
+- [x] Cause du décalage identifiée : constante Flutter en dur et Gradle version forcée séparément.
+- [x] Source unique prévue dans pubspec.yaml : 0.9.18+28.
+- [x] Test écran Compte/Réglages prévu sur la valeur retournée par Android PackageManager.
+- [x] Workflow compare versionName et versionCode du APK aux champs pubspec et refuse une constante de version dans lib/main.dart.
+- [ ] Build arm64 0.9.18+28 réussi, APK ≤ 50 000 000 octets, Xray et empreintes confirmés.
+- [ ] Installation physique et vérification Compte par le propriétaire.

@@ -1044,3 +1044,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Un seul APK arm64-v8a ; libgojni.so présente ; AAR libXray conservé.
 - 32 tests Flutter réussis, alignement réussi, métadonnées vérifiées et certificat permanent conforme.
 - Artefact : 18009751450. Aucun changement de design.
+
+
+## Diagnostic version 0.9.18 — build 138
+
+- Le propriétaire a installé l'artefact 18009751450 et a constaté « 0.9.17+27 » dans Compte.
+- Contrôle réel du APK dans les logs aapt : versionName 0.9.18, versionCode Android 4027. Le paquet était bien 0.9.18, mais l'écran Flutter utilisait la constante écrite en dur _appVersion = '0.9.17+27'.
+- Deuxième incohérence : pubspec indiquait 0.9.18+2027, tandis que le script de préparation Gradle forçait versionCode 2027 et versionName 0.9.18 ; la génération ABI ajoutait ensuite un code supplémentaire, d'où 4027.
+- Correction préparée : pubspec devient la source unique 0.9.18+28 ; Gradle lit les champs Flutter issus de pubspec, versionName Android inclut le suffixe +28 ; compilation arm64 ciblée sans split ABI afin de garder versionCode 28.
+- L'écran Compte et Réglages lisent désormais versionName depuis PackageManager Android via le canal natif, et non une constante Flutter.
+- Le test Flutter vérifie l'affichage de 0.9.18+28 ; le workflow compare versionName et versionCode du APK à pubspec et bloque toute version codée en dur dans l'écran.
+- Le build correctif doit encore réussir avant livraison. L'artefact 138 ne doit plus être utilisé comme référence d'affichage.
