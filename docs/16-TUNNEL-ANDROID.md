@@ -51,3 +51,12 @@ Ne jamais appeler VpnService.Builder.establish() avec un profil absent, vide ou 
 
 ## Limites
 Aucun VPS, profil VLESS/REALITY, secret, configuration signée ni consommation réelle n'est ajouté. Le moteur natif est inclus dans la fabrication, mais le vrai tunnel n'est pas encore opérationnel.
+
+
+## Taille et réduction
+
+- La taille 119 Mo observée sur 0.9.17+27 correspond à un APK multi-ABI, qui embarquait les bibliothèques de plusieurs architectures. La référence 0.9.16 arm64 était proche de 50,6 Mo.
+- Le workflow actuel sélectionne explicitement l'APK arm64 séparé et contrôle les ABI natives.
+- L'optimisation supplémentaire utilise l'obfuscation Flutter et sort les symboles de débogage de l'APK. Les symboles restent téléchargeables séparément pour diagnostiquer les crashs.
+- Aucun fichier libXray requis n'est supprimé. Le nouveau seuil CI est 50 000 000 octets.
+- La réduction ne sera considérée réussie qu'après build réel, contrôle de présence de libgojni, signature et empreintes.

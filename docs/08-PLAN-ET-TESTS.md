@@ -939,3 +939,12 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - Avec la compilation séparée `--split-per-abi`, l'APK arm64 produit porte le versionCode Android effectif `4027`. Le contrôle CI doit vérifier ce numéro effectif, tout en conservant versionName `0.9.18`.
 - Contrôles obligatoires inchangés : package exact, minSdk 24, targetSdk 36, arm64-v8a seul, taille maximale 70 000 000 octets, alignement, signature et empreintes du certificat permanent.
 - Le run 136 a révélé ce décalage dans les métadonnées ; correction du numéro attendu dans le workflow. Les tests ne sont ni supprimés ni affaiblis.
+
+
+## Vérification taille APK — seuil 50 Mo
+
+- Cible : un seul APK arm64-v8a, compilé avec `--split-per-abi --target-platform android-arm64`.
+- Optimisation Flutter : `--obfuscate --split-debug-info`; les symboles sont conservés séparément dans un artefact de diagnostic, pas intégrés à l'APK.
+- Xray/libXray est conservé et doit toujours être présent dans `lib/arm64-v8a/libgojni.so`.
+- Seuil obligatoire : 50 000 000 octets. Dépassement = échec du workflow et aucun APK livré.
+- Les empreintes de signature doivent correspondre au certificat permanent déjà enregistré. Ne jamais installer un build non vérifié.

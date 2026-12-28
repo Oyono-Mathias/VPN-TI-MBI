@@ -184,7 +184,7 @@ jobs:
           BUILD_LOG="$RUNNER_TEMP/flutter-apk-build.log"
           for attempt in 1 2 3 4; do
             echo "Compilation APK arm64 — tentative $attempt/4"
-            if flutter build apk --release --split-per-abi --target-platform android-arm64 2>&1 | tee "$BUILD_LOG"; then
+            if flutter build apk --release --split-per-abi --target-platform android-arm64 --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
               BUILD_OK=1
               break
             fi
@@ -223,8 +223,8 @@ jobs:
               print(f"APK : architecture native {abis[0]} uniquement")
           PYAPKABI
           # Refuser tout APK qui dépasse la taille cible.
-          if [[ "$(stat -c%s "$ARM64_APK")" -gt 70000000 ]]; then
-            echo "::error::APK trop volumineux (> 70 000 000 octets). Livraison interdite."
+          if [[ "$(stat -c%s "$ARM64_APK")" -gt 50000000 ]]; then
+            echo "::error::APK trop volumineux (> 50 000 000 octets). Livraison interdite."
             exit 1
           fi
           BUILD_TOOLS="$(dirname "$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
@@ -338,6 +338,15 @@ jobs:
               print(f"SHA-1 : {sha1}")
               print(f"SHA-256 : {sha256}")
           PY
+
+
+      - name: Publier les symboles Flutter séparés
+        uses: actions/upload-artifact@v4
+        with:
+          name: vpn-ti-mbi-symboles-0.9.18
+          path: ${{ runner.temp }}/flutter-symbols/
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Publier APK arm64-v8a seul
         uses: actions/upload-artifact@v4

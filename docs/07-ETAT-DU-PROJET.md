@@ -1015,3 +1015,13 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Cause exacte : le contrôle CI attendait à tort `2027` au lieu du numéro réellement produit pour l'APK arm64, `4027`. L'APK n'est pas publié parce que le contrôle strict a correctement arrêté la livraison.
 - Correction : le contrôle attend maintenant le numéro arm64 observé `4027`, sans changer la version de base `0.9.18+2027`, sans retirer de contrôle et sans toucher aux tests.
 - Le nouveau run doit encore confirmer signature, empreintes, taille, tests et publication. Aucun APK n'est disponible au run 136.
+
+
+## Rapport utilisateur — test physique 0.9.17+27 et taille APK
+
+- Le propriétaire confirme le test physique réussi de 0.9.17+27 : état « Non connecté » affiché au lieu de « Erreur », HWID inchangé. Captures confirmées par le propriétaire.
+- Cause de la taille 119 Mo : l'ancien APK distribué était un paquet multi-architectures (bibliothèques natives de plusieurs ABI réunies dans un seul APK), alors que la référence 0.9.16 était un APK arm64 séparé d'environ 50,6 Mo. Les architectures inutiles pour le téléphone gonflaient le paquet ; Xray n'est pas la seule cause et ne doit pas être supprimé.
+- La fabrication actuelle impose déjà `--split-per-abi --target-platform android-arm64`, vérifie qu'il n'existe que `arm64-v8a` et refuse les architectures supplémentaires.
+- Optimisation supplémentaire préparée : obfuscation Flutter et séparation des symboles de débogage avec conservation des symboles dans un artefact distinct. Aucun moteur Xray ni bibliothèque native nécessaire n'est retiré.
+- Nouvelle limite CI stricte : 50 000 000 octets. Un build dépassant cette limite échoue et ne publie pas l'APK.
+- Version applicative inchangée : aucune nouvelle version n'est déclarée tant que le build optimisé, les tests, la signature et les empreintes ne sont pas vérifiés.
