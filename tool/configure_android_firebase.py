@@ -221,16 +221,9 @@ def main() -> None:
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", content)
         content = re.sub(r"versionCode\s*=\s*flutter\.versionCode", "versionCode = flutter.versionCode", content)
         content = re.sub(r"versionName\s*=\s*flutter\.versionName", "versionName = flutter.versionName", content)
-        # Un seul APK arm64, sans split ABI qui modifie le versionCode.
-        ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
-        content = ndk_block.sub("", content, count=1)
-        default_block = re.search(r"(?ms)^\s*defaultConfig\s*\{.*?^\s*\}", content)
-        if not default_block:
-            raise RuntimeError("Bloc defaultConfig introuvable pour limiter Android à arm64.")
-        block = default_block.group(0)
-        if "abiFilters" not in block:
-            block = block[:-1] + '    ndk {\n        abiFilters += setOf("arm64-v8a")\n    }\n}'
-            content = content[:default_block.start()] + block + content[default_block.end():]
+        # Les APK séparés Flutter filtrent réellement les bibliothèques précompilées.
+        # Ne pas ajouter ndk.abiFilters ici : cela ne filtre pas toutes les dépendances
+        # natives déjà compilées et entre en conflit avec --split-per-abi.
         app_kts.write_text(content, encoding="utf-8")
         configure_release_signing(app_kts, kotlin_dsl=True)
     elif app_groovy.exists():
@@ -239,16 +232,9 @@ def main() -> None:
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 24", content)
         content = re.sub(r"versionCode\s+flutter\.versionCode", "versionCode flutter.versionCode", content)
         content = re.sub(r"versionName\s+flutter\.versionName", "versionName flutter.versionName", content)
-        # Un seul APK arm64, sans split ABI qui modifie le versionCode.
-        ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
-        content = ndk_block.sub("", content, count=1)
-        default_block = re.search(r"(?ms)^\s*defaultConfig\s*\{.*?^\s*\}", content)
-        if not default_block:
-            raise RuntimeError("Bloc defaultConfig introuvable pour limiter Android à arm64.")
-        block = default_block.group(0)
-        if "abiFilters" not in block:
-            block = block[:-1] + '    ndk {\n        abiFilters "arm64-v8a"\n    }\n}'
-            content = content[:default_block.start()] + block + content[default_block.end():]
+        # Les APK séparés Flutter filtrent réellement les bibliothèques précompilées.
+        # Ne pas ajouter ndk.abiFilters ici : cela ne filtre pas toutes les dépendances
+        # natives déjà compilées et entre en conflit avec --split-per-abi.
         app_groovy.write_text(content, encoding="utf-8")
         configure_release_signing(app_groovy, kotlin_dsl=False)
     else:

@@ -1077,3 +1077,14 @@ La signature permanente est configurée et la signature du fichier APK est véri
 
 - Build 144 : `flutter analyze` et les tests Flutter réussissent. APK arm64 uniquement généré, mais le contrôle a détecté versionCode 6144 au lieu de 4144 : `--split-per-abi` ajoute un décalage ABI.
 - Correction : abandonner `--split-per-abi`, imposer `ndk.abiFilters` à `arm64-v8a` dans `defaultConfig`, et produire un APK unique. Le contrôle exige toujours versionCode = 4000 + numéro de build et une seule architecture arm64.
+
+
+## Correction build 145 — filtrage ABI réel et versionCode monotone
+
+- Build 145 : analyse Flutter et suite de tests réussies ; compilation APK réussie, mais l'APK universel contenait encore arm64-v8a, armeabi-v7a et x86_64.
+- Cause : `--target-platform android-arm64` ne suffit pas à exclure toutes les bibliothèques natives précompilées des dépendances Flutter.
+- Correction : revenir à `--split-per-abi` et sélectionner exclusivement `app-arm64-v8a-release.apk`.
+- Pour compenser le décalage de +2000 appliqué par Flutter à l'ABI arm64, la compilation reçoit `--build-number=2000+N`. Le versionCode final de l'APK reste donc strictement `4000+N`, et le versionName reste `0.9.18+N`.
+- Suppression de `ndk.abiFilters` du script de configuration : ce filtre ne garantissait pas l'exclusion des bibliothèques précompilées et provoquait un conflit avec le mode split.
+- Les contrôles versionCode > 4027, versionName, architecture unique, taille <= 50 000 000 octets, Xray, zipalign et certificat permanent restent obligatoires.
+- Aucune livraison avant un build vert et vérification complète de l'APK arm64.
