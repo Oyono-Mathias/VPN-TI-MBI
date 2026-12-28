@@ -962,3 +962,12 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Test signature du profil serveur et vérification Android.
 - [ ] Test de sauvegarde chiffrée et restauration complète.
 - [ ] Test alertes de panne sur Telegram configuré directement sur le serveur.
+
+
+## Résultat de taille APK — run 138
+
+- [x] APK arm64-v8a inférieur ou égal à 50 000 000 octets : 49 708 043.
+- [x] Xray/libgojni présent ; AAR libXray conservé.
+- [x] 32 tests Flutter passés.
+- [x] Métadonnées Android, zipalign, signature et empreintes vérifiés.
+- [ ] Installation et test physique de la version 0.9.18 par le propriétaire.

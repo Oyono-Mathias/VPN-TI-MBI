@@ -35,3 +35,13 @@ Les tests CI ne démarrent pas Ubuntu réel, ne contactent pas Xray ni Firebase 
 - Correction : le marqueur de détection est maintenant construit en deux morceaux dans le test, afin que le test ne se détecte pas lui-même.
 - Correction complémentaire : port local 10085 explicitement défini pour l'API Stats/Handler de Xray ; l'unité de surveillance lance le script avec Bash.
 - Le nouveau run doit confirmer la simulation corrigée.
+
+
+## Résultat APK optimisé — run 138
+
+- Build n° 138 réussi.
+- APK arm64-v8a exact : 49 708 043 octets, soit sous la limite de 50 000 000 octets.
+- Xray conservé : `lib/arm64-v8a/libgojni.so` présent (16 941 056 octets dans l'APK) ; AAR libXray 12 586 708 octets.
+- 32 tests Flutter réussis ; `zipalign` réussi ; package `com.vpntimbi.vpn_ti_mbi`, versionName `0.9.18`, versionCode Android effectif `4027`, minSdk 24, targetSdk 36.
+- Signature et empreintes SHA-1/SHA-256 conformes au certificat permanent.
+- Artefact APK n° 18009751450. Cette validation de build ne remplace pas le test d'installation physique.

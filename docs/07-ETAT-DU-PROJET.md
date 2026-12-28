@@ -1036,3 +1036,11 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Non terminés : collecte et débit des octets Firestore, coupure automatique à quota zéro/expiration, provisionnement multi-clients, signature et validation Android des profils, sauvegardes/restauration. Le paquet est une base de préparation et ne constitue pas encore un VPN commercial opérationnel.
 
 - Première simulation VPS : échec du test statique auto-détectant son propre marqueur de clé privée ; aucun secret réel détecté. Correction du test et du port API Xray, nouveau contrôle en attente.
+
+
+## APK optimisé confirmé — run 138
+
+- Objectif de taille atteint sans retirer Xray : 49 708 043 octets (limite 50 000 000).
+- Un seul APK arm64-v8a ; libgojni.so présente ; AAR libXray conservé.
+- 32 tests Flutter réussis, alignement réussi, métadonnées vérifiées et certificat permanent conforme.
+- Artefact : 18009751450. Aucun changement de design.
