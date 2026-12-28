@@ -838,8 +838,10 @@ class _UserHomeState extends State<UserHome> {
   Future<void> _loadInstalledAppVersion() async {
     try {
       final version = await _identityChannel.invokeMethod<String>('getAppVersion');
-      if (mounted) setState(() => _installedAppVersion =
-          version == null || version.isEmpty ? 'Indisponible' : version);
+      if (mounted) {
+        setState(() => _installedAppVersion =
+            version == null || version.isEmpty ? 'Indisponible' : version);
+      }
     } on PlatformException {
       if (mounted) setState(() => _installedAppVersion = 'Indisponible');
     } on MissingPluginException {
