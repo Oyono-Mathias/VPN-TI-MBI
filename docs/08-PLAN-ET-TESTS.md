@@ -993,3 +993,10 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - L'écran affiche la valeur réelle de PackageManager via le canal natif.
 - Le test Flutter utilise une valeur fictive de canal uniquement pour vérifier l'affichage ; la valeur réelle vient toujours de l'APK.
 - Dépôt public conservé volontairement pour les builds gratuits, selon décision du propriétaire.
+
+
+## Correction build 143 — APK arm64 séparé
+
+- Build 143 : analyse Dart et tests Flutter réussis ; APK compilé mais contrôle refusé car le fichier universel contenait trois architectures.
+- Cause : `--target-platform android-arm64` seul n'a pas séparé les bibliothèques natives.
+- Correction : utiliser `--split-per-abi`, sélectionner uniquement `app-arm64-v8a-release.apk`, puis le copier sous le nom contrôlé `app-release.apk`. Les contrôles stricts restent actifs.

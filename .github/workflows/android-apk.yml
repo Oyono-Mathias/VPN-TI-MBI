@@ -201,7 +201,7 @@ jobs:
           BUILD_LOG="$RUNNER_TEMP/flutter-apk-build.log"
           for attempt in 1 2 3 4; do
             echo "Compilation APK arm64 — tentative $attempt/4"
-            if flutter build apk --release --build-name="$(sed -n 's/^version: *\([0-9][0-9.]*\) *$/\1/p' pubspec.yaml)+$GITHUB_RUN_NUMBER" --build-number="$((4000 + GITHUB_RUN_NUMBER))" --target-platform android-arm64 --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
+            if flutter build apk --release --build-name="$(sed -n 's/^version: *\([0-9][0-9.]*\) *$/\1/p' pubspec.yaml)+$GITHUB_RUN_NUMBER" --build-number="$((4000 + GITHUB_RUN_NUMBER))" --target-platform android-arm64 --split-per-abi --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
               BUILD_OK=1
               break
             fi
@@ -219,12 +219,14 @@ jobs:
             echo "::error::Compilation APK impossible après 4 tentatives réseau. Aucun APK ne sera publié."
             exit 1
           fi
-          ARM64_APK="$APK_DIR/app-release.apk"
-          if [[ ! -s "$ARM64_APK" ]]; then
-            echo "::error::L'APK arm64 ciblé est absent."
+          ARM64_SPLIT_APK="$APK_DIR/app-arm64-v8a-release.apk"
+          if [[ ! -s "$ARM64_SPLIT_APK" ]]; then
+            echo "::error::APK arm64-v8a séparé absent."
             exit 1
           fi
-          echo "APK arm64 ciblé sélectionné : $ARM64_APK"
+          ARM64_APK="$APK_DIR/app-release.apk"
+          cp "$ARM64_SPLIT_APK" "$ARM64_APK"
+          echo "APK arm64-v8a sélectionné et normalisé : $ARM64_APK"
           # Vérifier les architectures réelles avant même le contrôle de taille.
           export ARM64_APK
           python3 - <<'PYAPKABI'

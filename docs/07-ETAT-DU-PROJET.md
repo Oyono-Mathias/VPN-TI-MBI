@@ -1064,3 +1064,10 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Pour chaque exécution GitHub Actions, la version affichée est `0.9.18+N`, N étant le numéro réel du build.
 - Le versionCode Android est `4000 + N`. Le workflow bloque tout code inférieur ou égal à 4027.
 - L'écran Compte/Réglages lit la version réelle depuis Android PackageManager ; aucune version de production n'est écrite en dur dans Flutter.
+
+
+## Correction build 143 — APK arm64 séparé
+
+- Build 143 : analyse Dart et tests Flutter réussis ; APK compilé mais contrôle refusé car le fichier universel contenait trois architectures.
+- Cause : `--target-platform android-arm64` seul n'a pas séparé les bibliothèques natives.
+- Correction : utiliser `--split-per-abi`, sélectionner uniquement `app-arm64-v8a-release.apk`, puis le copier sous le nom contrôlé `app-release.apk`. Les contrôles stricts restent actifs.
