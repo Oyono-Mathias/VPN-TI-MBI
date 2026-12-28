@@ -53,7 +53,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(MethodChannel('vpn_ti_mbi/device_identity'), (call) async {
-      if (call.method == 'getAppVersion') return '0.9.18+28';
+      if (call.method == 'getAppVersion') return '0.9.18+9999';
       return null;
     });
   });
@@ -200,7 +200,7 @@ void main() {
     expect(find.text('TI-1234-ABCD-5678-EF90'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Version application'), 250, scrollable: find.byType(Scrollable).first);
     expect(find.text('Version application'), findsOneWidget);
-    expect(find.text('0.9.18+28'), findsOneWidget);
+    expect(find.text('0.9.18+9999'), findsOneWidget);
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
@@ -209,7 +209,7 @@ void main() {
     expect(find.text('Événements de l’application'), findsOneWidget);
     await tester.tap(find.text('Réglages'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Version 0.9.18+28'), findsOneWidget);
+    expect(find.textContaining('Version 0.9.18+9999'), findsOneWidget);
   });
 
   testWidgets('glisser sans activation garde Non connecté et jamais Erreur (Android vers Flutter)', (tester) async {

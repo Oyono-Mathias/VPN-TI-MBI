@@ -139,6 +139,23 @@ jobs:
       - name: Télécharger les dépendances
         run: flutter pub get
 
+      - name: Vérifier la version automatique Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_VERSION="$(sed -n 's/^version: *\([0-9][0-9.]*\) *$/\1/p' pubspec.yaml)"
+          if [[ -z "$BASE_VERSION" ]]; then
+            echo "::error::La version de base doit être seule dans pubspec.yaml."
+            exit 1
+          fi
+          VERSION_CODE=$((4000 + GITHUB_RUN_NUMBER))
+          if [[ "$VERSION_CODE" -le 4027 ]]; then
+            echo "::error::versionCode $VERSION_CODE inférieur ou égal à 4027."
+            exit 1
+          fi
+          echo "Version prévue : ${BASE_VERSION}+${GITHUB_RUN_NUMBER}"
+          echo "versionCode prévu : ${VERSION_CODE}"
+
       - name: Vérifier le code
         run: flutter analyze
 
@@ -184,7 +201,7 @@ jobs:
           BUILD_LOG="$RUNNER_TEMP/flutter-apk-build.log"
           for attempt in 1 2 3 4; do
             echo "Compilation APK arm64 — tentative $attempt/4"
-            if flutter build apk --release --target-platform android-arm64 --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
+            if flutter build apk --release --build-name="$(sed -n 's/^version: *\([0-9][0-9.]*\) *$/\1/p' pubspec.yaml)+$GITHUB_RUN_NUMBER" --build-number="$((4000 + GITHUB_RUN_NUMBER))" --target-platform android-arm64 --obfuscate --split-debug-info="$RUNNER_TEMP/flutter-symbols" 2>&1 | tee "$BUILD_LOG"; then
               BUILD_OK=1
               break
             fi
@@ -249,12 +266,17 @@ jobs:
               sys.exit(result.returncode)
           from pathlib import Path
           pubspec = Path("pubspec.yaml").read_text(encoding="utf-8")
-          match = re.search(r"(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\s*$", pubspec)
+          match = re.search(r"(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$", pubspec)
           if not match:
-              print("::error::Version unique absente ou invalide dans pubspec.yaml.")
+              print("::error::Version de base invalide dans pubspec.yaml.")
               sys.exit(1)
-          display_version = f"{match.group(1)}+{match.group(2)}"
-          expected_build = match.group(2)
+          build_number = int(os.environ["GITHUB_RUN_NUMBER"])
+          expected_code = 4000 + build_number
+          if expected_code <= 4027:
+              print(f"::error::versionCode {expected_code} inférieur ou égal à 4027.")
+              sys.exit(1)
+          display_version = f"{match.group(1)}+{build_number}"
+          expected_build = str(expected_code)
           checks = {
               "package/version": rf"^package: name='com[.]vpntimbi[.]vpn_ti_mbi' versionCode='{re.escape(expected_build)}' versionName='{re.escape(display_version)}'(?: |$)",
               "minSdk": r"^sdkVersion:'24'$",

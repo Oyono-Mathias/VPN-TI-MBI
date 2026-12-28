@@ -220,7 +220,7 @@ def main() -> None:
         content = app_kts.read_text(encoding="utf-8")
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", content)
         content = re.sub(r"versionCode\s*=\s*flutter\.versionCode", "versionCode = flutter.versionCode", content)
-        content = re.sub(r"versionName\s*=\s*flutter\.versionName", 'versionName = "${flutter.versionName}+${flutter.versionCode}"', content)
+        content = re.sub(r"versionName\s*=\s*flutter\.versionName", "versionName = flutter.versionName", content)
         # Flutter --split-per-abi configure déjà les filtres ABI Gradle.
         # NDK abiFilters en même temps que splits.abi.filters provoque un conflit Gradle.
         ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
@@ -234,7 +234,7 @@ def main() -> None:
         content = app_groovy.read_text(encoding="utf-8")
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 24", content)
         content = re.sub(r"versionCode\s+flutter\.versionCode", "versionCode flutter.versionCode", content)
-        content = re.sub(r"versionName\s+flutter\.versionName", 'versionName "${flutter.versionName}+${flutter.versionCode}"', content)
+        content = re.sub(r"versionName\s+flutter\.versionName", "versionName flutter.versionName", content)
         # Flutter --split-per-abi configure déjà les filtres ABI Gradle.
         # NDK abiFilters en même temps que splits.abi.filters provoque un conflit Gradle.
         ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")

@@ -828,7 +828,11 @@ class _UserHomeState extends State<UserHome> {
   void initState() {
     super.initState();
     _loadInstalledAppVersion();
-    VpnService.instance.getStatus().then((status) { if (mounted) setState(() => _vpnStatus = status); });
+    VpnService.instance.getStatus().then((status) {
+      if (mounted) {
+        setState(() => _vpnStatus = status);
+      }
+    });
   }
 
   Future<void> _loadInstalledAppVersion() async {
@@ -1121,7 +1125,7 @@ Widget _page(List<Widget> children) => ListView(
         _header('Réglages'),
         const SizedBox(height: 18),
         _card(
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('VPN TI MBI',

@@ -981,3 +981,15 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [x] Workflow compare versionName et versionCode du APK aux champs pubspec et refuse une constante de version dans lib/main.dart.
 - [ ] Build arm64 0.9.18+28 réussi, APK ≤ 50 000 000 octets, Xray et empreintes confirmés.
 - [ ] Installation physique et vérification Compte par le propriétaire.
+
+
+## Règle définitive de version automatique — 28/12/2026
+
+- `pubspec.yaml` : version de base seule, actuellement `0.9.18`.
+- GitHub Actions fournit le numéro du build N.
+- Android versionName : `0.9.18+N`.
+- Android versionCode : `4000+N`, avec blocage obligatoire si le résultat est inférieur ou égal à 4027.
+- La compilation reçoit explicitement `--build-name` et `--build-number`. Gradle reprend ces valeurs sans ajouter de suffixe.
+- L'écran affiche la valeur réelle de PackageManager via le canal natif.
+- Le test Flutter utilise une valeur fictive de canal uniquement pour vérifier l'affichage ; la valeur réelle vient toujours de l'APK.
+- Dépôt public conservé volontairement pour les builds gratuits, selon décision du propriétaire.

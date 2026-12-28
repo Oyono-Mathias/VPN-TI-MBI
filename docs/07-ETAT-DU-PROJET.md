@@ -1055,3 +1055,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - L'écran Compte et Réglages lisent désormais versionName depuis PackageManager Android via le canal natif, et non une constante Flutter.
 - Le test Flutter vérifie l'affichage de 0.9.18+28 ; le workflow compare versionName et versionCode du APK à pubspec et bloque toute version codée en dur dans l'écran.
 - Le build correctif doit encore réussir avant livraison. L'artefact 138 ne doit plus être utilisé comme référence d'affichage.
+
+
+## Décision propriétaire — dépôt public et version automatique — 28/12/2026
+
+- Le dépôt GitHub reste public volontairement pour permettre les builds gratuits GitHub Actions. Décision confirmée par le propriétaire ; ne pas reproposer de le rendre privé.
+- `pubspec.yaml` contient uniquement la version de base `0.9.18`.
+- Pour chaque exécution GitHub Actions, la version affichée est `0.9.18+N`, N étant le numéro réel du build.
+- Le versionCode Android est `4000 + N`. Le workflow bloque tout code inférieur ou égal à 4027.
+- L'écran Compte/Réglages lit la version réelle depuis Android PackageManager ; aucune version de production n'est écrite en dur dans Flutter.
