@@ -948,3 +948,17 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - Xray/libXray est conservé et doit toujours être présent dans `lib/arm64-v8a/libgojni.so`.
 - Seuil obligatoire : 50 000 000 octets. Dépassement = échec du workflow et aucun APK livré.
 - Les empreintes de signature doivent correspondre au certificat permanent déjà enregistré. Ne jamais installer un build non vérifié.
+
+
+## Préparation VPS — tests gratuits en simulation
+
+- [x] Contrôle de syntaxe Bash des scripts ops/vps.
+- [x] Contrôle de présence des fichiers nécessaires.
+- [x] Contrôle statique de l'absence de marqueurs de clés privées dans le dépôt.
+- [ ] Installation réelle sur Ubuntu 24.04 après location du VPS.
+- [ ] Test du démarrage/redémarrage systemd du backend et de Xray sur le serveur.
+- [ ] Test réel de la connexion Firebase Admin avec secret local au serveur.
+- [ ] Test des statistiques Xray, débits Firestore transactionnels et coupure quota/expiration.
+- [ ] Test signature du profil serveur et vérification Android.
+- [ ] Test de sauvegarde chiffrée et restauration complète.
+- [ ] Test alertes de panne sur Telegram configuré directement sur le serveur.

@@ -1,0 +1,7 @@
+[Unit]
+Description=Contrôle des services VPN TI MBI
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/vpn-ti-mbi/alerts.env
+ExecStart=/opt/vpn-ti-mbi/ops/vps/check-services.sh

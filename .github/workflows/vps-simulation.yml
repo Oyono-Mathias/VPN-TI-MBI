@@ -1,0 +1,20 @@
+name: Vérifier le paquet VPS sans serveur
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/vps/**'
+      - '.github/workflows/vps-simulation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les scripts et les fichiers de préparation
+        run: bash ops/vps/tests/check-package.sh

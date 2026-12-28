@@ -1,0 +1,29 @@
+# Préparation gratuite du VPS — VPN TI MBI
+
+Mise à jour : 28 décembre 2026.
+
+## Objectif
+Préparer les fichiers avant la location du VPS. Aucun serveur n'est acheté, aucune clé réelle n'est créée depuis GitHub, aucun Go commercial n'est attribué.
+
+## Fichiers
+Le dossier `ops/vps/` contient les scripts de sécurisation Ubuntu, de mise en place du backend, de génération de clés REALITY sur le serveur, de surveillance et les unités systemd. Le guide pas à pas est dans `ops/vps/README.md`.
+
+## État exact
+- [x] Script de base Ubuntu : mises à jour, UFW, Fail2ban, utilisateur de service limité, SSH par clé.
+- [x] Préparation systemd du backend existant, démarrage automatique et redémarrage après panne.
+- [x] Liaison Firebase Admin prévue par fichier de compte de service déposé directement sur le VPS, jamais dans Git.
+- [x] Génération REALITY sur le VPS avec contrôle de la configuration avant redémarrage.
+- [x] Statistiques Xray activées dans la configuration générée.
+- [x] Surveillance des services et tentative de redémarrage ; alerte Telegram facultative via secrets locaux au serveur.
+- [x] Simulation statique CI : syntaxe Bash, fichiers requis, absence de marqueurs de clé privée.
+- [ ] Téléchargement et vérification automatique du binaire Xray.
+- [ ] Collecte réelle des compteurs Xray par utilisateur et transaction de débit des octets Firestore.
+- [ ] Coupure effective du client à quota nul, expiration ou blocage.
+- [ ] Provisionnement des clients commerciaux à partir du registre Firestore.
+- [ ] Signature Ed25519 des profils et vérification de signature dans Android.
+- [ ] Envoi du profil signé à l'application.
+- [ ] Sauvegardes automatiques chiffrées et restauration testée.
+- [ ] Tests de panne sur vrai VPS et vérification réseau depuis un téléphone.
+
+## Limites de la simulation
+Les tests CI ne démarrent pas Ubuntu réel, ne contactent pas Xray ni Firebase et ne valident pas les performances réseau. Ils vérifient seulement la cohérence et la syntaxe des fichiers préparés. Le VPN ne doit pas être vendu ni présenté comme fonctionnel.

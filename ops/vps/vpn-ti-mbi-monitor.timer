@@ -1,0 +1,10 @@
+[Unit]
+Description=Surveillance VPN TI MBI chaque minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+Unit=vpn-ti-mbi-monitor.service
+
+[Install]
+WantedBy=timers.target

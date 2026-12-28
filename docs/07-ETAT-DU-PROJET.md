@@ -1025,3 +1025,12 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Optimisation supplémentaire préparée : obfuscation Flutter et séparation des symboles de débogage avec conservation des symboles dans un artefact distinct. Aucun moteur Xray ni bibliothèque native nécessaire n'est retiré.
 - Nouvelle limite CI stricte : 50 000 000 octets. Un build dépassant cette limite échoue et ne publie pas l'APK.
 - Version applicative inchangée : aucune nouvelle version n'est déclarée tant que le build optimisé, les tests, la signature et les empreintes ne sont pas vérifiés.
+
+
+## Préparation VPS gratuite — 28 décembre 2026
+
+- Test physique confirmé par le propriétaire sur 0.9.17+27 : état « Non connecté » affiché correctement, HWID inchangé.
+- Paquet de préparation ajouté dans `ops/vps/` et guide `docs/18-PREPARATION-VPS.md`.
+- Préparés : durcissement Ubuntu, pare-feu, mises à jour, utilisateur système limité, service backend systemd, liaison Firebase par fichier secret uniquement sur le serveur, génération REALITY sur le VPS, statistiques Xray et surveillance basique.
+- Pas de VPS acheté, pas de secret commité, pas de Go réel.
+- Non terminés : collecte et débit des octets Firestore, coupure automatique à quota zéro/expiration, provisionnement multi-clients, signature et validation Android des profils, sauvegardes/restauration. Le paquet est une base de préparation et ne constitue pas encore un VPN commercial opérationnel.
