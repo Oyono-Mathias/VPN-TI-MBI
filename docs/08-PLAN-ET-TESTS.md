@@ -1000,3 +1000,9 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - Build 143 : analyse Dart et tests Flutter réussis ; APK compilé mais contrôle refusé car le fichier universel contenait trois architectures.
 - Cause : `--target-platform android-arm64` seul n'a pas séparé les bibliothèques natives.
 - Correction : utiliser `--split-per-abi`, sélectionner uniquement `app-arm64-v8a-release.apk`, puis le copier sous le nom contrôlé `app-release.apk`. Les contrôles stricts restent actifs.
+
+
+## Correction build 144 — versionCode et architecture arm64
+
+- Build 144 : `flutter analyze` et les tests Flutter réussissent. APK arm64 uniquement généré, mais le contrôle a détecté versionCode 6144 au lieu de 4144 : `--split-per-abi` ajoute un décalage ABI.
+- Correction : abandonner `--split-per-abi`, imposer `ndk.abiFilters` à `arm64-v8a` dans `defaultConfig`, et produire un APK unique. Le contrôle exige toujours versionCode = 4000 + numéro de build et une seule architecture arm64.

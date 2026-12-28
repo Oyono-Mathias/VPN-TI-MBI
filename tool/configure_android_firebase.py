@@ -221,12 +221,16 @@ def main() -> None:
         content = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 24", content)
         content = re.sub(r"versionCode\s*=\s*flutter\.versionCode", "versionCode = flutter.versionCode", content)
         content = re.sub(r"versionName\s*=\s*flutter\.versionName", "versionName = flutter.versionName", content)
-        # Flutter --split-per-abi configure déjà les filtres ABI Gradle.
-        # NDK abiFilters en même temps que splits.abi.filters provoque un conflit Gradle.
+        # Un seul APK arm64, sans split ABI qui modifie le versionCode.
         ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
         content = ndk_block.sub("", content, count=1)
-        if "abiFilters" in content:
-            raise RuntimeError("Un abiFilters NDK inattendu subsiste avec --split-per-abi.")
+        default_block = re.search(r"(?ms)^\s*defaultConfig\s*\{.*?^\s*\}", content)
+        if not default_block:
+            raise RuntimeError("Bloc defaultConfig introuvable pour limiter Android à arm64.")
+        block = default_block.group(0)
+        if "abiFilters" not in block:
+            block = block[:-1] + '    ndk {\n        abiFilters += setOf("arm64-v8a")\n    }\n}'
+            content = content[:default_block.start()] + block + content[default_block.end():]
         app_kts.write_text(content, encoding="utf-8")
         configure_release_signing(app_kts, kotlin_dsl=True)
     elif app_groovy.exists():
@@ -235,12 +239,16 @@ def main() -> None:
         content = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 24", content)
         content = re.sub(r"versionCode\s+flutter\.versionCode", "versionCode flutter.versionCode", content)
         content = re.sub(r"versionName\s+flutter\.versionName", "versionName flutter.versionName", content)
-        # Flutter --split-per-abi configure déjà les filtres ABI Gradle.
-        # NDK abiFilters en même temps que splits.abi.filters provoque un conflit Gradle.
+        # Un seul APK arm64, sans split ABI qui modifie le versionCode.
         ndk_block = re.compile(r"(?ms)^\s*ndk\s*\{.*?^\s*\}")
         content = ndk_block.sub("", content, count=1)
-        if "abiFilters" in content:
-            raise RuntimeError("Un abiFilters NDK inattendu subsiste avec --split-per-abi.")
+        default_block = re.search(r"(?ms)^\s*defaultConfig\s*\{.*?^\s*\}", content)
+        if not default_block:
+            raise RuntimeError("Bloc defaultConfig introuvable pour limiter Android à arm64.")
+        block = default_block.group(0)
+        if "abiFilters" not in block:
+            block = block[:-1] + '    ndk {\n        abiFilters "arm64-v8a"\n    }\n}'
+            content = content[:default_block.start()] + block + content[default_block.end():]
         app_groovy.write_text(content, encoding="utf-8")
         configure_release_signing(app_groovy, kotlin_dsl=False)
     else:
