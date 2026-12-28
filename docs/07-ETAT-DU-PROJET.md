@@ -1034,3 +1034,5 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Préparés : durcissement Ubuntu, pare-feu, mises à jour, utilisateur système limité, service backend systemd, liaison Firebase par fichier secret uniquement sur le serveur, génération REALITY sur le VPS, statistiques Xray et surveillance basique.
 - Pas de VPS acheté, pas de secret commité, pas de Go réel.
 - Non terminés : collecte et débit des octets Firestore, coupure automatique à quota zéro/expiration, provisionnement multi-clients, signature et validation Android des profils, sauvegardes/restauration. Le paquet est une base de préparation et ne constitue pas encore un VPN commercial opérationnel.
+
+- Première simulation VPS : échec du test statique auto-détectant son propre marqueur de clé privée ; aucun secret réel détecté. Correction du test et du port API Xray, nouveau contrôle en attente.

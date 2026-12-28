@@ -17,7 +17,7 @@ for name in required:
 for p in (root/"ops/vps").rglob("*"):
  if p.is_file() and p.suffix not in {".md",".service",".timer"}:
   data=p.read_bytes()
-  assert b"BEGIN PRIVATE KEY" not in data, f"Clé privée trouvée dans {p}"
+  assert (b"BEGIN " + b"PRIVATE KEY") not in data, f"Clé privée trouvée dans {p}"
   assert b"AIza" not in data, f"Clé API potentielle trouvée dans {p}"
 print("Simulation statique VPS : fichiers présents, scripts Bash valides, aucun marqueur de clé privée.")
 PY

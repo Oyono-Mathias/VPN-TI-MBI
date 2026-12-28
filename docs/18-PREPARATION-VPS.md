@@ -27,3 +27,11 @@ Le dossier `ops/vps/` contient les scripts de sécurisation Ubuntu, de mise en p
 
 ## Limites de la simulation
 Les tests CI ne démarrent pas Ubuntu réel, ne contactent pas Xray ni Firebase et ne valident pas les performances réseau. Ils vérifient seulement la cohérence et la syntaxe des fichiers préparés. Le VPN ne doit pas être vendu ni présenté comme fonctionnel.
+
+
+## Correction après première simulation
+
+- Run de simulation n° 1 : échec du contrôle statique, car le script de test contenait lui-même le texte utilisé pour repérer une clé privée. Aucun secret réel n'était présent.
+- Correction : le marqueur de détection est maintenant construit en deux morceaux dans le test, afin que le test ne se détecte pas lui-même.
+- Correction complémentaire : port local 10085 explicitement défini pour l'API Stats/Handler de Xray ; l'unité de surveillance lance le script avec Bash.
+- Le nouveau run doit confirmer la simulation corrigée.
