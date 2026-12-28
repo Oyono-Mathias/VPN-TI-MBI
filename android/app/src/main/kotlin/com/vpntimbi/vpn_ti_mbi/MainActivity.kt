@@ -27,6 +27,12 @@ class MainActivity : FlutterActivity() {
                     } catch (error: Exception) {
                         result.error("HWID_UNAVAILABLE", "Impossible de lire l'identifiant Android de cet appareil.", null)
                     }
+                    "getAppVersion" -> try {
+                        val info = packageManager.getPackageInfo(packageName, 0)
+                        result.success(info.versionName ?: "Version inconnue")
+                    } catch (error: Exception) {
+                        result.error("APP_VERSION_UNAVAILABLE", "Impossible de lire la version installée.", null)
+                    }
                     else -> result.notImplemented()
                 }
             }

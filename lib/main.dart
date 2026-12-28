@@ -16,7 +16,6 @@ const _green = Color(0xFF00D68F);
 const _orange = Color(0xFFFFB547);
 const _purple = Color(0xFF6C5CE7);
 const _red = Color(0xFFFF5B68);
-const _appVersion = '0.9.17+27';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -818,6 +817,8 @@ class UserHome extends StatefulWidget {
 }
 
 class _UserHomeState extends State<UserHome> {
+  static const MethodChannel _identityChannel = MethodChannel('vpn_ti_mbi/device_identity');
+  String _installedAppVersion = 'Lecture…';
   int _tab = 0;
   VpnConnectionStatus _vpnStatus = const VpnConnectionStatus.disconnected();
   double _dragOffset = 0;
@@ -826,7 +827,20 @@ class _UserHomeState extends State<UserHome> {
   @override
   void initState() {
     super.initState();
+    _loadInstalledAppVersion();
     VpnService.instance.getStatus().then((status) { if (mounted) setState(() => _vpnStatus = status); });
+  }
+
+  Future<void> _loadInstalledAppVersion() async {
+    try {
+      final version = await _identityChannel.invokeMethod<String>('getAppVersion');
+      if (mounted) setState(() => _installedAppVersion =
+          version == null || version.isEmpty ? 'Indisponible' : version);
+    } on PlatformException {
+      if (mounted) setState(() => _installedAppVersion = 'Indisponible');
+    } on MissingPluginException {
+      if (mounted) setState(() => _installedAppVersion = 'Indisponible');
+    }
   }
 
   Future<void> _toggleVpn() async {
@@ -1070,7 +1084,7 @@ Widget _page(List<Widget> children) => ListView(
         _metricCard('Code promo saisi', widget.promo.isEmpty ? 'Aucun' : widget.promo,
             Icons.card_giftcard_outlined),
         const SizedBox(height: 12),
-        _metricCard('Version application', _appVersion, Icons.info_outline_rounded),
+        _metricCard('Version application', _installedAppVersion, Icons.info_outline_rounded),
         const SizedBox(height: 12),
         _card(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Text('Besoin d’aide ou de Go ?', style: TextStyle(fontWeight: FontWeight.w900)),
@@ -1113,7 +1127,7 @@ Widget _page(List<Widget> children) => ListView(
               Text('VPN TI MBI',
                   style: TextStyle(fontWeight: FontWeight.w900)),
               SizedBox(height: 6),
-              Text('Version $_appVersion • Phase 1',
+              Text('Version $_installedAppVersion • Phase 1',
                   style: TextStyle(color: _muted, fontSize: 11)),
               SizedBox(height: 10),
             ],
