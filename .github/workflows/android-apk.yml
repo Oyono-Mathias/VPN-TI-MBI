@@ -249,7 +249,7 @@ jobs:
               sys.exit(result.returncode)
           from pathlib import Path
           pubspec = Path("pubspec.yaml").read_text(encoding="utf-8")
-          match = re.search(r"(?m)^version:\\s*([0-9]+\\.[0-9]+\\.[0-9]+)\\+([0-9]+)\\s*$", pubspec)
+          match = re.search(r"(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\s*$", pubspec)
           if not match:
               print("::error::Version unique absente ou invalide dans pubspec.yaml.")
               sys.exit(1)
@@ -262,7 +262,7 @@ jobs:
           }
           dart = Path("lib/main.dart").read_text(encoding="utf-8")
           kotlin = Path("tool/configure_android_firebase.py").read_text(encoding="utf-8")
-          if re.search(r"0\\.9\\.\\d+\\+\\d+", dart) or "_appVersion =" in dart:
+          if re.search(r"0\.9\.\d+\+\d+", dart) or "_appVersion =" in dart:
               print("::error::Une version est encore écrite en dur dans l'écran Flutter.")
               sys.exit(1)
           if '"getAppVersion"' not in kotlin:
