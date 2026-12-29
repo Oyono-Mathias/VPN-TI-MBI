@@ -196,3 +196,10 @@ test('19 agent : comptes bloqués, expirés ou à zéro à retirer de Xray', asy
   assert.deepEqual(result.revoked.map(item => item.email).sort(),
     ['blocked-xray', 'expired-xray', 'zero-xray']);
 });
+
+
+test('20 agent : un client non provisionné ne déclenche aucune révocation', async () => {
+  await reset();
+  const result = await getRevokedVpnClients({ db, now });
+  assert.deepEqual(result, { revoked: [] });
+});
