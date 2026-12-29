@@ -12,7 +12,8 @@ Future<(String, Map<String, dynamic>)> makeSigned({int issuedAt = now, int expir
   final pair = await algorithm.newKeyPair();
   final publicKey = await pair.extractPublicKey();
   const prefix = <int>[0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00];
-  final pem = '-----BEGIN PUBLIC KEY-----\n\${base64.encode([...prefix, ...publicKey.bytes])}\n-----END PUBLIC KEY-----';
+  final encodedKey = base64.encode([...prefix, ...publicKey.bytes]);
+  final pem = '-----BEGIN PUBLIC KEY-----\n' + encodedKey + '\n-----END PUBLIC KEY-----';
   final payload = <String, dynamic>{
     'schemaVersion': 1, 'userUid': uid, 'hwid': hwid,
     'issuedAtMs': issuedAt, 'expiresAtMs': expiresAt,
