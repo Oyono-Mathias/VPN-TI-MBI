@@ -1148,3 +1148,14 @@ Le fichier APK n'est pas présent dans l'espace de travail de cette session ; l'
 - Aucun VPS acheté, Firebase Blaze non activé, aucun jeton ni aucune clé privée dans GitHub.
 - Aucun tunnel réel, aucun vrai quota débité, aucune coupure réseau réelle et aucun état Protégé.
 - Le build 151 n'a pas encore été installé physiquement sur le téléphone ; le dernier test physique confirmé reste le build 146.
+
+
+## Confirmation physique du build 151 — 29/12/2026
+
+Le propriétaire a installé et testé le build 151 sur son téléphone Android.
+
+- Version affichée : \`0.9.18+151\`.
+- HWID : inchangé après installation.
+- État après ouverture : « Non connecté ».
+- Résultat : test physique réussi.
+- Ce test confirme l'installation et la conservation de l'identité ; il ne valide pas encore un tunnel VPN réel.

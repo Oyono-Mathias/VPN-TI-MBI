@@ -1063,3 +1063,12 @@ Le code actuel couvre la signature côté backend et l'enregistrement transactio
 | Agent Xray en simulation | 6 | 0 |
 
 Tests de signature Android inclus : profil valide accepté ; profil modifié, expiré, mauvaise clé, mauvais identifiant de clé, mauvais UID/HWID et clé publique absente refusés.
+
+
+## Test physique du build 151 — 29/12/2026
+
+- [x] Installer le build 151 sans désinstaller l'application précédente.
+- [x] Vérifier la version affichée : \`0.9.18+151\`.
+- [x] Vérifier que le HWID reste inchangé.
+- [x] Vérifier l'état « Non connecté » en l'absence de tunnel réel.
+- [x] Confirmer le résultat avec le propriétaire : RÉUSSI.
