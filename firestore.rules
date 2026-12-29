@@ -5,21 +5,60 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Le client ne peut lire que son propre document, identifié par UID Firebase.
+    // Le rôle Admin est une revendication Firebase personnalisée.
+    // Elle doit être attribuée uniquement par un serveur de confiance
+    // avec Firebase Admin SDK, jamais par l'application mobile.
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    // Une seule publication active désigne la version complète à utiliser.
+    // Les documents des versions brouillon ou anciennes restent invisibles
+    // aux utilisateurs ordinaires, même s'ils sont visibles dans leur collection.
+    function isPublishedVersion(version) {
+      return exists(/databases/$(database)/documents/config_publications/current)
+        && get(/databases/$(database)/documents/config_publications/current).data.statut == 'publiee'
+        && get(/databases/$(database)/documents/config_publications/current).data.version == version;
+    }
+
+    // L'utilisateur lit uniquement les documents visibles de la version publiée.
+    // Le champ actif n'est volontairement PAS un filtre de lecture :
+    // un élément inactif doit rester visible mais être grisé dans l'application.
+    match /modes_connexion/{modeId} {
+      allow get, list: if signedIn()
+        && resource.data.visible == true
+        && isPublishedVersion(resource.data.config_version);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /serveurs_vpn/{serverId} {
+      allow get, list: if signedIn()
+        && resource.data.visible == true
+        && isPublishedVersion(resource.data.config_version);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Le téléphone peut lire uniquement le pointeur de publication publié.
+    // Les publications brouillon restent réservées à l'Admin.
+    match /config_publications/{publicationId} {
+      allow get: if signedIn()
+        && publicationId == 'current'
+        && resource.data.statut == 'publiee';
+      allow list: if false;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Les données personnelles restent lisibles uniquement par leur propriétaire.
     match /users/{userId} {
       allow get, list: if signedIn() && request.auth.uid == userId;
-      // Toutes les écritures client sont interdites, y compris quota, statut et revendeur.
       allow create, update, delete: if false;
 
-      // Aucune sous-collection n'est accessible tant que les droits précis
-      // n'ont pas été ajoutés et testés avec le backend.
       match /{nested=**} {
         allow read, write: if false;
       }
     }
 
-    // Codes, revendeurs, admins, recharges, historique et serveurs :
-    // accès fermé par défaut. Le backend de confiance sera ajouté ensuite.
+    // Tout le reste est fermé par défaut.
     match /{document=**} {
       allow read, write: if false;
     }
