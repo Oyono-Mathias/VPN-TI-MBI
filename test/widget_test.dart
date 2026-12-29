@@ -179,7 +179,7 @@ void main() {
       expect(find.text(app), findsOneWidget);
     }
     expect(find.text('Glisser pour se connecter  »'), findsOneWidget);
-    expect(find.text('En attente d’activation par ton revendeur'), findsNothing);
+    expect(find.text('Configuration sécurisée indisponible. Connexion refusée.'), findsNothing);
     expect(find.textContaining('Firebase'), findsNothing);
     expect(find.textContaining('backend'), findsNothing);
     expect(find.textContaining('quota'), findsNothing);
@@ -212,14 +212,14 @@ void main() {
     expect(find.textContaining('Version 0.9.18+9999'), findsOneWidget);
   });
 
-  testWidgets('glisser sans activation garde Non connecté et jamais Erreur (Android vers Flutter)', (tester) async {
+  testWidgets('glisser sans profil signé refuse la connexion et garde Non connecté', (tester) async {
     const channel = MethodChannel('vpn_ti_mbi/vpn');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
       if (call.method == 'getVpnStatus' || call.method == 'connectVpn') {
         return <String, String>{
           'state': 'disconnected',
-          'message': 'En attente d’activation par ton revendeur',
+          'message': 'Configuration sécurisée indisponible. Connexion refusée.',
         };
       }
       return <String, String>{'state': 'disconnected', 'message': ''};
@@ -233,7 +233,7 @@ void main() {
 
     expect(find.text('Non connecté'), findsOneWidget);
     expect(find.text('Erreur'), findsNothing);
-    expect(find.text('En attente d’activation par ton revendeur'), findsOneWidget);
+    expect(find.text('Configuration sécurisée indisponible. Connexion refusée.'), findsOneWidget);
     expect(find.text('Protégé'), findsNothing);
   });
 
