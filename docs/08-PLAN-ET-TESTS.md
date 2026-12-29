@@ -1017,3 +1017,21 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - Suppression de `ndk.abiFilters` du script de configuration : ce filtre ne garantissait pas l'exclusion des bibliothèques précompilées et provoquait un conflit avec le mode split.
 - Les contrôles versionCode > 4027, versionName, architecture unique, taille <= 50 000 000 octets, Xray, zipalign et certificat permanent restent obligatoires.
 - Aucune livraison avant un build vert et vérification complète de l'APK arm64.
+
+
+## Plan de test ajouté — signature et comptage
+
+- [ ] Signature Ed25519 : profil intact accepté par la vérification.
+- [ ] Signature Ed25519 : toute modification du profil est refusée.
+- [ ] Profil expiré ou dates incohérentes : refusé.
+- [ ] Configuration indisponible, compte sans quota, expiré ou non activé : aucune configuration délivrée.
+- [ ] Compteurs cumulés : seule la différence entre deux lectures est débitée.
+- [ ] Même identifiant d'événement envoyé deux fois : un seul débit.
+- [ ] Compteur qui recule dans la même session : refus et alerte, pas de calcul négatif.
+- [ ] Nouvelle session Xray : compteur de session repart de zéro sans effacer le cumul User.
+- [ ] Quota atteint : solde jamais négatif et `vpn_access.allowed=false`.
+- [ ] Expiration atteinte : `vpn_access.allowed=false`, même sans nouveau trafic.
+- [ ] Consommation répartie sur les recharges actives anciennes en premier ; annulation 24 h ne restitue jamais la part consommée.
+- [ ] Vérifier ensuite sur VPS que l'agent lit les compteurs Xray authentiques et applique réellement la coupure.
+
+Le code actuel couvre la signature côté backend et l'enregistrement transactionnel des instantanés reçus. La vérification Android, le lecteur de statistiques Xray et la coupure effective par l'agent serveur restent des étapes obligatoires avant production.

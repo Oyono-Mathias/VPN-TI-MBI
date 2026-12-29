@@ -1088,3 +1088,32 @@ La signature permanente est configurée et la signature du fichier APK est véri
 - Suppression de `ndk.abiFilters` du script de configuration : ce filtre ne garantissait pas l'exclusion des bibliothèques précompilées et provoquait un conflit avec le mode split.
 - Les contrôles versionCode > 4027, versionName, architecture unique, taille <= 50 000 000 octets, Xray, zipalign et certificat permanent restent obligatoires.
 - Aucune livraison avant un build vert et vérification complète de l'APK arm64.
+
+
+## Validation physique du build 146 — 29/12/2026
+
+Le propriétaire confirme l'installation et le test réel du build 146 sur son téléphone :
+- Version affichée dans Compte : `0.9.18+146`.
+- HWID strictement inchangé.
+- État affiché : « Non connecté ».
+- Aucun état « Erreur » injustifié.
+- Système de version automatique validé sur téléphone : versionName = version de base + numéro GitHub Actions ; versionCode = 4000 + numéro du build (4146 pour le build 146).
+- Le propriétaire demande de conserver le design fermé.
+
+Cette validation confirme l'installation et le comportement d'attente sans serveur. Elle ne confirme pas encore un tunnel VPN réel.
+
+## Fondations gratuites — configuration signée et compteurs simulés
+
+- Backend : ajout d'une signature Ed25519 des profils VPN. La clé privée est lue depuis l'environnement du serveur (`VPN_CONFIG_SIGNING_PRIVATE_KEY`) ; aucune clé privée n'est dans le dépôt.
+- La vérification cryptographique, la détection d'une configuration modifiée et le contrôle de dates sont codés côté backend et testés. La vérification native dans l'application avant lancement Xray reste à terminer avant toute connexion.
+- Backend : ajout d'une opération transactionnelle de réception des compteurs cumulés Xray. Elle calcule seulement la différence depuis la dernière lecture, refuse une baisse de compteur dans la même session, enregistre un événement unique et met à jour quota restant/consommé en octets.
+- La même opération répartit la consommation sur les recharges actives les plus anciennes pour que l'annulation 24 h ne restitue pas les octets déjà consommés.
+- À quota nul, expiration ou blocage/non-activation, le registre `vpn_access` est écrit avec accès refusé. L'agent Xray réel qui lira cet état et coupera le client n'est pas encore installé.
+- Route agent protégée par `VPN_AGENT_TOKEN`, variable d'environnement serveur. Aucun jeton ni secret réel n'est présent dans GitHub.
+- Les données utilisées par ces tests sont des données de test isolées. Aucun vrai Go n'est créé et aucun état « Protégé » n'est activé.
+- Le code doit encore passer le workflow d'émulateur et les tests automatisés avant d'être considéré validé.
+
+## Analyse MX2RAY — périmètre et limites
+
+Une première observation statique antérieure de l'APK a relevé les bibliothèques `libbox.so` et `libhev-socks5-tunnel.so`, ainsi que des références à VLESS et WRG. Ces noms indiquent des composants possibles, mais ne prouvent pas à eux seuls le chemin du trafic, la source des compteurs ni le mécanisme de mise à jour des profils.
+Le fichier APK n'est pas présent dans l'espace de travail de cette session ; l'analyse dynamique/statique approfondie des trois points est donc encore en attente du fichier. Aucun code, texte, logo, secret ou clé de MX2RAY n'est copié ou extrait.

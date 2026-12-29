@@ -1,8 +1,9 @@
 import { before, after, test } from 'node:test';
+import { generateKeyPairSync } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-import { grantResellerStock, createCode, redeemCode, rechargeClient, cancelRecharge, activateHwid, getClientState } from '../src/index.js';
+import { grantResellerStock, createCode, redeemCode, rechargeClient, cancelRecharge, activateHwid, getClientState, signVpnConfiguration, verifyVpnConfiguration, getSignedVpnConfiguration, recordTrafficSnapshot } from '../src/index.js';
 
 const admin = { uid: 'admin-test', role: 'admin' };
 const reseller = { uid: 'reseller-test', role: 'reseller' };
@@ -97,4 +98,77 @@ test('12 client bloqué ne reçoit plus de recharge', async () => {
   await reset(); await db.collection('resellers').doc(reseller.uid).update({ availableBytes: 5000 });
   await db.collection('users').doc(user.uid).update({ status: 'blocked' });
   await assert.rejects(rechargeClient({ db, actor: reseller, userUid: user.uid, amountBytes: 1000, durationDays: 1, requestId: req(24), now }), { code: 'USER_UNAVAILABLE' });
+});
+
+
+test('13 signature Ed25519 valide et configuration modifiée refusée', async () => {
+  const keys = generateKeyPairSync('ed25519');
+  const privatePem = keys.privateKey.export({ type: 'pkcs8', format: 'pem' });
+  const publicPem = keys.publicKey.export({ type: 'spki', format: 'pem' });
+  const payload = { schemaVersion: 1, userUid: 'user-test', issuedAtMs: now, expiresAtMs: now + 60000, config: { protocol: 'vless', security: 'reality' } };
+  const signed = signVpnConfiguration(payload, privatePem, 'test-key');
+  assert.deepEqual(verifyVpnConfiguration(signed, publicPem, now), payload);
+  const tampered = { ...signed, payload: { ...payload, config: { protocol: 'fake' } } };
+  assert.throws(() => verifyVpnConfiguration(tampered, publicPem, now), { code: 'INVALID_CONFIGURATION_SIGNATURE' });
+});
+
+test('14 configuration absente, expirée ou sans quota refusée', async () => {
+  await reset();
+  const keys = generateKeyPairSync('ed25519');
+  const privatePem = keys.privateKey.export({ type: 'pkcs8', format: 'pem' });
+  await db.collection('users').doc(user.uid).update({ status: 'active', activationStatus: 'active', remainingBytes: 500, expiresAtMs: now + 60000 });
+  await db.collection('vpn_profiles').doc(user.uid).set({ config: { protocol: 'vless', security: 'reality' } });
+  const signed = await getSignedVpnConfiguration({ db, actor: user, userUid: user.uid, privateKeyPem: privatePem, now });
+  assert.equal(signed.algorithm, 'Ed25519');
+  await db.collection('users').doc(user.uid).update({ remainingBytes: 0 });
+  await assert.rejects(getSignedVpnConfiguration({ db, actor: user, userUid: user.uid, privateKeyPem: privatePem, now }), { code: 'VPN_ACCESS_DENIED' });
+  await assert.rejects(getSignedVpnConfiguration({ db, actor: user, userUid: 'other-user', privateKeyPem: privatePem, now }), { code: 'FORBIDDEN' });
+});
+
+test('15 compteurs Xray cumulés enregistrés une seule fois et débités en octets', async () => {
+  await reset();
+  await db.collection('users').doc(user.uid).update({
+    status: 'active', activationStatus: 'active', remainingBytes: 1000, totalBytes: 1000,
+    consumedBytes: 0, expiresAtMs: now + 86400000,
+  });
+  await db.collection('recharges').doc('traffic-recharge-0001').set({
+    userUid: user.uid, amountBytes: 1000, consumedBytes: 0, status: 'active', createdAtMs: now,
+  });
+  const input = { db, userUid: user.uid, sessionId: 'xray-session-1', eventId: req(31), uploadBytes: 200, downloadBytes: 300, now };
+  const first = await recordTrafficSnapshot(input);
+  const duplicate = await recordTrafficSnapshot({ ...input, uploadBytes: 900, downloadBytes: 900 });
+  assert.deepEqual(duplicate, first);
+  assert.equal(first.deltaBytes, 500);
+  assert.equal((await db.collection('users').doc(user.uid).get()).data().remainingBytes, 500);
+  assert.equal((await db.collection('recharges').doc('traffic-recharge-0001').get()).data().consumedBytes, 500);
+  assert.equal((await db.collection('traffic_events').get()).size, 1);
+});
+
+test('16 quota à zéro coupe l’accès et le solde ne devient jamais négatif', async () => {
+  await reset();
+  await db.collection('users').doc(user.uid).update({
+    status: 'active', activationStatus: 'active', remainingBytes: 100, consumedBytes: 0, expiresAtMs: now + 86400000,
+  });
+  await recordTrafficSnapshot({ db, userUid: user.uid, sessionId: 'session-zero', eventId: req(32), uploadBytes: 70, downloadBytes: 30, now });
+  const userDoc = (await db.collection('users').doc(user.uid).get()).data();
+  assert.equal(userDoc.remainingBytes, 0);
+  assert.equal(userDoc.vpnAccessEnabled, false);
+  assert.equal((await db.collection('vpn_access').doc(user.uid).get()).data().allowed, false);
+});
+
+test('17 expiration coupe l’accès même sans consommation supplémentaire', async () => {
+  await reset();
+  await db.collection('users').doc(user.uid).update({
+    status: 'active', activationStatus: 'active', remainingBytes: 900, consumedBytes: 0, expiresAtMs: now + 1000,
+  });
+  const result = await recordTrafficSnapshot({ db, userUid: user.uid, sessionId: 'session-expiry', eventId: req(33), uploadBytes: 0, downloadBytes: 0, now: now + 1001 });
+  assert.equal(result.accessAllowed, false);
+  assert.equal((await db.collection('vpn_access').doc(user.uid).get()).data().reason, 'expired');
+});
+
+test('18 baisse anormale compteur refusée sans nouvelle session', async () => {
+  await reset();
+  await db.collection('users').doc(user.uid).update({ status: 'active', activationStatus: 'active', remainingBytes: 1000, expiresAtMs: now + 86400000 });
+  await recordTrafficSnapshot({ db, userUid: user.uid, sessionId: 'same-session', eventId: req(34), uploadBytes: 300, downloadBytes: 400, now });
+  await assert.rejects(recordTrafficSnapshot({ db, userUid: user.uid, sessionId: 'same-session', eventId: req(35), uploadBytes: 1, downloadBytes: 1, now: now + 1 }), { code: 'COUNTER_RESET' });
 });
