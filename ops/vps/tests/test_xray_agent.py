@@ -65,7 +65,7 @@ class XrayAgentTests(unittest.TestCase):
                               state_file=str(Path(directory) / "state.json"),
                               runner=runner, opener=opener)
             result = agent.run_once()
-            self.assertIn("uid-expired", result["clientsRevoked"])
+            self.assertIn("uid-expired", result["revokedClients"])
             self.assertTrue(any(call.args[0][-1] == "uid-expired" for call in runner.call_args_list))
 
     def test_compteur_negatif_refuse(self):
