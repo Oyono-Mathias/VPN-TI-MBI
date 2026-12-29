@@ -21,6 +21,6 @@ void main() {
   test('sans profil signé, la connexion reste Non connecté', () async {
     final status = await VpnService.instance.connect();
     expect(status.state, VpnConnectionState.disconnected);
-    expect(status.message, contains('Connexion refusée'));
+    expect(status.message, 'En attente d’activation par ton revendeur');
   });
 }
