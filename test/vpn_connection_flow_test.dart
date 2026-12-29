@@ -8,9 +8,12 @@ class FakeBackend extends VpnBackendClient {
   final Map<String, dynamic> state;
   final Map<String, dynamic> configuration;
   final bool failState;
+  bool missingUser = false;
+  void setMissingUser() => missingUser = true;
   @override
   Future<Map<String, dynamic>> getClientState(String uid) async {
     if (failState) throw const VpnBackendException('offline');
+    if (missingUser) throw const VpnBackendException('absent', code: 'USER_NOT_FOUND');
     return state;
   }
   @override
@@ -20,6 +23,13 @@ class FakeBackend extends VpnBackendClient {
 void main() {
   test('compte non activé ou quota nul garde le message revendeur', () async {
     final backend = FakeBackend(state: {'status': 'pending', 'activationStatus': 'pending', 'remainingBytes': 0});
+    final status = await VpnService.instance.connectFromBackend(uid: 'user-test', hwid: 'TI-AAAA-BBBB-CCCC-DDDD', backend: backend);
+    expect(status.state, VpnConnectionState.disconnected);
+    expect(status.message, 'En attente d’activation par ton revendeur');
+  });
+
+  test('utilisateur absent du registre reste en attente du revendeur', () async {
+    final backend = FakeBackend()..setMissingUser();
     final status = await VpnService.instance.connectFromBackend(uid: 'user-test', hwid: 'TI-AAAA-BBBB-CCCC-DDDD', backend: backend);
     expect(status.state, VpnConnectionState.disconnected);
     expect(status.message, 'En attente d’activation par ton revendeur');
