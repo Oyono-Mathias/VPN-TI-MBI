@@ -136,6 +136,7 @@ class _VpnTiMbiAppState extends State<VpnTiMbiApp> {
               firebaseConnected: _firebaseConnected,
               firebasePending: _firebasePending,
               onRetryFirebase: _startFirebaseCheck,
+              connectionHandler: widget.connectionHandler,
             );
           },
         ),
@@ -202,12 +203,14 @@ class _UserGate extends StatefulWidget {
     required this.firebaseConnected,
     required this.firebasePending,
     required this.onRetryFirebase,
+    this.connectionHandler,
   });
 
   final String hwid;
   final bool firebaseConnected;
   final bool firebasePending;
   final VoidCallback onRetryFirebase;
+  final Future<VpnConnectionStatus> Function(String hwid)? connectionHandler;
 
   @override
   State<_UserGate> createState() => _UserGateState();
