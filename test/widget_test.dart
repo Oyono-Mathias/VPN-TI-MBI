@@ -21,8 +21,10 @@ Future<void> reachOnboarding(WidgetTester tester) async {
   await acceptRules(tester);
 }
 
-Future<void> completeOnboarding(WidgetTester tester) async {
-  await reachOnboarding(tester);
+Future<void> completeOnboarding(WidgetTester tester, {Future<VpnConnectionStatus> Function(String hwid)? connectionHandler}) async {
+  await tester.pumpWidget(VpnTiMbiApp(initialData: testStartup, connectionHandler: connectionHandler));
+  await tester.pumpAndSettle();
+  await acceptRules(tester);
   expect(find.text('Bienvenue sur VPN TI MBI'), findsOneWidget);
   await tester.tap(find.text('Suivant'));
   await tester.pumpAndSettle();
@@ -41,8 +43,8 @@ Future<void> completeOnboarding(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> enterHome(WidgetTester tester) async {
-  await completeOnboarding(tester);
+Future<void> enterHome(WidgetTester tester, {Future<VpnConnectionStatus> Function(String hwid)? connectionHandler}) async {
+  await completeOnboarding(tester, connectionHandler: connectionHandler);
   expect(find.text('Activation de ton compte'), findsOneWidget);
   await tester.tap(find.text('Aller à l’accueil'));
   await tester.pumpAndSettle();
@@ -204,6 +206,11 @@ void main() {
     await tester.tap(find.text('Partage'));
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
+    expect(find.text('HTTP'), findsOneWidget);
+    expect(find.text('44355'), findsOneWidget);
+    expect(find.text('SOCKS'), findsOneWidget);
+    expect(find.text('10808'), findsOneWidget);
+    expect(find.text('État : Indisponible'), findsNWidgets(2));
     await tester.tap(find.text('Logs'));
     await tester.pumpAndSettle();
     expect(find.text('Événements de l’application'), findsOneWidget);
@@ -212,28 +219,43 @@ void main() {
     expect(find.textContaining('Version 0.9.18+9999'), findsOneWidget);
   });
 
-  testWidgets('glisser sans profil signé refuse la connexion et garde Non connecté', (tester) async {
-    const channel = MethodChannel('vpn_ti_mbi/vpn');
+  testWidgets('Glisser garde le message d’attente si le compte n’est pas activé', (tester) async {
+    final channel = MethodChannel('vpn_ti_mbi/vpn');
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, (call) async {
-      if (call.method == 'getVpnStatus' || call.method == 'connectVpn') {
-        return <String, String>{
-          'state': 'disconnected',
-          'message': 'Configuration sécurisée indisponible. Connexion refusée.',
-        };
-      }
-      return <String, String>{'state': 'disconnected', 'message': ''};
-    });
-    addTearDown(() => TestDefaultBinaryMessengerBinding.instance
-        .defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
-
-    await enterHome(tester);
+        .setMockMethodCallHandler(channel, (call) async => <String, String>{'state': 'disconnected', 'message': ''});
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    await enterHome(tester, connectionHandler: (_) async => const VpnConnectionStatus.disconnected('En attente d’activation par ton revendeur'));
     await tester.drag(find.byKey(const ValueKey('homeConnectControl')), const Offset(150, 0));
     await tester.pumpAndSettle();
-
     expect(find.text('Non connecté'), findsOneWidget);
-    expect(find.text('Erreur'), findsNothing);
-    expect(find.text('Configuration sécurisée indisponible. Connexion refusée.'), findsOneWidget);
+    expect(find.text('En attente d’activation par ton revendeur'), findsOneWidget);
+    expect(find.text('Configuration sécurisée indisponible. Connexion refusée.'), findsNothing);
+    expect(find.text('Protégé'), findsNothing);
+  });
+
+  testWidgets('Glisser affiche un message simple si la configuration est invalide', (tester) async {
+    final channel = MethodChannel('vpn_ti_mbi/vpn');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async => <String, String>{'state': 'disconnected', 'message': ''});
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    await enterHome(tester, connectionHandler: (_) async => const VpnConnectionStatus.disconnected('La configuration n’est pas valide. Connexion refusée.'));
+    await tester.drag(find.byKey(const ValueKey('homeConnectControl')), const Offset(150, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Non connecté'), findsOneWidget);
+    expect(find.text('La configuration n’est pas valide. Connexion refusée.'), findsOneWidget);
+    expect(find.text('Protégé'), findsNothing);
+  });
+
+  testWidgets('Glisser affiche un message simple si le serveur est injoignable', (tester) async {
+    final channel = MethodChannel('vpn_ti_mbi/vpn');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async => <String, String>{'state': 'disconnected', 'message': ''});
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    await enterHome(tester, connectionHandler: (_) async => const VpnConnectionStatus.error('Connexion impossible pour le moment, réessaie'));
+    await tester.drag(find.byKey(const ValueKey('homeConnectControl')), const Offset(150, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Erreur'), findsOneWidget);
+    expect(find.text('Connexion impossible pour le moment, réessaie'), findsWidgets);
     expect(find.text('Protégé'), findsNothing);
   });
 
