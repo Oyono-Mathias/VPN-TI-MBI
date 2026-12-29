@@ -1,126 +1,168 @@
-# Configuration distante VPN TI MBI — étape 1
+# Configuration distante VPN TI MBI — étape 1 corrigée
 
-**État : structure et règles proposées, sans données réelles et sans déploiement Firebase.**
+**État : règles corrigées dans le dépôt ; aucun déploiement Firebase et aucune étape 2.**
 **Date : 29 décembre 2026**
 
-Cette étape définit les documents Firestore et les règles d'accès. Elle ne crée aucun mode, serveur ou publication dans la base réelle. Elle ne modifie pas l'application Android.
+## 1. Identifiants obligatoirement versionnés
 
-## 1. Collection `modes_connexion`
+Chaque document de configuration porte sa version dans son identifiant Firestore. Une version nouvelle crée de nouveaux documents et ne remplace jamais les anciens.
 
-Un document représente une ligne de la liste NETWORK. L'identifiant est le nom du document Firestore : il n'est pas répété dans les champs.
-
-Exemple de document : `modes_connexion/mtn_cm_01`.
-
-| Champ | Type | Rôle |
+| Collection | Version 68 | Version 69 |
 |---|---|---|
-| `nom_affiche` | texte | Nom montré au client, par exemple « MTN Cameroun 01 ». |
-| `pays` | texte | Nom du pays concerné. |
-| `code_pays` | texte | Code court du pays, par exemple `CM` ou `CF`. |
-| `operateur` | texte | Opérateur concerné : `MTN`, `Orange` ou `Tous`. |
-| `protocole` | texte | Famille de connexion affichée ou prévue, sans paramètres secrets. |
-| `sous_titre` | texte | Petite précision, par exemple « Request Tunnel » ou « À étudier ». |
-| `ordre` | nombre entier | Position du mode dans la liste. |
-| `visible` | booléen | Si vrai, le mode peut être montré au client. |
-| `actif` | booléen | Si vrai, le client peut le sélectionner ; sinon il reste visible mais grisé. |
-| `recommande` | booléen | Indique si ce mode est recommandé dans l'interface. |
-| `config_version` | nombre entier | Version commune de la publication à laquelle appartient ce mode. |
+| modes_connexion | `mtn_cm_01_v68` | `mtn_cm_01_v69` |
+| serveurs_vpn | `fr_paris_v68` | `fr_paris_v69` |
 
-Aucune adresse de serveur, aucun port réel, aucune clé, aucun token et aucun mot de passe ne sont autorisés dans cette collection.
+Le champ `config_version` est un entier et doit correspondre au suffixe de l'identifiant. Les règles vérifient cette correspondance. Les documents v68 restent conservés après publication de v69.
 
-## 2. Collection `serveurs_vpn`
+## 2. Champs de `modes_connexion`
 
-Un document représente une destination proposée dans la liste SERVER. L'identifiant est le nom du document Firestore et n'est pas répété dans les champs.
+Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté.
 
-Exemple de document : `serveurs_vpn/fr_paris`.
-
-| Champ | Type | Rôle |
+| Champ | Type | Valeurs / limite |
 |---|---|---|
-| `nom` | texte | Nom affiché, par exemple « France ». |
-| `pays` | texte | Pays où se trouve le serveur. |
-| `ville` | texte | Ville affichée, si elle est connue. |
-| `statut` | texte | État affiché : `en_ligne`, `hors_ligne` ou `indisponible`. |
-| `ordre` | nombre entier | Position du serveur dans la liste. |
-| `auto` | booléen | Indique si le serveur peut être choisi par le mode Auto. |
-| `visible` | booléen | Si vrai, le serveur peut être montré au client. |
-| `actif` | booléen | Si vrai, le serveur peut être sélectionné manuellement ou par Auto. |
-| `config_version` | nombre entier | Version commune de la publication à laquelle appartient ce serveur. |
-| `charge_niveau` | texte | Charge affichée : `faible`, `moyen` ou `plein`. |
+| nom_affiche | texte | 1 à 60 caractères |
+| pays | texte | 1 à 40 caractères |
+| code_pays | texte | CM, CF, FR, DE, TOUS |
+| operateur | texte | MTN, Orange, Tous |
+| protocole | texte | VLESS, WireGuard, Direct, Xray |
+| sous_titre | texte | Request Tunnel, Direct, À étudier, Bientôt disponible, Disponible |
+| ordre | entier | 0 ou plus |
+| visible | booléen | true / false |
+| actif | booléen | true / false |
+| recommande | booléen | true / false |
+| config_version | entier | 1 ou plus, égal à la version dans l'identifiant |
 
-Aucune adresse IP, aucun nom d'hôte privé, aucun port réel, aucune clé et aucun secret ne sont stockés ici.
+## 3. Champs de `serveurs_vpn`
 
-## 3. Document `config_publications/current`
+Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté.
 
-Ce document est le pointeur unique vers la version complète que les téléphones ont le droit d'utiliser. Son identifiant Firestore est `current`.
-
-| Champ | Type | Rôle |
+| Champ | Type | Valeurs / limite |
 |---|---|---|
-| `version` | nombre entier | Numéro de la configuration publiée, par exemple 68 ou 69. |
-| `statut` | texte | `brouillon` ou `publiee`. |
-| `publiee_at` | date/heure ou null | Date de publication ; null tant que le document est en brouillon. |
-| `message` | texte | Message simple affiché après UPDATE. |
-| `min_app_version` | texte | Version minimale de l'application autorisée à lire cette configuration. |
+| nom | texte | 1 à 40 caractères |
+| pays | texte | 1 à 40 caractères |
+| ville | texte | 0 à 40 caractères |
+| statut | texte | en_ligne, hors_ligne, indisponible |
+| ordre | entier | 0 ou plus |
+| auto | booléen | true / false |
+| visible | booléen | true / false |
+| actif | booléen | true / false |
+| config_version | entier | 1 ou plus, égal à la version dans l'identifiant |
+| charge_niveau | texte | faible, moyen, plein |
 
-Un téléphone ordinaire ne lit que `config_publications/current` lorsque son statut vaut `publiee`. Il ne lit jamais une publication brouillon.
+Aucune adresse IP, aucun nom d'hôte, port, clé, token, mot de passe ou champ secret n'est prévu. Les règles refusent tout champ supplémentaire.
 
-## 4. Ordre obligatoire de publication
+## 4. Publications : `current` et `draft`
 
-Pour publier la version 69 sans exposer une configuration incomplète :
+La collection `config_publications` contient deux documents fixes :
 
-A. Écrire tous les documents de `modes_connexion` avec `config_version = 69`.
+- `current` reste toujours avec `statut = publiee`. Il indique la version utilisée par les téléphones.
+- `draft` sert à préparer une version avec `statut = brouillon`. Seul l'Admin peut le lire.
 
-B. Écrire tous les documents de `serveurs_vpn` avec `config_version = 69`.
+| Champ | Type | Règle |
+|---|---|---|
+| version | entier | 1 ou plus |
+| statut | texte | publiee pour current ; brouillon pour draft |
+| publiee_at | timestamp ou null | timestamp obligatoire pour current ; null ou timestamp pour draft |
+| message | texte | 0 à 160 caractères |
+| min_app_version | entier | Exemple : 66 |
 
-C. Vérifier côté outil Admin que les deux ensembles sont complets, que les champs requis sont présents et que tous les documents portent la version 69.
+Il est interdit de mettre `current` en brouillon. Les téléphones continuent donc à lire la version publiée pendant la préparation.
 
-D. En dernier seulement, mettre `config_publications/current` à `version = 69` et `statut = publiee`.
+### Publication de la version 69
 
-Avant l'étape D, le téléphone reste sur la version 68. Les documents de la version 68 sont conservés pour le retour arrière. Ne pas les supprimer après la publication de 69.
+1. Créer les documents `*_v69` de `modes_connexion`.
+2. Créer les documents `*_v69` de `serveurs_vpn`.
+3. Préparer `config_publications/draft` avec version 69 et statut brouillon.
+4. Vérifier que les deux ensembles v69 sont complets et cohérents.
+5. En dernier, modifier en une seule écriture `config_publications/current` : version 69, statut publiee, date de publication et version minimale entière.
+6. Ne jamais supprimer les documents v68.
 
-## 5. Règles d'accès
+Le changement de current de 68 à 69 rend v69 visible aux téléphones. Pour revenir en arrière, remettre current à 68 en une seule écriture, après vérification des documents v68.
 
-- User authentifié : lecture des modes et serveurs dont `visible == true` et dont `config_version` correspond à la publication courante publiée.
-- User peut lire un document `actif == false` afin de l'afficher grisé ; l'application interdit sa sélection.
-- User ne peut créer, modifier ou supprimer aucun document.
-- Revendeur ne peut ni lire les configurations d'administration, ni écrire dans ces trois collections.
-- Admin peut lire les brouillons et les documents publiés, puis créer, modifier et supprimer les documents de configuration.
-- Le rôle Admin est une revendication Firebase personnalisée `admin == true`, attribuée uniquement par un serveur de confiance avec Firebase Admin SDK. L'application Android ne peut pas se donner ce rôle.
-- Toutes les autres collections restent fermées par défaut, sauf les droits User déjà définis pour son propre document.
+## 5. Création du premier Admin sans Blaze
 
-Les règles Firestore ne remplacent pas les contrôles de publication : l'outil Admin devra vérifier les ensembles complets avant de déplacer le pointeur `current`.
+Les règles reconnaissent l'Admin si `admins/{uid}` existe, si son champ `role` vaut `admin` et si `active` vaut `true`.
 
-## 6. Requête de lecture du téléphone
+Le document est créé manuellement dans Firebase Console. L'application ne peut ni lire, ni créer, ni modifier, ni supprimer un document Admin, même utilisée par un Admin.
 
-1. Le téléphone lit `config_publications/current` et récupère la version publiée.
-2. Il demande les documents de chaque collection avec `visible == true` et `config_version == version publiée`.
-3. Il ne filtre pas sur `actif`, car les éléments inactifs doivent apparaître grisés.
-4. Il vérifie que les deux ensembles sont complets et de la même version.
-5. Il ne remplace la dernière bonne configuration locale qu'après validation complète.
+Champs du document :
 
-Les requêtes doivent inclure les filtres requis par les règles Firestore ; les règles ne filtrent pas les résultats à la place de l'application.
+| Champ | Type | Valeur |
+|---|---|---|
+| role | texte | admin |
+| active | booléen | true |
 
-## 7. Auto en simulation
+### Étapes dans Firebase Console
 
-Pour le test, Auto choisit de façon déterministe le serveur qui remplit toutes ces conditions : `visible == true`, `actif == true`, `auto == true`, `statut == en_ligne`, puis le plus petit `ordre`. Aucun tirage au hasard. Si aucun serveur ne correspond, l'application affiche un message d'indisponibilité.
+1. Ouvrir https://console.firebase.google.com et choisir le projet VPN TI MBI.
+2. Ouvrir **Authentication**, puis **Users**.
+3. Repérer le compte qui servira de compte Admin et copier son UID. C'est l'identifiant du compte, pas son mot de passe.
+4. Ouvrir **Firestore Database**, puis **Data**.
+5. Créer la collection `admins`.
+6. Comme ID du document, coller exactement l'UID.
+7. Ajouter `role`, type **string/texte**, valeur `admin`.
+8. Ajouter `active`, type **boolean/booléen**, valeur `true`.
+9. Enregistrer.
 
-Ce choix est une simulation de sélection. Il ne prouve pas qu'un serveur VPN réel est joignable.
+Cela ne nécessite ni Blaze ni Cloud Functions. Il faut toutefois que le compte Google connecté à Firebase Console ait les droits de propriétaire ou d'éditeur du projet. Ne partage aucun mot de passe ni clé secrète.
 
-## 8. Tests à exécuter lors des étapes suivantes
+## 6. Droits d'accès
 
-- User lit uniquement les documents visibles de la version publiée.
-- Écriture User refusée ; écriture Revendeur refusée ; écriture Admin autorisée avec revendication Admin vérifiée.
-- Mode invisible absent ; mode inactif visible et grisé.
-- Serveur invisible absent ; serveur inactif visible et grisé et jamais choisi par Auto.
-- Publication brouillon 69 : téléphone reste en 68.
-- Modes 69 et serveurs 68 : publication refusée.
-- Configuration 69 incomplète : publication refusée et version 68 conservée.
-- Auto choisit le serveur en ligne, actif, visible et admissible avec le plus petit ordre.
-- Serveur hors ligne non choisi ; aucun serveur admissible donne un message clair.
-- Si UPDATE échoue, la dernière bonne configuration et sa version restent conservées.
+- User connecté : lit les modes et serveurs visibles de la version publiée, ainsi que current publié.
+- Revendeur connecté : mêmes droits de lecture que User ; toute écriture est refusée.
+- User ou Revendeur non connecté : aucune lecture des modes, serveurs ou publications.
+- Admin actif : peut lire les brouillons et écrire des modes, serveurs et publications, avec les champs, types et valeurs autorisés.
+- Admin inactif ou document Admin absent : aucun droit Admin.
+- Collection admins : personne ne la lit ou ne l'écrit depuis l'application, même Admin.
+- Collection users : un utilisateur connecté peut lire uniquement son document précis avec get ; aucune liste n'est autorisée. Cela empêche un client de récupérer les documents de tous les utilisateurs.
+- Les suppressions de modes, serveurs et publications sont refusées ; les versions précédentes sont conservées.
 
-## 9. Limites de cette étape
+Les règles refusent les champs supplémentaires. Elles ne peuvent toutefois pas reconnaître toutes les formes possibles d'un secret caché dans un texte autorisé : les champs texte sont donc limités et aucun champ secret n'est prévu.
 
-- Aucun document réel n'est créé dans Firestore.
-- Aucun écran NETWORK/SERVER n'est ajouté.
-- Aucun téléchargement UPDATE n'est branché à l'application.
-- Aucun VPS, Blaze, secret, adresse serveur réelle ou tunnel VPN n'est utilisé.
-- Les règles écrites dans le dépôt ne sont pas encore déployées sur le projet Firebase.
+## 7. Requêtes du téléphone
+
+1. Lire `config_publications/current`.
+2. Récupérer son numéro de version.
+3. Lire les modes et serveurs avec `visible == true` et `config_version == version publiée`.
+4. Ne pas filtrer `actif`, car un élément inactif doit apparaître grisé.
+5. Valider les deux ensembles avant de remplacer la dernière configuration locale.
+
+Les règles Firestore ne sont pas des filtres : une requête sans les filtres requis est refusée en entier, pas partiellement exécutée.
+
+## 8. Résultats attendus des 22 tests du simulateur
+
+Ces résultats sont attendus, pas encore exécutés.
+
+| N° | Cas | Résultat attendu |
+|---:|---|---|
+| 1 | User connecté lit un mode visible v68 lorsque current publie v68 | AUTORISÉ |
+| 2 | User connecté lit un mode invisible v68 | REFUSÉ |
+| 3 | User connecté lit un mode v69 alors que current publie v68 | REFUSÉ |
+| 4 | User crée ou modifie un mode | REFUSÉ |
+| 5 | Revendeur crée ou modifie un serveur | REFUSÉ |
+| 6 | Admin actif écrit un mode avec champs autorisés et bons types | AUTORISÉ |
+| 7 | Utilisateur non connecté lit un mode | REFUSÉ |
+| 8 | User lit un mode visible publié mais actif=false | AUTORISÉ |
+| 9 | User lit un serveur invisible | REFUSÉ |
+| 10 | User lit un serveur visible publié mais actif=false | AUTORISÉ |
+| 11 | User lit current lorsque son statut est brouillon | REFUSÉ |
+| 12 | User lit current lorsque son statut est publiee | AUTORISÉ |
+| 13 | User modifie current | REFUSÉ |
+| 14 | Revendeur supprime un mode | REFUSÉ |
+| 15 | Admin actif lit un document de configuration brouillon/non publié | AUTORISÉ |
+| 16 | Compte connecté sans document Admin actif tente une écriture Admin | REFUSÉ |
+| 17 | User demande la liste des modes sans filtre visible/version publiée | REFUSÉ |
+| 18 | User demande les modes avec visible=true et config_version=version publiée | AUTORISÉ |
+| 19 | Document admins/{uid} existe avec active=false ; ce compte tente d'écrire un mode | REFUSÉ |
+| 20 | User tente de lire un document de la collection admins | REFUSÉ |
+| 21 | User tente de lire config_publications/draft | REFUSÉ |
+| 22 | Admin actif écrit un mode avec un champ secret supplémentaire | REFUSÉ |
+
+## 9. Limites et état
+
+- Règles Firestore corrigées dans le dépôt.
+- Aucun déploiement Firebase.
+- Les 22 cas sont des résultats attendus, pas des tests déjà exécutés dans le simulateur.
+- Aucun document réel créé.
+- Aucun écran NETWORK/SERVER ni étape 2 codé.
+- Aucun VPS, Blaze, secret ou tunnel VPN réel utilisé.
