@@ -1035,3 +1035,19 @@ Le reset usine, un autre téléphone ou un autre profil Android peuvent modifier
 - [ ] Vérifier ensuite sur VPS que l'agent lit les compteurs Xray authentiques et applique réellement la coupure.
 
 Le code actuel couvre la signature côté backend et l'enregistrement transactionnel des instantanés reçus. La vérification Android, le lecteur de statistiques Xray et la coupure effective par l'agent serveur restent des étapes obligatoires avant production.
+
+
+## Contrôles ajoutés — 29 décembre 2026
+
+1. Vérification Ed25519 Flutter : signature valide acceptée.
+2. Configuration modifiée refusée.
+3. Configuration expirée refusée.
+4. Mauvaise clé publique refusée.
+5. Identifiant de clé incorrect refusé.
+6. HWID ou UID différent refusé.
+7. Clé publique de production absente : connexion refusée, état Non connecté.
+8. Agent Xray : analyse des compteurs par client, événement stable et idempotent.
+9. Agent Xray : quota nul => commande de retrait client simulée.
+10. Agent Xray : expiration sans nouveau trafic => retrait simulé.
+11. Agent Xray : compteurs négatifs refusés.
+12. Aucun contrôle réel avant essai sur VPS.

@@ -3,7 +3,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-import { grantResellerStock, createCode, redeemCode, rechargeClient, cancelRecharge, activateHwid, getClientState, signVpnConfiguration, verifyVpnConfiguration, getSignedVpnConfiguration, recordTrafficSnapshot } from '../src/index.js';
+import { grantResellerStock, createCode, redeemCode, rechargeClient, cancelRecharge, activateHwid, getClientState, signVpnConfiguration, verifyVpnConfiguration, getSignedVpnConfiguration, recordTrafficSnapshot, getRevokedVpnClients } from '../src/index.js';
 
 const admin = { uid: 'admin-test', role: 'admin' };
 const reseller = { uid: 'reseller-test', role: 'reseller' };
@@ -171,4 +171,28 @@ test('18 baisse anormale compteur refusée sans nouvelle session', async () => {
   await db.collection('users').doc(user.uid).update({ status: 'active', activationStatus: 'active', remainingBytes: 1000, expiresAtMs: now + 86400000 });
   await recordTrafficSnapshot({ db, userUid: user.uid, sessionId: 'same-session', eventId: req(34), uploadBytes: 300, downloadBytes: 400, now });
   await assert.rejects(recordTrafficSnapshot({ db, userUid: user.uid, sessionId: 'same-session', eventId: req(35), uploadBytes: 1, downloadBytes: 1, now: now + 1 }), { code: 'COUNTER_RESET' });
+});
+
+
+test('19 agent : comptes bloqués, expirés ou à zéro à retirer de Xray', async () => {
+  await reset();
+  await db.collection('users').doc('blocked-xray').set({
+    status: 'blocked', activationStatus: 'active', remainingBytes: 500,
+    expiresAtMs: now + 60000, vpnClientEmail: 'blocked-xray',
+  });
+  await db.collection('users').doc('expired-xray').set({
+    status: 'active', activationStatus: 'active', remainingBytes: 500,
+    expiresAtMs: now - 1, vpnClientEmail: 'expired-xray',
+  });
+  await db.collection('users').doc('zero-xray').set({
+    status: 'active', activationStatus: 'active', remainingBytes: 0,
+    expiresAtMs: now + 60000, vpnClientEmail: 'zero-xray',
+  });
+  await db.collection('users').doc('healthy-xray').set({
+    status: 'active', activationStatus: 'active', remainingBytes: 500,
+    expiresAtMs: now + 60000, vpnClientEmail: 'healthy-xray',
+  });
+  const result = await getRevokedVpnClients({ db, now });
+  assert.deepEqual(result.revoked.map(item => item.email).sort(),
+    ['blocked-xray', 'expired-xray', 'zero-xray']);
 });

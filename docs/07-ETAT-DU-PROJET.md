@@ -1117,3 +1117,18 @@ Cette validation confirme l'installation et le comportement d'attente sans serve
 
 Une première observation statique antérieure de l'APK a relevé les bibliothèques `libbox.so` et `libhev-socks5-tunnel.so`, ainsi que des références à VLESS et WRG. Ces noms indiquent des composants possibles, mais ne prouvent pas à eux seuls le chemin du trafic, la source des compteurs ni le mécanisme de mise à jour des profils.
 Le fichier APK n'est pas présent dans l'espace de travail de cette session ; l'analyse dynamique/statique approfondie des trois points est donc encore en attente du fichier. Aucun code, texte, logo, secret ou clé de MX2RAY n'est copié ou extrait.
+
+
+## 2026-12-29 — Vérification Android Ed25519 et agent Xray simulé
+
+- Build précédent confirmé vert : run 147, versionName 0.9.18+147, versionCode 4147, APK arm64-v8a 49 708 047 octets, certificat permanent conforme.
+- Backend du commit précédent : 18 tests Node réussis, 8 tests de règles Firestore réussis ; Flutter 32 tests réussis.
+- Vérificateur Ed25519 Flutter ajouté : contrôle algorithme, identifiant de clé, dates, UID, HWID et signature du JSON canonique avant l'appel au canal Android.
+- Sans clé publique de production ou profil signé valide, l'application reste Non connecté et refuse la connexion.
+- Le service Android exige une configuration vérifiée transmise par Flutter. Aucun tunnel réel n'est démarré à ce stade.
+- Agent Xray Python préparé : lecture des compteurs user UID upload/download, envoi idempotent au backend, état local protégé, retrait d'un client via xray api rmu en cas de quota zéro, expiration ou blocage.
+- Route backend d'état d'accès ajoutée pour détecter aussi les expirations sans trafic, si le client est provisionné avec vpnClientEmail.
+- Tests agent en simulation uniquement ; aucune clé ni aucun jeton dans GitHub.
+- À vérifier après CI : tests Flutter, compilation Kotlin, tests agent, backend et build APK.
+- Restent impossibles sans VPS : confirmer les compteurs réels, le retrait effectif du client, la coupure réseau et le parcours complet de récupération du profil signé.
+- Aucune dépense VPS, aucune activation Firebase Blaze, aucun vrai Go.

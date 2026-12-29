@@ -8,6 +8,7 @@ import android.provider.Settings
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import org.json.JSONObject
 import java.security.MessageDigest
 import java.util.Locale
 
@@ -15,6 +16,7 @@ class MainActivity : FlutterActivity() {
     private val identityChannelName = "vpn_ti_mbi/device_identity"
     private val vpnChannelName = "vpn_ti_mbi/vpn"
     private var pendingVpnResult: MethodChannel.Result? = null
+    private var pendingVpnConfiguration: Map<String, Any?>? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -40,7 +42,16 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "getVpnStatus" -> result.success(VpnTunnelService.readStatus(this))
-                    "connectVpn" -> requestVpnPermission(result)
+                    "connectVpn" -> {
+                        val arguments = call.arguments as? Map<*, *>
+                        val configuration = arguments?.get("configuration") as? Map<*, *>
+                        if (configuration.isNullOrEmpty()) {
+                            result.success(mapOf("state" to VpnTunnelService.STATE_DISCONNECTED,
+                                "message" to "Configuration sécurisée indisponible. Connexion refusée."))
+                        } else {
+                            requestVpnPermission(result, configuration.entries.associate { it.key.toString() to it.value })
+                        }
+                    }
                     "disconnectVpn" -> {
                         VpnTunnelService.setDisconnected(this)
                         stopService(Intent(this, VpnTunnelService::class.java))
@@ -51,21 +62,22 @@ class MainActivity : FlutterActivity() {
             }
     }
 
-    private fun requestVpnPermission(result: MethodChannel.Result) {
+    private fun requestVpnPermission(result: MethodChannel.Result, configuration: Map<String, Any?>) {
         if (pendingVpnResult != null) {
             result.error("VPN_REQUEST_PENDING", "Une demande VPN est déjà en cours.", null)
             return
         }
         val permissionIntent = VpnService.prepare(this)
-        if (permissionIntent == null) {
-            startVpnService(result)
-        } else {
+        if (permissionIntent == null) startVpnService(result, configuration)
+        else {
             pendingVpnResult = result
+            pendingVpnConfiguration = configuration
             try {
                 startActivityForResult(permissionIntent, REQUEST_VPN_PERMISSION)
             } catch (error: Exception) {
                 pendingVpnResult = null
-                VpnTunnelService.setError(this, "Connexion impossible pour le moment")
+                pendingVpnConfiguration = null
+                VpnTunnelService.setDisconnected(this, "Connexion sécurisée indisponible.")
                 result.success(VpnTunnelService.readStatus(this))
             }
         }
@@ -76,20 +88,25 @@ class MainActivity : FlutterActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode != REQUEST_VPN_PERMISSION) return
         val result = pendingVpnResult ?: return
+        val configuration = pendingVpnConfiguration
         pendingVpnResult = null
-        if (resultCode == RESULT_OK) startVpnService(result)
+        pendingVpnConfiguration = null
+        if (resultCode == RESULT_OK && !configuration.isNullOrEmpty()) startVpnService(result, configuration)
         else {
-            VpnTunnelService.setError(this, "Autorisation VPN refusée.")
+            VpnTunnelService.setDisconnected(this, "Autorisation VPN non accordée.")
             result.success(VpnTunnelService.readStatus(this))
         }
     }
 
-    private fun startVpnService(result: MethodChannel.Result) {
+    private fun startVpnService(result: MethodChannel.Result, configuration: Map<String, Any?>) {
         try {
-            startService(Intent(this, VpnTunnelService::class.java).setAction(VpnTunnelService.ACTION_CONNECT))
+            val intent = Intent(this, VpnTunnelService::class.java)
+                .setAction(VpnTunnelService.ACTION_CONNECT)
+                .putExtra("verified_configuration", JSONObject(configuration).toString())
+            startService(intent)
             mainHandler.postDelayed({ result.success(VpnTunnelService.readStatus(this)) }, 350)
         } catch (error: Exception) {
-            VpnTunnelService.setError(this, "Connexion impossible pour le moment")
+            VpnTunnelService.setDisconnected(this, "Connexion sécurisée indisponible.")
             result.success(VpnTunnelService.readStatus(this))
         }
     }

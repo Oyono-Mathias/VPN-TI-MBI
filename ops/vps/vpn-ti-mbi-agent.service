@@ -1,0 +1,22 @@
+[Unit]
+Description=Agent de comptage et de coupure Xray VPN TI MBI
+After=network-online.target vpn-ti-mbi-api.service xray.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vpn-timbi
+Group=vpn-timbi
+EnvironmentFile=/etc/default/vpn-ti-mbi-agent
+ExecStart=/usr/bin/python3 /opt/vpn-ti-mbi/ops/vps/xray_agent.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/vpn-ti-mbi-agent
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

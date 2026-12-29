@@ -9,6 +9,7 @@ root=Path(sys.argv[1])
 required=[
  "ops/vps/install-base.sh","ops/vps/install-backend.sh",
  "ops/vps/configure-xray.sh","ops/vps/check-services.sh",
+ "ops/vps/xray_agent.py","ops/vps/vpn-ti-mbi-agent.service",
  "ops/vps/vpn-ti-mbi-monitor.service","ops/vps/vpn-ti-mbi-monitor.timer",
 ]
 for name in required:
@@ -21,3 +22,5 @@ for p in (root/"ops/vps").rglob("*"):
   assert (b"AI" + b"za") not in data, f"Clé API potentielle trouvée dans {p}"
 print("Simulation statique VPS : fichiers présents, scripts Bash valides, aucun marqueur de clé privée.")
 PY
+
+python3 -m unittest discover -s "$ROOT/ops/vps/tests" -p "test_*.py" -v

@@ -3,20 +3,27 @@ package com.vpntimbi.vpn_ti_mbi
 import android.content.Context
 import android.content.Intent
 import android.net.VpnService
+import org.json.JSONObject
 
-/**
- * Service de préparation. Sans profil serveur signé, aucun TUN n'est créé.
- */
+/** Service fermé : aucun tunnel n'est lancé sans profil signé vérifié en amont. */
 class VpnTunnelService : VpnService() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_CONNECT -> {
                 setState(this, STATE_CONNECTING, "")
-                if (VpnService.prepare(this) != null) {
+                val config = intent.getStringExtra("verified_configuration")
+                if (config.isNullOrBlank()) {
+                    setState(this, STATE_DISCONNECTED, "Configuration sécurisée indisponible. Connexion refusée.")
+                } else if (VpnService.prepare(this) != null) {
                     setState(this, STATE_DISCONNECTED, "Autorisation VPN nécessaire.")
                 } else {
-                    // Aucun serveur/profil signé : ne pas appeler Builder.establish().
-                    setState(this, STATE_DISCONNECTED, "En attente d’activation par ton revendeur")
+                    try {
+                        JSONObject(config)
+                        // Xray ne démarre pas encore : le branchement au serveur reste à faire.
+                        setState(this, STATE_DISCONNECTED, "Serveur VPN non configuré. Connexion refusée.")
+                    } catch (_: Exception) {
+                        setState(this, STATE_DISCONNECTED, "Configuration VPN invalide. Connexion refusée.")
+                    }
                 }
                 stopSelf(startId)
             }

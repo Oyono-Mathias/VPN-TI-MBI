@@ -18,4 +18,9 @@ void main() {
     });
     expect(status.state, VpnConnectionState.error);
   });
+  test('sans profil signé, la connexion reste Non connecté', () async {
+    final status = await VpnService.instance.connect();
+    expect(status.state, VpnConnectionState.disconnected);
+    expect(status.message, contains('Connexion refusée'));
+  });
 }

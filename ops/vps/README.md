@@ -16,7 +16,8 @@ Aucun serveur n'est acheté ni contacté par ces fichiers. Ubuntu 24.04 LTS est 
 5. Téléverse directement sur le VPS le fichier JSON de compte de service Firebase dans `/etc/vpn-ti-mbi/secrets/firebase-service-account.json`, puis applique `sudo chown root:vpn-timbi ...` et `sudo chmod 640 ...`.
 6. Lance `sudo bash /opt/vpn-ti-mbi/ops/vps/install-backend.sh`.
 7. Installe le binaire Xray depuis une publication officielle vérifiée, puis lance `sudo bash /opt/vpn-ti-mbi/ops/vps/configure-xray.sh`.
-8. Active la surveillance : `sudo cp /opt/vpn-ti-mbi/ops/vps/vpn-ti-mbi-monitor.{service,timer} /etc/systemd/system/`, puis `sudo systemctl daemon-reload && sudo systemctl enable --now vpn-ti-mbi-monitor.timer`.
+8. Crée directement sur le VPS /etc/default/vpn-ti-mbi-agent avec VPN_AGENT_TOKEN (jeton aléatoire fort), VPN_AGENT_API_URL=http://127.0.0.1:8081, XRAY_BIN et XRAY_API=127.0.0.1:10085. Protège ce fichier en 0600.
+9. Copie les unités monitor et agent dans /etc/systemd/system/, crée /var/lib/vpn-ti-mbi-agent pour l'utilisateur vpn-timbi, puis active le service agent et le timer de surveillance. Le jeton ne doit jamais être collé dans GitHub.
 
 ## Secrets
 - `/etc/xray/config.json` : clé privée REALITY, root uniquement (0600).
@@ -29,13 +30,15 @@ Aucun serveur n'est acheté ni contacté par ces fichiers. Ubuntu 24.04 LTS est 
 - Unité systemd backend avec redémarrage automatique et compte de service Firebase lu uniquement sur le VPS.
 - Configuration Xray VLESS/REALITY générée sur le VPS, avec statistiques Xray activées.
 - Surveillance systemd chaque minute et tentative de redémarrage ; alerte Telegram possible si les deux variables sont ajoutées sur le VPS.
+- Agent Xray préparé : lecture des compteurs upload/download par client, envoi idempotent au backend, état local protégé et retrait du client via l'API Xray en cas de quota nul, expiration ou blocage.
+- Le champ Firestore vpnClientEmail doit contenir l'identifiant exact du client Xray (UID Firebase).
 - Tests de syntaxe et contrôles statiques gratuits en CI.
 
 ## Ce qui n'est PAS encore prêt pour la vente
 - Aucun installateur automatique vérifié du binaire Xray : son téléchargement doit être vérifié contre les empreintes officielles au moment de l'installation.
-- Le backend existant ne collecte pas encore les statistiques Xray, ne débite pas les octets Firestore et ne désactive pas un client à quota zéro ou expiration.
+- Le code de l'agent et ses tests sont prêts en simulation, mais aucun appel réel à Xray ou au backend n'a été fait sur un VPS.
 - Le générateur REALITY crée un client de démarrage seulement ; il ne provisionne pas chaque client commercial.
-- La signature Ed25519 des profils, la vérification dans Android et l'envoi sécurisé du profil ne sont pas encore implémentés.
+- La vérification Ed25519 est intégrée au code Flutter avant l'appel Android. La clé publique de production n'est pas encore épinglée : sans elle, toute connexion est refusée. Le téléchargement du profil signé depuis le backend reste à brancher.
 - Les sauvegardes Firestore et la sauvegarde/restauration des fichiers de configuration ne sont pas encore automatisées.
 - L'alerte nécessite un jeton Telegram ajouté directement sur le VPS.
 - Aucun vrai Go, aucune connexion réelle et aucune opération financière ne sont activés.

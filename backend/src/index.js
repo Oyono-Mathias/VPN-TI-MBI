@@ -230,6 +230,23 @@ export async function getSignedVpnConfiguration({ db, actor, userUid, privateKey
   return signVpnConfiguration(payload, privateKeyPem, keyId);
 }
 
+export async function getRevokedVpnClients({ db, now = Date.now() }) {
+  // Seuls les comptes explicitement provisionnés dans Xray sont concernés.
+  const users = await db.collection('users').get();
+  const revoked = [];
+  for (const doc of users.docs) {
+    const user = doc.data();
+    if (typeof user.vpnClientEmail !== 'string' || !user.vpnClientEmail) continue;
+    const reason = user.status === 'blocked' ? 'blocked'
+      : user.activationStatus !== 'active' ? 'inactive'
+      : Number(user.remainingBytes || 0) <= 0 ? 'quota_zero'
+      : Number(user.expiresAtMs || 0) <= now ? 'expired'
+      : null;
+    if (reason) revoked.push({ userUid: doc.id, email: user.vpnClientEmail, reason });
+  }
+  return { revoked };
+}
+
 export async function recordTrafficSnapshot({ db, userUid, sessionId, eventId, uploadBytes, downloadBytes, now = Date.now() }) {
   requestKey(eventId);
   if (typeof userUid !== 'string' || !userUid || typeof sessionId !== 'string' || !sessionId ||
@@ -295,7 +312,7 @@ export function createApp(db = getFirestore()) {
   const app = express();
   app.use(express.json({ limit: '32kb' }));
   app.use(async (req, res, next) => {
-    if (req.path === '/v1/agent/traffic') {
+    if (req.path === '/v1/agent/traffic' || req.path === '/v1/agent/access-status') {
       const provided = Buffer.from(String(req.headers['x-vpn-agent-token'] || ''), 'utf8');
       const expected = Buffer.from(String(process.env.VPN_AGENT_TOKEN || ''), 'utf8');
       if (!expected.length || provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
@@ -328,6 +345,7 @@ export function createApp(db = getFirestore()) {
     privateKeyPem: process.env.VPN_CONFIG_SIGNING_PRIVATE_KEY,
     keyId: process.env.VPN_CONFIG_KEY_ID || 'vpn-ti-mbi-ed25519-v1',
   })));
+  app.get('/v1/agent/access-status', route(() => getRevokedVpnClients({ db })));
   app.post('/v1/agent/traffic', route(req => recordTrafficSnapshot({
     db, userUid: req.body.userUid, sessionId: req.body.sessionId, eventId: req.body.eventId,
     uploadBytes: req.body.uploadBytes, downloadBytes: req.body.downloadBytes,

@@ -53,6 +53,7 @@ UMask=0027
 WantedBy=multi-user.target
 EOF
 install -d -o vpn-timbi -g vpn-timbi -m 0750 /var/log/vpn-ti-mbi
+install -d -o vpn-timbi -g vpn-timbi -m 0700 /var/lib/vpn-ti-mbi-agent
 systemctl daemon-reload
 systemctl enable --now vpn-ti-mbi-api
 systemctl --no-pager --full status vpn-ti-mbi-api
