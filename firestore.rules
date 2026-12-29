@@ -1,33 +1,99 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     function signedIn() {
       return request.auth != null;
     }
 
-    // Le rôle Admin est une revendication Firebase personnalisée.
-    // Seul un serveur de confiance utilisant Firebase Admin SDK peut l'attribuer.
+    // Le document admins/{uid} est créé manuellement dans Firebase Console.
+    // Les règles peuvent le consulter avec get(), sans autoriser sa lecture depuis l'application.
     function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
     }
 
-    // La version lue par le téléphone doit être exactement la version publiée.
     function isPublishedVersion(version) {
       return exists(/databases/$(database)/documents/config_publications/current)
         && get(/databases/$(database)/documents/config_publications/current).data.statut == 'publiee'
         && get(/databases/$(database)/documents/config_publications/current).data.version == version;
     }
 
-    // User lit les éléments visibles de la version publiée, actifs ou non.
-    // Un élément actif=false reste lisible pour être affiché grisé.
-    // Admin peut lire aussi ses brouillons pour les préparer et les vérifier.
+    function validMode(data, modeId) {
+      return data.keys().hasAll([
+          'nom_affiche', 'pays', 'code_pays', 'operateur', 'protocole',
+          'sous_titre', 'ordre', 'visible', 'actif', 'recommande', 'config_version'
+        ])
+        && data.keys().hasOnly([
+          'nom_affiche', 'pays', 'code_pays', 'operateur', 'protocole',
+          'sous_titre', 'ordre', 'visible', 'actif', 'recommande', 'config_version'
+        ])
+        && data.nom_affiche is string && data.nom_affiche.size() > 0 && data.nom_affiche.size() <= 60
+        && data.pays is string && data.pays.size() > 0 && data.pays.size() <= 40
+        && data.code_pays is string && data.code_pays in ['CM', 'CF', 'FR', 'DE', 'TOUS']
+        && data.operateur is string && data.operateur in ['MTN', 'Orange', 'Tous']
+        && data.protocole is string && data.protocole in ['VLESS', 'WireGuard', 'Direct', 'Xray']
+        && data.sous_titre is string && data.sous_titre in ['Request Tunnel', 'Direct', 'À étudier', 'Bientôt disponible', 'Disponible']
+        && data.ordre is int && data.ordre >= 0
+        && data.visible is bool
+        && data.actif is bool
+        && data.recommande is bool
+        && data.config_version is int && data.config_version >= 1
+        && modeId.matches('.*_v' + string(data.config_version) + '$');
+    }
+
+    function validServer(data, serverId) {
+      return data.keys().hasAll([
+          'nom', 'pays', 'ville', 'statut', 'ordre', 'auto',
+          'visible', 'actif', 'config_version', 'charge_niveau'
+        ])
+        && data.keys().hasOnly([
+          'nom', 'pays', 'ville', 'statut', 'ordre', 'auto',
+          'visible', 'actif', 'config_version', 'charge_niveau'
+        ])
+        && data.nom is string && data.nom.size() > 0 && data.nom.size() <= 40
+        && data.pays is string && data.pays.size() > 0 && data.pays.size() <= 40
+        && data.ville is string && data.ville.size() <= 40
+        && data.statut is string && data.statut in ['en_ligne', 'hors_ligne', 'indisponible']
+        && data.ordre is int && data.ordre >= 0
+        && data.auto is bool
+        && data.visible is bool
+        && data.actif is bool
+        && data.config_version is int && data.config_version >= 1
+        && data.charge_niveau is string && data.charge_niveau in ['faible', 'moyen', 'plein']
+        && serverId.matches('.*_v' + string(data.config_version) + '$');
+    }
+
+    function validPublication(data, publicationId) {
+      return data.keys().hasAll(['version', 'statut', 'publiee_at', 'message', 'min_app_version'])
+        && data.keys().hasOnly(['version', 'statut', 'publiee_at', 'message', 'min_app_version'])
+        && data.version is int && data.version >= 1
+        && data.message is string && data.message.size() <= 160
+        && data.min_app_version is int && data.min_app_version >= 1
+        && (data.publiee_at == null || data.publiee_at is timestamp)
+        && (
+          (publicationId == 'current' && data.statut == 'publiee' && data.publiee_at is timestamp)
+          || (publicationId == 'draft' && data.statut == 'brouillon')
+        );
+    }
+
+    match /admins/{adminUid} {
+      // Personne ne lit les documents Admin depuis l'application.
+      // Personne ne peut les créer, modifier ou supprimer depuis l'application.
+      // Création manuelle uniquement dans Firebase Console.
+      allow read, write: if false;
+    }
+
     match /modes_connexion/{modeId} {
       allow get, list: if isAdmin() || (
         signedIn()
         && resource.data.visible == true
         && isPublishedVersion(resource.data.config_version)
       );
-      allow create, update, delete: if isAdmin();
+      allow create, update: if isAdmin() && validMode(request.resource.data, modeId);
+      allow delete: if false;
     }
 
     match /serveurs_vpn/{serverId} {
@@ -36,32 +102,34 @@ service cloud.firestore {
         && resource.data.visible == true
         && isPublishedVersion(resource.data.config_version)
       );
-      allow create, update, delete: if isAdmin();
+      allow create, update: if isAdmin() && validServer(request.resource.data, serverId);
+      allow delete: if false;
     }
 
-    // Le téléphone lit uniquement le document pointeur "current" publié.
-    // Admin peut lire les brouillons et gérer les publications.
     match /config_publications/{publicationId} {
+      // Les utilisateurs et revendeurs ne lisent que current publié.
+      // draft est réservé à l'Admin.
       allow get: if isAdmin() || (
         signedIn()
         && publicationId == 'current'
         && resource.data.statut == 'publiee'
       );
       allow list: if isAdmin();
-      allow create, update, delete: if isAdmin();
+      allow create, update: if isAdmin() && validPublication(request.resource.data, publicationId);
+      allow delete: if false;
     }
 
-    // Les données personnelles restent lisibles uniquement par leur propriétaire.
     match /users/{userId} {
-      allow get, list: if signedIn() && request.auth.uid == userId;
-      allow create, update, delete: if false;
+      // Lecture d'un document précis uniquement, jamais de liste de clients.
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
 
       match /{nested=**} {
         allow read, write: if false;
       }
     }
 
-    // Tout le reste est fermé par défaut.
+    // Tout ce qui n'est pas explicitement autorisé reste interdit.
     match /{document=**} {
       allow read, write: if false;
     }
