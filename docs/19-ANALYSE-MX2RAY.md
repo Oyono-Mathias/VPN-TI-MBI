@@ -67,13 +67,15 @@ Cette analyse est statique : elle lit les ressources, les noms de classes et les
 
 ## 5. État de VPN TI MBI au 29/12/2026
 
-- Build 146 installé et testé physiquement par le propriétaire : version 0.9.18+146, HWID inchangé, « Non connecté », pas d'erreur injustifiée.
-- Version automatique Android validée sur téléphone.
-- Backend : signature Ed25519 et vérificateur de signature en fonctions serveur ; aucun secret privé dans le dépôt.
-- Backend : réception transactionnelle de compteurs cumulés, calcul de différences, idempotence, consommation des recharges actives et drapeau d'accès.
+- Build 146 installé et testé physiquement : version 0.9.18+146, HWID inchangé, état Non connecté, sans erreur injustifiée.
+- Version automatique Android conservée : versionName 0.9.18+N et versionCode 4000+N.
+- Backend : signature Ed25519, réception transactionnelle de compteurs, calcul de différences et déduplication des événements.
+- Android : vérification Ed25519 intégrée avant l'appel au service natif. Sans clé publique de production ou profil signé valide, la connexion est refusée.
+- Agent Xray : code et six tests de simulation prêts. Il lit les compteurs, envoie des événements idempotents et demande le retrait des clients non autorisés.
 - Pas de clé privée de signature configurée, pas de jeton agent configuré, pas de VPS acheté, pas de trafic Xray réel.
-- Vérification de signature dans Android, lecture effective des compteurs Xray et coupure réseau effective restent à réaliser.
-- Aucun vrai Go, aucune vente et aucun état « Protégé » ne sont autorisés à cette étape.
+- Le téléchargement du profil signé, l'installation de la clé publique de production et le démarrage du moteur Xray restent à brancher.
+- La coupure réseau réelle, le comptage réel et le partage HTTP/SOCKS ne sont pas encore validés.
+- Aucun vrai Go, aucune vente et aucun état Protégé ne sont autorisés à cette étape.
 
 
 ## 6. Résultat de l'analyse statique du 29/12/2026
