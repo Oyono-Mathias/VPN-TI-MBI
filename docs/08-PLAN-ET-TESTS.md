@@ -1051,3 +1051,15 @@ Le code actuel couvre la signature côté backend et l'enregistrement transactio
 10. Agent Xray : expiration sans nouveau trafic => retrait simulé.
 11. Agent Xray : compteurs négatifs refusés.
 12. Aucun contrôle réel avant essai sur VPS.
+
+
+## 29/12/2026 — Résultats des tests
+
+| Contrôle | Réussi | Échec |
+|---|---:|---:|
+| Tests Flutter | 40 | 0 |
+| Backend Node.js | 20 | 0 |
+| Règles Firestore | 8 | 0 |
+| Agent Xray en simulation | 6 | 0 |
+
+Tests de signature Android inclus : profil valide accepté ; profil modifié, expiré, mauvaise clé, mauvais identifiant de clé, mauvais UID/HWID et clé publique absente refusés.

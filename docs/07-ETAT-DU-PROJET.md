@@ -1132,3 +1132,19 @@ Le fichier APK n'est pas présent dans l'espace de travail de cette session ; l'
 - À vérifier après CI : tests Flutter, compilation Kotlin, tests agent, backend et build APK.
 - Restent impossibles sans VPS : confirmer les compteurs réels, le retrait effectif du client, la coupure réseau et le parcours complet de récupération du profil signé.
 - Aucune dépense VPS, aucune activation Firebase Blaze, aucun vrai Go.
+
+
+## 29/12/2026 — Résultats CI finaux
+
+- Vérification Flutter Ed25519 intégrée avant l'appel au service Android. Sans clé publique de production ou profil signé valide : refus, état Non connecté.
+- Tests Flutter : 40 réussis, 0 échec. Analyse Dart : aucune erreur.
+- Backend Node.js : 20 réussis, 0 échec.
+- Règles Firestore : 8 réussis, 0 échec.
+- Agent Xray : 6 tests Python en simulation réussis, 0 échec.
+- Build Android run 151 : vert. Version 0.9.18+151, versionCode 4151, arm64-v8a seul.
+- APK : 49 707 975 octets (sous la limite de 50 000 000).
+- Certificat : SHA-1 26:84:D4:15:B8:EB:99:1A:CA:8B:4D:99:3E:A9:3A:22:79:05:35:E3 ; SHA-256 BD:6B:16:29:DC:AA:99:B4:EA:1F:E1:4D:7E:E9:BA:B4:22:2A:A9:86:E1:02:C9:11:88:9A:1B:75:BB:42:D3:16.
+- APK artefact run 151 : https://github.com/Oyono-Mathias/VPN-TI-MBI/actions/runs/52565508219/artifacts/18164076360.
+- Aucun VPS acheté, Firebase Blaze non activé, aucun jeton ni aucune clé privée dans GitHub.
+- Aucun tunnel réel, aucun vrai quota débité, aucune coupure réseau réelle et aucun état Protégé.
+- Le build 151 n'a pas encore été installé physiquement sur le téléphone ; le dernier test physique confirmé reste le build 146.
