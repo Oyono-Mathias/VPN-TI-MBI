@@ -198,8 +198,12 @@ test('19 agent : comptes bloqués, expirés ou à zéro à retirer de Xray', asy
 });
 
 
-test('20 agent : un client non provisionné ne déclenche aucune révocation', async () => {
+test('20 agent : un compte non provisionné dans Xray ne déclenche aucune révocation', async () => {
   await reset();
+  await db.collection('users').doc('unprovisioned').set({
+    status: 'blocked', activationStatus: 'active', remainingBytes: 0,
+    expiresAtMs: now - 1,
+  });
   const result = await getRevokedVpnClients({ db, now });
   assert.deepEqual(result, { revoked: [] });
 });
