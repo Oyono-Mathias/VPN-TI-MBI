@@ -116,6 +116,7 @@ class XrayAgent:
         counters = parse_stats(query.stdout)
         state = read_state(self.state_file)
         clients = state["clients"]
+        removed_this_run = set()
 
         for uid, current in sorted(counters.items()):
             upload, download = current["uploadBytes"], current["downloadBytes"]
@@ -144,6 +145,7 @@ class XrayAgent:
             clients[uid] = {"sessionId": session, "uploadBytes": upload, "downloadBytes": download}
             if result.get("accessAllowed") is False:
                 self._remove_client(uid)
+                removed_this_run.add(uid)
                 state["revoked"] = sorted(set(state.get("revoked", [])) | {uid})
             write_state(self.state_file, state)
 
@@ -153,8 +155,10 @@ class XrayAgent:
         )
         for client in status.get("revoked", []):
             email = str(client.get("email", ""))
-            if email and email not in state.get("revoked", []):
+            if email and email not in removed_this_run:
+                # Réappliquer après chaque redémarrage éventuel de Xray : rmu ne modifie pas le fichier de config.
                 self._remove_client(email)
+                removed_this_run.add(email)
                 state["revoked"] = sorted(set(state.get("revoked", [])) | {email})
         write_state(self.state_file, state)
         return {"clientsRead": len(counters), "revokedClients": sorted(state.get("revoked", []))}

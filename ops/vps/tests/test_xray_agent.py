@@ -68,6 +68,22 @@ class XrayAgentTests(unittest.TestCase):
             self.assertIn("uid-expired", result["revokedClients"])
             self.assertTrue(any(call.args[0][-1] == "uid-expired" for call in runner.call_args_list))
 
+
+    def test_revocation_reappliquee_apres_redemarrage_xray(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runner = Mock()
+            runner.return_value.stdout = json.dumps({"stat": []})
+            opener = Mock(return_value=FakeResponse({
+                "revoked": [{"userUid": "uid-expired", "email": "uid-expired", "reason": "expired"}]
+            }))
+            agent = XrayAgent("http://127.0.0.1:8081", "test-token",
+                              state_file=str(Path(directory) / "state.json"),
+                              runner=runner, opener=opener)
+            agent.run_once()
+            agent.run_once()
+            removals = [call for call in runner.call_args_list if call.args[0][2] == "rmu"]
+            self.assertEqual(len(removals), 2)
+
     def test_compteur_negatif_refuse(self):
         with self.assertRaises(ValueError):
             parse_stats({"stat": [{"name": "user>>>uid>>>traffic>>>uplink", "value": -1}]})
