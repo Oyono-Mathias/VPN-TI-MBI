@@ -25,6 +25,7 @@ import java.util.Locale
 class MainActivity : FlutterActivity() {
     private val identityChannelName = "vpn_ti_mbi/device_identity"
     private val vpnChannelName = "vpn_ti_mbi/vpn"
+    private val shareChannelName = "vpn_ti_mbi/share"
     private var pendingVpnResult: MethodChannel.Result? = null
     private var pendingVpnConfiguration: Map<String, Any?>? = null
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -67,6 +68,17 @@ class MainActivity : FlutterActivity() {
                         stopService(Intent(this, VpnTunnelService::class.java))
                         result.success(VpnTunnelService.readStatus(this))
                     }
+                    else -> result.notImplemented()
+                }
+            }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, shareChannelName)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "getShareStatus", "setShareEnabled" -> result.success(mapOf(
+                        "available" to false,
+                        "http" to mapOf("port" to 44355, "enabled" to false, "uploadBytes" to null, "downloadBytes" to null),
+                        "socks" to mapOf("port" to 10808, "enabled" to false, "uploadBytes" to null, "downloadBytes" to null)
+                    ))
                     else -> result.notImplemented()
                 }
             }
