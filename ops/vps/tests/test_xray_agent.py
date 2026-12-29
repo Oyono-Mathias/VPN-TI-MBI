@@ -50,7 +50,7 @@ class XrayAgentTests(unittest.TestCase):
                               state_file=state_file, runner=runner, opener=opener)
             result = agent.run_once()
             self.assertEqual(result["clientsRead"], 1)
-            self.assertIn("uid-123", result["clientsRevoked"])
+            self.assertIn("uid-123", result["revokedClients"])
             self.assertTrue(any(call.args[0][2] == "rmu" for call in runner.call_args_list))
             self.assertTrue(Path(state_file).exists())
 

@@ -130,6 +130,10 @@ class XrayAgent:
                 clients[uid] = previous
                 continue
 
+            # Persister la session AVANT l'envoi : après un arrêt brutal, le même événement
+            # garde le même identifiant et le backend peut l'ignorer sans double débit.
+            clients[uid] = previous
+            write_state(self.state_file, state)
             identifier = event_id(session, uid, upload, download)
             result = request_json(
                 self.api_url + "/v1/agent/traffic", self.token,
@@ -153,7 +157,7 @@ class XrayAgent:
                 self._remove_client(email)
                 state["revoked"] = sorted(set(state.get("revoked", [])) | {email})
         write_state(self.state_file, state)
-        return {"clientsRead": len(counters), "clientsRevoked": len(state.get("revoked", []))}
+        return {"clientsRead": len(counters), "revokedClients": sorted(state.get("revoked", []))}
 
 
 def main():
