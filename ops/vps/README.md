@@ -16,13 +16,14 @@ Aucun serveur n'est acheté ni contacté par ces fichiers. Ubuntu 24.04 LTS est 
 5. Téléverse directement sur le VPS le fichier JSON de compte de service Firebase dans `/etc/vpn-ti-mbi/secrets/firebase-service-account.json`, puis applique `sudo chown root:vpn-timbi ...` et `sudo chmod 640 ...`.
 6. Lance `sudo bash /opt/vpn-ti-mbi/ops/vps/install-backend.sh`.
 7. Installe le binaire Xray depuis une publication officielle vérifiée, puis lance `sudo bash /opt/vpn-ti-mbi/ops/vps/configure-xray.sh`.
-8. Crée directement sur le VPS /etc/default/vpn-ti-mbi-agent avec VPN_AGENT_TOKEN (jeton aléatoire fort), VPN_AGENT_API_URL=http://127.0.0.1:8081, XRAY_BIN et XRAY_API=127.0.0.1:10085. Protège ce fichier en 0600.
-9. Copie les unités monitor et agent dans /etc/systemd/system/, crée /var/lib/vpn-ti-mbi-agent pour l'utilisateur vpn-timbi, puis active le service agent et le timer de surveillance. Le jeton ne doit jamais être collé dans GitHub.
+8. Génère un jeton fort directement sur le VPS avec `openssl rand -hex 32`. Ajoute exactement la même valeur `VPN_AGENT_TOKEN=...` dans `/etc/default/vpn-ti-mbi-api` ET `/etc/default/vpn-ti-mbi-agent`. Le second fichier contient aussi `VPN_AGENT_API_URL=http://127.0.0.1:8081`, `XRAY_BIN=/usr/local/bin/xray` et `XRAY_API=127.0.0.1:10085`.
+9. Donne l'accès au groupe du service : `sudo chown root:vpn-timbi /etc/default/vpn-ti-mbi-api /etc/default/vpn-ti-mbi-agent` puis `sudo chmod 0640` sur les deux fichiers. Ne mets jamais le jeton dans GitHub.
+10. Copie les unités monitor et agent dans `/etc/systemd/system/`, crée `/var/lib/vpn-ti-mbi-agent` pour l'utilisateur `vpn-timbi`, puis exécute `sudo systemctl daemon-reload`, `sudo systemctl restart vpn-ti-mbi-api` et `sudo systemctl enable --now vpn-ti-mbi-agent.service vpn-ti-mbi-monitor.timer`.
 
 ## Secrets
 - `/etc/xray/config.json` : clé privée REALITY, root uniquement (0600).
 - `/etc/vpn-ti-mbi/secrets/firebase-service-account.json` : compte de service Firebase, root et groupe du service (0640).
-- `/etc/vpn-ti-mbi/alerts.env` : jeton Telegram et identifiant de chat, à créer manuellement sur le VPS (0600). Modèle : `TELEGRAM_BOT_TOKEN=...` et `TELEGRAM_CHAT_ID=...`.
+- `/etc/default/vpn-ti-mbi-api` et `/etc/default/vpn-ti-mbi-agent` : même jeton privé `VPN_AGENT_TOKEN`, lisible uniquement par root et le groupe du service (0640).
 - La génération de clés REALITY se fait sur le serveur par `xray x25519`. Les clés ne sont jamais affichées intégralement dans les logs ni commitées.
 
 ## Ce qui est préparé
