@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'services/app_startup.dart';
 import 'services/vpn_service.dart';
+import 'services/vpn_share_service.dart';
 
 const _navy = Color(0xFF0A0E27);
 const _panel = Color(0xFF141A3D);
@@ -27,6 +28,7 @@ class VpnTiMbiApp extends StatefulWidget {
 
   /// Utilisé par les tests pour ne pas appeler Firebase sur Internet.
   final StartupData? initialData;
+  final Future<VpnConnectionStatus> Function(String hwid)? connectionHandler;
 
   @override
   State<VpnTiMbiApp> createState() => _VpnTiMbiAppState();
@@ -302,6 +304,7 @@ class _UserGateState extends State<_UserGate> {
       name: _name,
       promo: _promo,
       firebaseConnected: widget.firebaseConnected,
+      connectionHandler: widget.connectionHandler,
     );
   }
 }
@@ -804,6 +807,7 @@ class UserHome extends StatefulWidget {
     required this.name,
     required this.promo,
     this.firebaseConnected = true,
+    this.connectionHandler,
     super.key,
   });
 
@@ -811,6 +815,7 @@ class UserHome extends StatefulWidget {
   final String name;
   final String promo;
   final bool firebaseConnected;
+  final Future<VpnConnectionStatus> Function(String hwid)? connectionHandler;
 
   @override
   State<UserHome> createState() => _UserHomeState();
@@ -853,7 +858,9 @@ class _UserHomeState extends State<UserHome> {
     if (_vpnStatus.state == VpnConnectionState.connecting) return;
     final shouldDisconnect = _vpnConnected;
     setState(() => _vpnStatus = const VpnConnectionStatus.connecting());
-    final status = shouldDisconnect ? await VpnService.instance.disconnect() : await VpnService.instance.connect();
+    final status = shouldDisconnect
+        ? await VpnService.instance.disconnect()
+        : await (widget.connectionHandler?.call(widget.hwid) ?? VpnService.instance.connectFromBackend(hwid: widget.hwid));
     if (!mounted) return;
     setState(() => _vpnStatus = status);
     if (status.state == VpnConnectionState.error && status.message.isNotEmpty) {
@@ -1108,12 +1115,48 @@ Widget _page(List<Widget> children) => ListView(
   Widget _shareTab() => _page([
         _header('Partage de connexion'),
         const SizedBox(height: 18),
-        const _Notice(
-          text:
-              'Le partage de connexion sera disponible après les prochaines mises à jour.',
-          color: _orange,
+        FutureBuilder<ShareProxyStatus>(
+          future: VpnShareService.getStatus(),
+          builder: (context, snapshot) {
+            final status = snapshot.data ?? const ShareProxyStatus.unavailable();
+            return Column(children: [
+              _shareProxyCard('HTTP', '44355', status.available && status.httpEnabled,
+                  status.httpUploadBytes, status.httpDownloadBytes),
+              const SizedBox(height: 12),
+              _shareProxyCard('SOCKS', '10808', status.available && status.socksEnabled,
+                  status.socksUploadBytes, status.socksDownloadBytes),
+              const SizedBox(height: 12),
+              const _Notice(
+                text: 'Le partage sera activé quand le tunnel VPN réel sera disponible. Aucun trafic ni Go ne sont comptés pour le moment.',
+                color: _orange,
+              ),
+            ]);
+          },
         ),
       ]);
+
+  Widget _shareProxyCard(String name, String port, bool enabled, int? upload, int? download) => _card(
+    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(children: [
+        Expanded(child: Text(name, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16))),
+        Switch(value: enabled, onChanged: null),
+      ]),
+      Text('Port : $port', style: const TextStyle(color: _muted)),
+      const SizedBox(height: 8),
+      Text('État : Indisponible', style: const TextStyle(color: _orange, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      Text('Envoyé : ${upload == null ? 'Indisponible' : _formatBytes(upload)}',
+          style: const TextStyle(color: _muted, fontSize: 12)),
+      Text('Reçu : ${download == null ? 'Indisponible' : _formatBytes(download)}',
+          style: const TextStyle(color: _muted, fontSize: 12)),
+    ]),
+  );
+
+  String _formatBytes(int bytes) {
+    if (bytes < 1024) return '$bytes octets';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} Ko';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} Mo';
+  }
 
   Widget _logsTab() => _page([
         _header('Événements de l’application'),
