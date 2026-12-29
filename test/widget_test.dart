@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show MethodChannel;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vpn_ti_mbi/main.dart';
 import 'package:vpn_ti_mbi/services/app_startup.dart';
+import 'package:vpn_ti_mbi/services/vpn_service.dart';
 
 // Les changements de ces tests déclenchent le contrôle Android complet dans GitHub Actions.
 const testStartup = StartupData(uid: 'test-anonymous-uid', hwid: 'TI-1234-ABCD-5678-EF90');
