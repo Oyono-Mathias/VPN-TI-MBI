@@ -6,45 +6,48 @@ service cloud.firestore {
     }
 
     // Le rôle Admin est une revendication Firebase personnalisée.
-    // Elle doit être attribuée uniquement par un serveur de confiance
-    // avec Firebase Admin SDK, jamais par l'application mobile.
+    // Seul un serveur de confiance utilisant Firebase Admin SDK peut l'attribuer.
     function isAdmin() {
       return signedIn() && request.auth.token.admin == true;
     }
 
-    // Une seule publication active désigne la version complète à utiliser.
-    // Les documents des versions brouillon ou anciennes restent invisibles
-    // aux utilisateurs ordinaires, même s'ils sont visibles dans leur collection.
+    // La version lue par le téléphone doit être exactement la version publiée.
     function isPublishedVersion(version) {
       return exists(/databases/$(database)/documents/config_publications/current)
         && get(/databases/$(database)/documents/config_publications/current).data.statut == 'publiee'
         && get(/databases/$(database)/documents/config_publications/current).data.version == version;
     }
 
-    // L'utilisateur lit uniquement les documents visibles de la version publiée.
-    // Le champ actif n'est volontairement PAS un filtre de lecture :
-    // un élément inactif doit rester visible mais être grisé dans l'application.
+    // User lit les éléments visibles de la version publiée, actifs ou non.
+    // Un élément actif=false reste lisible pour être affiché grisé.
+    // Admin peut lire aussi ses brouillons pour les préparer et les vérifier.
     match /modes_connexion/{modeId} {
-      allow get, list: if signedIn()
+      allow get, list: if isAdmin() || (
+        signedIn()
         && resource.data.visible == true
-        && isPublishedVersion(resource.data.config_version);
+        && isPublishedVersion(resource.data.config_version)
+      );
       allow create, update, delete: if isAdmin();
     }
 
     match /serveurs_vpn/{serverId} {
-      allow get, list: if signedIn()
+      allow get, list: if isAdmin() || (
+        signedIn()
         && resource.data.visible == true
-        && isPublishedVersion(resource.data.config_version);
+        && isPublishedVersion(resource.data.config_version)
+      );
       allow create, update, delete: if isAdmin();
     }
 
-    // Le téléphone peut lire uniquement le pointeur de publication publié.
-    // Les publications brouillon restent réservées à l'Admin.
+    // Le téléphone lit uniquement le document pointeur "current" publié.
+    // Admin peut lire les brouillons et gérer les publications.
     match /config_publications/{publicationId} {
-      allow get: if signedIn()
+      allow get: if isAdmin() || (
+        signedIn()
         && publicationId == 'current'
-        && resource.data.statut == 'publiee';
-      allow list: if false;
+        && resource.data.statut == 'publiee'
+      );
+      allow list: if isAdmin();
       allow create, update, delete: if isAdmin();
     }
 
