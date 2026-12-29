@@ -86,7 +86,10 @@ class VpnService {
     } on VpnConfigurationException {
       return const VpnConnectionStatus.disconnected('La configuration n’est pas valide. Connexion refusée.');
     } on VpnBackendException catch (error) {
-      if (error.code == 'VPN_ACCESS_DENIED') {
+      if (error.code == 'USER_NOT_FOUND') {
+        return const VpnConnectionStatus.disconnected('En attente d’activation par ton revendeur');
+      }
+      if (['VPN_ACCESS_DENIED', 'CONFIGURATION_UNAVAILABLE', 'INVALID_CONFIGURATION_SIGNATURE'].contains(error.code)) {
         return const VpnConnectionStatus.disconnected('La configuration n’est pas valide. Connexion refusée.');
       }
       return const VpnConnectionStatus.error('Connexion impossible pour le moment, réessaie');
