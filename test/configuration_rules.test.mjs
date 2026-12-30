@@ -211,3 +211,4 @@ test('28 — User ne lit pas un serveur visible d’une mauvaise version', async
 test('29 — Non connecté ne lit pas un serveur visible publié', async () => {
   await assertFails(getDoc(doc(anonDb(), 'serveurs_vpn/fr_paris_v68')));
 });
+
