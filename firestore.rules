@@ -58,7 +58,10 @@ service cloud.firestore {
           )
         )
         && data.protocole is string
-        && data.protocole in ['Request Tunnel', 'Xray', 'VLESS', 'Direct', 'À étudier']
+        && (
+          (data.nom_affiche == 'Direct' && data.protocole == 'Direct')
+          || (data.nom_affiche != 'Direct' && data.protocole in ['Request Tunnel', 'Xray', 'VLESS', 'À étudier'])
+        )
         && data.sous_titre is string
         && data.sous_titre in ['Request Tunnel', 'Direct', 'À étudier', 'Bientôt disponible', 'Disponible']
         && data.ordre is int && data.ordre >= 0
