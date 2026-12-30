@@ -66,7 +66,7 @@ La collection `config_publications` utilise deux documents fixes :
 | message | texte | vide, Configuration mise à jour, Nouvelle configuration disponible |
 | min_app_version | entier | Exemple : 66, jamais du texte |
 
-Les règles refusent toute tentative de mettre `current` en brouillon. Les utilisateurs et revendeurs ne peuvent pas lire `draft`.
+Les règles refusent toute tentative de mettre `current` en brouillon. Elles refusent aussi de publier une version si `draft` n'existe pas ou si sa version ne correspond pas à celle envoyée dans `current`. Les utilisateurs et revendeurs ne peuvent pas lire `draft`.
 
 ### Publication de la version 69
 
@@ -74,7 +74,7 @@ Les règles refusent toute tentative de mettre `current` en brouillon. Les utili
 2. Créer les documents `*_v69` de `serveurs_vpn`.
 3. Préparer `config_publications/draft` avec version 69 et statut brouillon.
 4. L'Admin vérifie que les deux ensembles v69 sont complets et cohérents.
-5. En dernier, modifier `config_publications/current` en une seule écriture : version 69, statut publiee, date de publication et version minimale entière.
+5. En dernier, modifier `config_publications/current` en une seule écriture : version 69, statut publiee, date de publication et version minimale entière. Les règles vérifient que `draft` existe encore, porte le statut brouillon et annonce exactement la version 69.
 6. Ne jamais supprimer les documents v68.
 
 Pendant toute la préparation, `current` reste publié en version 68 : les téléphones continuent donc à utiliser v68. Pour revenir en arrière, remettre `current.version` à 68 en une seule écriture, sans recréer ni écraser les documents v68.
@@ -163,7 +163,7 @@ Ces résultats sont les résultats attendus. Ils ne sont pas encore exécutés d
 
 - Règles et documentation corrigées dans le dépôt GitHub.
 - Aucun déploiement Firebase.
-- Les 22 cas ci-dessus sont des résultats attendus, pas des tests déjà exécutés dans le simulateur.
+- Les 22 cas ci-dessus sont des résultats attendus, pas des tests déjà exécutés dans le simulateur. Il reste à ajouter un test spécifique : publication refusée si la version de `draft` ne correspond pas à celle demandée dans `current`.
 - Aucun document réel créé dans Firestore.
 - Aucun écran NETWORK/SERVER ni étape 2 codé.
 - Aucun VPS, Blaze, secret ou tunnel VPN réel utilisé.
