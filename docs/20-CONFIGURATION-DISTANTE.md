@@ -215,7 +215,7 @@ Chaque document contient exactement ces 11 champs : `nom_affiche` (texte), `pays
 | `orange_cm_02_v68` | Orange Cameroun 02 | Cameroun | CM | Orange | À étudier | À étudier | 4 | true | false | false | 68 |
 | `cf_mode_01_v68` | Centrafrique Mode 01 | Centrafrique | CF | Non confirmé | À étudier | À étudier | 5 | true | false | false | 68 |
 | `cf_mode_02_v68` | Centrafrique Mode 02 | Centrafrique | CF | Non confirmé | À étudier | À étudier | 6 | true | false | false | 68 |
-| `direct_v68` | Direct | Tous | TOUS | Tous | Direct | Direct | 7 | true | false | false | 68 |
+| `direct_v68` | Direct | Tous | TOUS | Tous | Direct | Direct | 7 | true | true | false | 68 |
 
 Les deux modes Centrafrique restent inactifs et non recommandés parce que l'opérateur réel n'est pas confirmé. Tous les modes restent inactifs : choisir VLESS dans une future version ne prouvera pas à lui seul que le tunnel fonctionne.
 
@@ -230,14 +230,18 @@ Chaque document contient exactement ces 9 champs : `nom`, `pays`, `ville`, `stat
 
 Ces deux documents sont des emplacements de configuration, pas la preuve que des VPS existent ou sont joignables. Aucun champ d'adresse n'est ajouté.
 
+**Cas Direct :** `actif=true` est retenu pour le test, car Direct signifie utiliser la connexion normale du téléphone sans tunnel VPN ni serveur. Cela n'active aucun serveur. L'application actuelle ne lit pas encore ces documents Firestore ; cette valeur ne change donc pas le comportement de l'APK actuel.
+
 ### Collection `config_publications`
 
 Créer deux documents avec exactement les cinq champs : `version` (entier), `statut` (texte), `publiee_at` (date/heure), `message` (texte), `min_app_version` (entier).
 
+`min_app_version=151` correspond au numéro de build Android de la dernière version VPN TI MBI confirmée installée : `0.9.18+151`. C'est le numéro après le signe `+`, pas une version d'Ursa. Le build Android plus récent n'a pas encore été validé. Le contrôle automatique de ce champ n'est pas encore branché dans l'application.
+
 | ID | version | statut | publiee_at | message | min_app_version |
 |---|---:|---|---|---|---:|
-| `draft` | 68 | brouillon | null | Configuration mise à jour | 66 |
-| `current` | 68 | publiee | date/heure réelle de publication | Configuration mise à jour | 66 |
+| `draft` | 68 | brouillon | null | Configuration mise à jour | 151 |
+| `current` | 68 | publiee | date/heure réelle de publication | Configuration mise à jour | 151 |
 
 Créer d'abord `draft`. Créer ou mettre à jour `current` en dernier, avec une vraie valeur date/heure au moment de la publication. Ne jamais publier `current` avant que les 7 modes et les 2 serveurs v68 soient présents et vérifiés.
 
