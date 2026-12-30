@@ -110,6 +110,36 @@ jobs:
           cd .ci/libXray
           python3 build/main.py android
           test -s libXray.aar
+          # Retirer uniquement les sections de débogage DWARF des bibliothèques natives Xray.
+          # Les symboles nécessaires à l'exécution sont conservés (--strip-debug uniquement).
+          LLVM_STRIP="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          test -x "$LLVM_STRIP"
+          python3 - <<'PYSTRIP'
+          import os, subprocess, tempfile, zipfile
+          from pathlib import Path
+          aar = Path("libXray.aar")
+          strip = os.environ["ANDROID_NDK_HOME"] + "/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          before = aar.stat().st_size
+          with tempfile.TemporaryDirectory() as tmp:
+              root = Path(tmp)
+              with zipfile.ZipFile(aar) as source:
+                  source.extractall(root)
+              native = sorted(root.glob("jni/**/*.so"))
+              if not native:
+                  raise SystemExit("Aucune bibliothèque native Xray trouvée dans libXray.aar.")
+              for library in native:
+                  subprocess.run([strip, "--strip-debug", str(library)], check=True)
+              rebuilt = root / "libXray-stripped.aar"
+              with zipfile.ZipFile(rebuilt, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as output:
+                  for path in sorted(root.rglob("*")):
+                      if path.is_file() and path != rebuilt:
+                          output.write(path, path.relative_to(root).as_posix())
+              aar.write_bytes(rebuilt.read_bytes())
+          after = aar.stat().st_size
+          print(f"AAR Xray avant retrait DWARF : {before} octets")
+          print(f"AAR Xray après retrait DWARF : {after} octets")
+          print(f"Réduction AAR : {before - after} octets")
+          PYSTRIP
           python3 - <<'PY'
           import sys, zipfile
           with zipfile.ZipFile("libXray.aar") as aar:
@@ -240,8 +270,24 @@ jobs:
                   sys.exit(1)
               print(f"APK : architecture native {abis[0]} uniquement")
           PYAPKABI
+          # Afficher la taille exacte et les plus gros fichiers avant le contrôle.
+          APK_SIZE_BYTES="$(stat -c%s "$ARM64_APK")"
+          echo "Taille exacte APK avant signature vérifiée : $APK_SIZE_BYTES octets"
+          export ARM64_APK
+          python3 - <<'PYAPKSIZE'
+          import os, zipfile
+          with zipfile.ZipFile(os.environ["ARM64_APK"]) as apk:
+              entries = sorted(
+                  (item for item in apk.infolist() if not item.is_dir()),
+                  key=lambda item: item.file_size,
+                  reverse=True,
+              )
+              print("15 plus gros fichiers embarqués (taille décompressée) :")
+              for item in entries[:15]:
+                  print(f"{item.file_size} octets | compressé {item.compress_size} | {item.filename}")
+          PYAPKSIZE
           # Refuser tout APK qui dépasse la taille cible.
-          if [[ "$(stat -c%s "$ARM64_APK")" -gt 50000000 ]]; then
+          if [[ "$APK_SIZE_BYTES" -gt 50000000 ]]; then
             echo "::error::APK trop volumineux (> 50 000 000 octets). Livraison interdite."
             exit 1
           fi
