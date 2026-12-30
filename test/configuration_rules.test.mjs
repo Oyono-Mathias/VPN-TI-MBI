@@ -198,7 +198,7 @@ test('25 — Admin actif écrit un serveur valide', async () => {
   })));
 });
 test('26 — Admin ne peut pas écrire un mode avec un mauvais identifiant', async () => {
-  await assertFails(setDoc(doc(adminDb(), 'mtn_cm_01_v69'), mode({ config_version: 69 })));
+  await assertFails(setDoc(doc(adminDb(), 'modes_connexion/mauvais_v69'), mode({ config_version: 69 })));
 });
 test('27 — Admin ne peut pas écrire un mode avec une mauvaise combinaison pays/opérateur', async () => {
   await assertFails(setDoc(doc(adminDb(), 'modes_connexion/mtn_cm_01_v69'), mode({
