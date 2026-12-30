@@ -270,8 +270,24 @@ jobs:
                   sys.exit(1)
               print(f"APK : architecture native {abis[0]} uniquement")
           PYAPKABI
+          # Afficher la taille exacte et les plus gros fichiers avant le contrôle.
+          APK_SIZE_BYTES="$(stat -c%s "$ARM64_APK")"
+          echo "Taille exacte APK avant signature vérifiée : $APK_SIZE_BYTES octets"
+          export ARM64_APK
+          python3 - <<'PYAPKSIZE'
+          import os, zipfile
+          with zipfile.ZipFile(os.environ["ARM64_APK"]) as apk:
+              entries = sorted(
+                  (item for item in apk.infolist() if not item.is_dir()),
+                  key=lambda item: item.file_size,
+                  reverse=True,
+              )
+              print("15 plus gros fichiers embarqués (taille décompressée) :")
+              for item in entries[:15]:
+                  print(f"{item.file_size} octets | compressé {item.compress_size} | {item.filename}")
+          PYAPKSIZE
           # Refuser tout APK qui dépasse la taille cible.
-          if [[ "$(stat -c%s "$ARM64_APK")" -gt 50000000 ]]; then
+          if [[ "$APK_SIZE_BYTES" -gt 50000000 ]]; then
             echo "::error::APK trop volumineux (> 50 000 000 octets). Livraison interdite."
             exit 1
           fi
