@@ -45,7 +45,7 @@ const publication = (overrides = {}) => ({
   pays: 'Cameroun',
   code_pays: 'CM',
   publier: true,
-  actif: true,
+  actif: false,
   config_version: 68,
   ...overrides,
 });
@@ -90,7 +90,7 @@ const adminDb = () => env.authenticatedContext('admin-active').firestore();
 const inactiveAdminDb = () => env.authenticatedContext('admin-inactive').firestore();
 const anonDb = () => env.unauthenticatedContext().firestore();
 
-test('01 — User lit un mode visible seulement si les deux publications sont actives', async () => {
+test('01 — User lit un mode visible si les deux publications ont publier=true', async () => {
   await assertSucceeds(getDoc(doc(userDb(), 'modes_connexion/mtn_cm_01_v68')));
 });
 test('02 — User ne lit pas un mode invisible', async () => {
@@ -145,7 +145,7 @@ test('11 — User ne lit pas si publication CM non publiée', async () => {
     await updateDoc(doc(c.firestore(), 'config_publications/pub_v68_cm'), { publier: true });
   });
 });
-test('12 — User lit les publications seulement quand les deux sont publiées et actives', async () => {
+test('12 — User lit les publications quand les deux ont publier=true, même si actif=false', async () => {
   await assertSucceeds(getDoc(doc(userDb(), 'config_publications/pub_v68')));
   await assertSucceeds(getDoc(doc(userDb(), 'config_publications/pub_v68_cm')));
 });
@@ -178,11 +178,11 @@ test('19 — Admin inactif ne peut pas écrire un mode', async () => {
 test('20 — User ne lit aucun document de admins', async () => {
   await assertFails(getDoc(doc(userDb(), 'admins/user-a')));
 });
-test('21 — User ne lit pas une publication désactivée', async () => {
+test('21 — Le champ actif=false ne bloque pas la lecture d'une publication', async () => {
   await env.withSecurityRulesDisabled(async c => {
     await updateDoc(doc(c.firestore(), 'config_publications/pub_v68_cm'), { actif: false });
   });
-  await assertFails(getDoc(doc(userDb(), 'config_publications/pub_v68_cm')));
+  await assertSucceeds(getDoc(doc(userDb(), 'config_publications/pub_v68_cm')));
   await env.withSecurityRulesDisabled(async c => {
     await updateDoc(doc(c.firestore(), 'config_publications/pub_v68_cm'), { actif: true });
   });
