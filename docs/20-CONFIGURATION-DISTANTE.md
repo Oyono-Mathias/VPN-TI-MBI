@@ -12,7 +12,7 @@ Chaque document de configuration porte sa version dans son identifiant Firestore
 | modes_connexion | `mtn_cm_01_v68` | `mtn_cm_01_v69` |
 | serveurs_vpn | `fr_paris_v68` | `fr_paris_v69` |
 
-Le champ `config_version` est un entier et doit correspondre au suffixe `_vN` de l'identifiant. Les règles vérifient cette correspondance. Les documents v68 restent conservés après publication de v69. Il est interdit de réutiliser un identifiant d'une ancienne version pour écrire une nouvelle version.
+Le champ `config_version` est un entier et doit correspondre au suffixe `_vN` de l'identifiant. Les règles vérifient cette correspondance et lient chaque préfixe au nom exact du mode : par exemple `mtn_cm_01_v68` ne peut contenir que MTN Cameroun 01. Les documents v68 restent conservés après publication de v69. Il est interdit de réutiliser un identifiant d'une ancienne version pour écrire une nouvelle version.
 
 ## 2. Champs de `modes_connexion`
 
