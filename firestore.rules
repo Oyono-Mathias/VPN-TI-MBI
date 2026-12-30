@@ -74,7 +74,7 @@ service cloud.firestore {
         && serverId.matches('.*_v' + string(data.config_version) + '$');
     }
 
-    function validPublication(data, publicationId) {
+    function draftMatchesVersion(version) {\n      return exists(/databases/$(database)/documents/config_publications/draft)\n        && get(/databases/$(database)/documents/config_publications/draft).data.statut == 'brouillon'\n        && get(/databases/$(database)/documents/config_publications/draft).data.version == version;\n    }\n\n    function validPublication(data, publicationId) {
       return data.keys().hasAll([
           'version', 'statut', 'publiee_at', 'message', 'min_app_version'
         ])
@@ -132,7 +132,7 @@ service cloud.firestore {
         && resource.data.statut == 'publiee'
       );
       allow list: if isAdmin();
-      allow create, update: if isAdmin() && validPublication(request.resource.data, publicationId);
+      allow create, update: if isAdmin()\n        && validPublication(request.resource.data, publicationId)\n        && (publicationId == 'draft' || draftMatchesVersion(request.resource.data.version));
       allow delete: if false;
     }
 
