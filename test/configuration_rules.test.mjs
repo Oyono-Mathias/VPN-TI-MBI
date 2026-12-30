@@ -178,7 +178,7 @@ test('19 — Admin inactif ne peut pas écrire un mode', async () => {
 test('20 — User ne lit aucun document de admins', async () => {
   await assertFails(getDoc(doc(userDb(), 'admins/user-a')));
 });
-test('21 — Le champ actif=false ne bloque pas la lecture d'une publication', async () => {
+test('21 — actif=false ne bloque pas la lecture de la publication', async () => {
   await env.withSecurityRulesDisabled(async c => {
     await updateDoc(doc(c.firestore(), 'config_publications/pub_v68_cm'), { actif: false });
   });
