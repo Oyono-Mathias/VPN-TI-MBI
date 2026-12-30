@@ -15,15 +15,15 @@ service cloud.firestore {
     }
 
     // Une version est ouverte seulement si les deux publications (générale et CM)
-    // existent, portent la même version et sont toutes les deux publiées et actives.
+    // existent, portent la même version et ont toutes les deux publier == true.
+    // Le champ actif est conservé dans les documents mais n'autorise ni ne bloque la lecture.
     function publicationIsActive(publicationId, version) {
       return exists(/databases/$(database)/documents/config_publications/$(publicationId))
         && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.version == version
         && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.config_version == version
         && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.pays == 'Cameroun'
         && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.code_pays == 'CM'
-        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.publier == true
-        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.actif == true;
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.publier == true;
     }
 
     function isPublishedVersion(version) {
@@ -141,7 +141,6 @@ service cloud.firestore {
       allow get: if isAdmin() || (
         signedIn()
         && resource.data.publier == true
-        && resource.data.actif == true
         && isPublishedVersion(resource.data.version)
       );
       allow list: if isAdmin();
