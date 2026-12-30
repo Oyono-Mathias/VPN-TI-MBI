@@ -16,7 +16,7 @@ const mode = (overrides = {}) => ({
   pays: 'Cameroun',
   code_pays: 'CM',
   operateur: 'MTN',
-  protocole: 'Xray',
+  protocole: 'VLESS',
   sous_titre: 'Disponible',
   ordre: 1,
   visible: true,
