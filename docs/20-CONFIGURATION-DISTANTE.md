@@ -90,11 +90,11 @@ Documents : `pub_v68` et `pub_v68_cm`.
 - `pub_v68` : autorisation générale de publication de la version 68.
 - `pub_v68_cm` : autorisation de publication pour le Cameroun.
 
-**Règle de sécurité :** un User ou un Revendeur ne lit aucun mode ni serveur tant que les deux documents existent, portent la même version que les données, indiquent Cameroun / CM et ont tous les deux `publier = true` et `actif = true`.
+**Règle de sécurité :** un User ou un Revendeur ne lit aucun mode ni serveur tant que les deux documents existent, portent la même version que les données, indiquent Cameroun / CM et ont tous les deux `publier = true`. Le champ `actif` est conservé pour le schéma, mais il n'a aucun effet sur l'autorisation de publication ni sur la lecture.
 
-Les valeurs actuellement indiquées sont `publier = false` et `actif = false`. Donc la lecture User/Revendeur doit être refusée actuellement. Ce comportement est volontaire : la configuration n'est pas publiée.
+Les valeurs actuellement indiquées sont `publier = false` et `actif = false`. Donc la lecture User/Revendeur doit être refusée actuellement. Ce comportement est volontaire : la configuration n'est pas publiée. Le champ `actif` peut rester `false` : il n'est pas utilisé pour décider si la publication est ouverte.
 
-Pour publier, l'Admin actif devra activer les deux documents avec des écritures contrôlées. L'accès ne s'ouvrira qu'une fois les deux documents actifs et publiés. Si un seul est activé, l'accès reste refusé. Il n'y a pas besoin d'un document `current` supplémentaire dans ce modèle.
+Pour publier, il suffit de passer `publier` à `true` dans chacun des deux documents : `pub_v68` et `pub_v68_cm`. Cela représente deux changements manuels au total. Le champ `actif` reste inchangé et n'a aucun effet sur cette décision. Si un seul des deux champs `publier` est à `true`, l'accès reste refusé. Il n'y a pas besoin d'un document `current` supplémentaire dans ce modèle.
 
 Pour une version future, les identifiants suivront le même principe : `pub_v69` et `pub_v69_cm`, avec `version = 69` et `config_version = 69`. Les documents v68 restent conservés.
 
@@ -118,11 +118,11 @@ Les règles ne sont pas des filtres. Les requêtes User/Revendeur doivent conten
 
 1. Vérifier les 7 modes et les 2 serveurs déjà présents. Ne pas les recréer.
 2. Vérifier les deux documents `pub_v68` et `pub_v68_cm`. Ne pas les recréer.
-3. Laisser `publier = false` ou `actif = false` tant que la validation n'est pas terminée.
+3. Laisser `publier = false` dans les deux documents tant que la validation n'est pas terminée. Le champ `actif` ne commande pas la publication.
 4. Faire valider les règles et les tests du simulateur.
 5. L'utilisateur publie lui-même les règles dans Firebase Console, après validation architecte.
 6. L'Admin active la publication uniquement après les contrôles convenus.
-7. Vérifier qu'un User peut lire les modes/serveurs uniquement quand les deux publications sont actives et publiées.
+7. Vérifier qu'un User peut lire les modes/serveurs uniquement quand les deux documents ont publier=true, quelle que soit la valeur de actif.
 
 Aucune règle n'est publiée par cette modification GitHub. Modifier GitHub ne modifie pas les règles déjà publiées dans Firebase Console.
 
@@ -132,7 +132,7 @@ Le fichier `test/configuration_rules.test.mjs` contient 29 tests adaptés aux id
 
 | N° | Contrôle | Attendu |
 |---:|---|---|
-| 01 | User lit un mode visible avec les deux publications actives | Autorisé |
+| 01 | User lit un mode visible avec les deux champs publier=true | Autorisé |
 | 02 | User lit un mode invisible | Refusé |
 | 03 | User lit un mode v69 alors que la publication v69 n'existe pas | Refusé |
 | 04 | User crée ou modifie un mode | Refusé |
@@ -143,7 +143,7 @@ Le fichier `test/configuration_rules.test.mjs` contient 29 tests adaptés aux id
 | 09 | User lit un serveur invisible | Refusé |
 | 10 | User lit un serveur visible mais inactif | Autorisé |
 | 11 | Publication CM non publiée | Lecture des modes refusée |
-| 12 | User lit les deux documents de publication actifs | Autorisé |
+| 12 | User lit les deux documents de publication avec publier=true, même si actif=false | Autorisé |
 | 13 | User modifie une publication | Refusé |
 | 14 | Revendeur supprime un mode | Refusé |
 | 15 | Admin actif lit un document de préparation v69 | Autorisé |
@@ -152,7 +152,7 @@ Le fichier `test/configuration_rules.test.mjs` contient 29 tests adaptés aux id
 | 18 | User liste les modes avec visible=true et config_version=68 | Autorisé |
 | 19 | Admin inactif écrit un mode | Refusé |
 | 20 | User lit un document de admins | Refusé |
-| 21 | Publication CM inactive | Lecture publication refusée |
+| 21 | actif=false sur la publication CM | Lecture publication autorisée si publier=true |
 | 22 | Admin ajoute un champ secret non prévu à un mode | Refusé |
 | 23 | ID de publication v68 avec version 69 | Refusé |
 | 24 | User crée ou modifie un document Admin | Refusé |
@@ -162,7 +162,7 @@ Le fichier `test/configuration_rules.test.mjs` contient 29 tests adaptés aux id
 | 28 | User lit un serveur v69 non publié | Refusé |
 | 29 | Non connecté lit un serveur visible publié | Refusé |
 
-Le tableau « obtenu » sera rempli seulement après exécution réelle du workflow GitHub Actions. Aucun résultat ne sera déclaré réussi avant que GitHub confirme le résultat.
+Le test 21 vérifie explicitement que `actif=false` ne bloque pas la lecture. Le tableau « obtenu » sera rempli seulement après exécution réelle du workflow GitHub Actions. Aucun résultat ne sera déclaré réussi avant que GitHub confirme le résultat.
 
 ## 8. Sauvegarde historique de l'ancienne règle
 
