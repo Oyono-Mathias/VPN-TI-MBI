@@ -1,8 +1,8 @@
-name: Simulateur Firestore — 29 tests
+name: Simulateur Firestore — 29 tests v68 simplifié
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
     paths:
       - 'firestore.rules'
       - 'firebase.json'
@@ -33,5 +33,5 @@ jobs:
           node-version: '22'
       - name: Installer les dépendances
         run: npm install --no-audit --no-fund
-      - name: Lancer uniquement le simulateur Firestore et les 29 tests
+      - name: Lancer uniquement le simulateur Firestore et les 29 tests v68
         run: npx firebase emulators:exec --only firestore --project demo-vpn-ti-mbi "node --test --test-concurrency=1 test/configuration_rules.test.mjs"
