@@ -6,7 +6,7 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Le premier Admin est inscrit manuellement dans admins/{uid} depuis Firebase Console.
+    // Admin actif défini manuellement dans admins/{uid}.
     function isAdmin() {
       return signedIn()
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
@@ -14,10 +14,21 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
     }
 
+    // Une version est ouverte seulement si les deux publications (générale et CM)
+    // existent, portent la même version et sont toutes les deux publiées et actives.
+    function publicationIsActive(publicationId, version) {
+      return exists(/databases/$(database)/documents/config_publications/$(publicationId))
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.version == version
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.config_version == version
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.pays == 'Cameroun'
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.code_pays == 'CM'
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.publier == true
+        && get(/databases/$(database)/documents/config_publications/$(publicationId)).data.actif == true;
+    }
+
     function isPublishedVersion(version) {
-      return exists(/databases/$(database)/documents/config_publications/current)
-        && get(/databases/$(database)/documents/config_publications/current).data.statut == 'publiee'
-        && get(/databases/$(database)/documents/config_publications/current).data.version == version;
+      return publicationIsActive('pub_v' + string(version), version)
+        && publicationIsActive('pub_v' + string(version) + '_cm', version);
     }
 
     function validMode(data, modeId) {
@@ -30,116 +41,83 @@ service cloud.firestore {
           'sous_titre', 'ordre', 'visible', 'actif', 'recommande', 'config_version'
         ])
         && data.nom_affiche is string
+        && data.pays == 'Cameroun'
+        && data.code_pays == 'CM'
         && (
-          (
-            data.nom_affiche in ['MTN Cameroun 01', 'MTN Cameroun 02']
-            && data.pays == 'Cameroun'
-            && data.code_pays == 'CM'
-            && data.operateur == 'MTN'
-          )
-          || (
-            data.nom_affiche in ['Orange Cameroun 01', 'Orange Cameroun 02']
-            && data.pays == 'Cameroun'
-            && data.code_pays == 'CM'
-            && data.operateur == 'Orange'
-          )
-          || (
-            data.nom_affiche in ['Centrafrique Mode 01', 'Centrafrique Mode 02']
-            && data.pays == 'Centrafrique'
-            && data.code_pays == 'CF'
-            && data.operateur == 'Non confirmé'
-          )
-          || (
-            data.nom_affiche == 'Direct'
-            && data.pays == 'Tous'
-            && data.code_pays == 'TOUS'
-            && data.operateur == 'Tous'
-            && data.protocole == 'Direct'
-          )
+          (data.nom_affiche in ['MTN Cameroun 01', 'MTN Cameroun 02'] && data.operateur == 'MTN')
+          || (data.nom_affiche in [
+            'Orange Cameroun 01', 'Orange Cameroun 02', 'Orange Cameroun 03',
+            'Orange Cameroun 04', 'Orange Cameroun 05'
+          ] && data.operateur == 'Orange')
         )
         && data.protocole is string
-        && (
-          (data.nom_affiche == 'Direct' && data.protocole == 'Direct')
-          || (data.nom_affiche != 'Direct' && data.protocole in ['VLESS', 'Request Tunnel', 'À étudier'])
-        )
+        && data.protocole in ['VLESS', 'Request Tunnel', 'À étudier']
         && data.sous_titre is string
-        && data.sous_titre in ['Request Tunnel', 'Direct', 'À étudier', 'Bientôt disponible', 'Disponible']
-        && data.ordre is int && data.ordre >= 0
+        && data.sous_titre in ['Request Tunnel', 'À étudier', 'Bientôt disponible', 'Disponible']
+        && data.ordre is int && data.ordre >= 1 && data.ordre <= 7
         && data.visible is bool
         && data.actif is bool
         && data.recommande is bool
         && data.config_version is int && data.config_version >= 1
         && (
-          (data.nom_affiche == 'MTN Cameroun 01' && modeId.matches('mtn_cm_01_v' + string(data.config_version)))
-          || (data.nom_affiche == 'MTN Cameroun 02' && modeId.matches('mtn_cm_02_v' + string(data.config_version)))
-          || (data.nom_affiche == 'Orange Cameroun 01' && modeId.matches('orange_cm_01_v' + string(data.config_version)))
-          || (data.nom_affiche == 'Orange Cameroun 02' && modeId.matches('orange_cm_02_v' + string(data.config_version)))
-          || (data.nom_affiche == 'Centrafrique Mode 01' && modeId.matches('cf_mode_01_v' + string(data.config_version)))
-          || (data.nom_affiche == 'Centrafrique Mode 02' && modeId.matches('cf_mode_02_v' + string(data.config_version)))
-          || (data.nom_affiche == 'Direct' && modeId.matches('direct_v' + string(data.config_version)))
+          (data.nom_affiche == 'MTN Cameroun 01' && modeId == 'mtn_cm_01_v' + string(data.config_version))
+          || (data.nom_affiche == 'MTN Cameroun 02' && modeId == 'mtn_cm_02_v' + string(data.config_version))
+          || (data.nom_affiche == 'Orange Cameroun 01' && modeId == 'orange_cm_01_v' + string(data.config_version))
+          || (data.nom_affiche == 'Orange Cameroun 02' && modeId == 'orange_cm_02_v' + string(data.config_version))
+          || (data.nom_affiche == 'Orange Cameroun 03' && modeId == 'orange_cm_03_v' + string(data.config_version))
+          || (data.nom_affiche == 'Orange Cameroun 04' && modeId == 'orange_cm_04_v' + string(data.config_version))
+          || (data.nom_affiche == 'Orange Cameroun 05' && modeId == 'orange_cm_05_v' + string(data.config_version))
         );
     }
 
     function validServer(data, serverId) {
       return data.keys().hasAll([
-          'nom', 'pays', 'ville', 'statut', 'ordre',
-          'visible', 'actif', 'config_version', 'charge_niveau'
+          'nom_affiche', 'pays', 'code_pays', 'ordre',
+          'visible', 'actif', 'config_version'
         ])
         && data.keys().hasOnly([
-          'nom', 'pays', 'ville', 'statut', 'ordre',
-          'visible', 'actif', 'config_version', 'charge_niveau'
+          'nom_affiche', 'pays', 'code_pays', 'ordre',
+          'visible', 'actif', 'config_version'
         ])
+        && data.pays == 'Cameroun'
+        && data.code_pays == 'CM'
         && (
-          (data.nom == 'France' && data.pays == 'France' && data.ville == 'Paris'
-            && serverId.matches('fr_paris_v' + string(data.config_version)))
-          || (data.nom == 'Allemagne' && data.pays == 'Allemagne' && data.ville == 'Francfort'
-            && serverId.matches('de_francfort_v' + string(data.config_version)))
+          (data.nom_affiche == 'Serveur VPN 01'
+            && serverId == 'srv_01_v' + string(data.config_version))
+          || (data.nom_affiche == 'Serveur VPN 02'
+            && serverId == 'srv_02_v' + string(data.config_version))
         )
-        && data.statut is string && data.statut in ['en_ligne', 'hors_ligne', 'indisponible']
-        && data.ordre is int && data.ordre >= 0
+        && data.ordre is int && data.ordre >= 1 && data.ordre <= 2
         && data.visible is bool
         && data.actif is bool
-        && data.config_version is int && data.config_version >= 1
-        && data.charge_niveau is string && data.charge_niveau in ['faible', 'moyen', 'plein'];
-    }
-
-    function draftMatchesVersion(version) {
-      return exists(/databases/$(database)/documents/config_publications/draft)
-        && get(/databases/$(database)/documents/config_publications/draft).data.statut == 'brouillon'
-        && get(/databases/$(database)/documents/config_publications/draft).data.version == version;
+        && data.config_version is int && data.config_version >= 1;
     }
 
     function validPublication(data, publicationId) {
       return data.keys().hasAll([
-          'version', 'statut', 'publiee_at', 'message', 'min_app_version'
+          'version', 'pays', 'code_pays', 'publier', 'actif', 'config_version'
         ])
         && data.keys().hasOnly([
-          'version', 'statut', 'publiee_at', 'message', 'min_app_version'
+          'version', 'pays', 'code_pays', 'publier', 'actif', 'config_version'
         ])
         && data.version is int && data.version >= 1
-        && data.message is string && data.message in [
-          '', 'Configuration mise à jour', 'Nouvelle configuration disponible'
-        ]
-        && data.min_app_version is int && data.min_app_version >= 1
+        && data.pays == 'Cameroun'
+        && data.code_pays == 'CM'
+        && data.publier is bool
+        && data.actif is bool
+        && data.config_version is int
+        && data.config_version == data.version
         && (
-          (publicationId == 'current'
-            && data.statut == 'publiee'
-            && data.publiee_at is timestamp)
-          || (publicationId == 'draft'
-            && data.statut == 'brouillon'
-            && (data.publiee_at == null || data.publiee_at is timestamp))
+          publicationId == 'pub_v' + string(data.version)
+          || publicationId == 'pub_v' + string(data.version) + '_cm'
         );
     }
 
     match /admins/{adminUid} {
-      // Aucun compte, même Admin, ne lit ou n'écrit cette collection depuis l'application.
-      // Le propriétaire du projet crée le document depuis Firebase Console.
       allow read, write: if false;
     }
 
     match /modes_connexion/{modeId} {
-      // User et Revendeur connectés lisent seulement les modes visibles de current.
-      // Admin actif peut aussi lire les documents de préparation.
       allow get, list: if isAdmin() || (
         signedIn()
         && resource.data.visible == true
@@ -160,30 +138,26 @@ service cloud.firestore {
     }
 
     match /config_publications/{publicationId} {
-      // current doit rester publié. draft est lisible uniquement par Admin actif.
       allow get: if isAdmin() || (
         signedIn()
-        && publicationId == 'current'
-        && resource.data.statut == 'publiee'
+        && resource.data.publier == true
+        && resource.data.actif == true
+        && isPublishedVersion(resource.data.version)
       );
       allow list: if isAdmin();
       allow create, update: if isAdmin()
-        && validPublication(request.resource.data, publicationId)
-        && (publicationId == 'draft' || draftMatchesVersion(request.resource.data.version));
+        && validPublication(request.resource.data, publicationId);
       allow delete: if false;
     }
 
     match /users/{userId} {
-      // get uniquement sur son propre document ; list est interdit pour empêcher l'énumération des clients.
       allow get: if signedIn() && request.auth.uid == userId;
       allow list, create, update, delete: if false;
-
       match /{nested=**} {
         allow read, write: if false;
       }
     }
 
-    // Tout accès non déclaré ci-dessus est refusé.
     match /{document=**} {
       allow read, write: if false;
     }
