@@ -2,7 +2,7 @@ name: Simulateur Firestore — 29 tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
     paths:
       - 'firestore.rules'
       - 'firebase.json'
