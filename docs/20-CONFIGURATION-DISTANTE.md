@@ -73,7 +73,7 @@ La collection `config_publications` utilise deux documents fixes :
 | statut | texte | publiee pour current ; brouillon pour draft |
 | publiee_at | timestamp | obligatoire pour current ; null ou timestamp pour draft |
 | message | texte | vide, Configuration mise à jour, Nouvelle configuration disponible |
-| min_app_version | entier | Exemple : 66, jamais du texte |
+| min_app_version | entier | Numéro de build Android minimal, exemple : 151 |
 
 Les règles refusent toute tentative de mettre `current` en brouillon. Elles refusent aussi de publier une version si `draft` n'existe pas ou si sa version ne correspond pas à celle envoyée dans `current`. Les utilisateurs et revendeurs ne peuvent pas lire `draft`.
 
