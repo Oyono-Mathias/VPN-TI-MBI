@@ -208,9 +208,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Partage de connexion'), findsOneWidget);
     expect(find.text('HTTP'), findsOneWidget);
-    expect(find.text('44355'), findsOneWidget);
+    expect(find.text('Port : 44355'), findsOneWidget);
     expect(find.text('SOCKS'), findsOneWidget);
-    expect(find.text('10808'), findsOneWidget);
+    expect(find.text('Port : 10808'), findsOneWidget);
     expect(find.text('État : Indisponible'), findsNWidgets(2));
     await tester.tap(find.text('Logs'));
     await tester.pumpAndSettle();
