@@ -237,7 +237,7 @@ Le déploiement n'est pas autorisé à ce stade. Voici le plan qui sera suivi un
 
 Important : ne clique pas sur Publish maintenant. Le dépôt GitHub et Firebase Console sont deux endroits différents. Modifier GitHub ne déploie pas automatiquement les règles Firestore.
 
-## 12. Données v68 proposées — à créer après déploiement et validation
+## 12. Données v68 — création manuelle autorisée après publication et test de l’APK 151
 
 Aucune adresse IP, aucun nom de domaine et aucun secret serveur ne sont inclus. Les documents ci-dessous sont une base prudente : les modes et serveurs restent inactifs tant que leur fonctionnement réel n'a pas été vérifié.
 
@@ -285,7 +285,7 @@ Créer d'abord `draft`. Créer ou mettre à jour `current` en dernier, avec une 
 
 ## 13. État du projet
 
-- FAIT : ancienne règle complète sauvegardée dans la section 10, avec son commit source exact ; fichier `firestore.rules` vérifié ; les 29 tests Firestore Emulator sont réussis sur un commit contenant exactement le même fichier de règles ; accès direct des collections backend refusé par défaut.
-- EN COURS : préparation de la publication manuelle des règles par le propriétaire du projet avec son architecte. Aucun déploiement effectué par l'assistant.
-- RESTE À FAIRE : l'utilisateur et son architecte publient les règles, puis vérifient le résultat dans Firebase Console et testent l'APK 151. Ne pas créer les données v68 avant validation. Ne pas commencer l'étape 2.
-- BUILD 169 : échec du contrôle du code Flutter ; tests Flutter et APK non exécutés. À traiter séparément après le déploiement des règles, sans mélanger les deux sujets.
+- FAIT : ancienne règle complète sauvegardée dans la section 10, avec son commit source exact ; règles Firestore publiées manuellement par le propriétaire du projet ; fichier `firestore.rules` vérifié ; les 29 tests Firestore Emulator sont réussis sur un commit contenant exactement le même fichier de règles ; test de l’APK `0.9.18+151` réussi sans problème ; accès direct des collections backend refusé par défaut.
+- EN COURS : création manuelle des 11 documents v68 par le propriétaire, un document à la fois et dans l’ordre indiqué à la section 12. Le document 1 `modes_connexion/mtn_cm_01_v68` est en cours de création ; il doit être vérifié avant de passer au document 2.
+- RESTE À FAIRE : vérifier les 11 documents ; créer `config_publications/current` en dernier avec `statut = publiee` et un vrai Timestamp ; ne pas commencer l’étape 2.
+- BUILD 169 : échec du contrôle du code Flutter ; tests Flutter et APK non exécutés. À traiter après le contrôle des données v68, sans mélanger les deux sujets.
