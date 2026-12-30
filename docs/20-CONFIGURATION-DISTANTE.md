@@ -285,6 +285,7 @@ Créer d'abord `draft`. Créer ou mettre à jour `current` en dernier, avec une 
 
 ## 13. État du projet
 
-- FAIT : 29 tests du simulateur réussis lors de la dernière exécution connue ; plan et données v68 documentés ici.
-- EN COURS : retrait de Xray de la liste de protocoles, mise à jour du test et nouvelle exécution des 29 tests.
-- RESTE À FAIRE : vérifier le nouveau résultat des tests, puis attendre ton accord séparé avant tout déploiement. Aucune étape 2.
+- FAIT : ancienne règle complète sauvegardée dans la section 10, avec son commit source exact ; fichier `firestore.rules` vérifié ; les 29 tests Firestore Emulator sont réussis sur un commit contenant exactement le même fichier de règles ; accès direct des collections backend refusé par défaut.
+- EN COURS : préparation de la publication manuelle des règles par le propriétaire du projet avec son architecte. Aucun déploiement effectué par l'assistant.
+- RESTE À FAIRE : l'utilisateur et son architecte publient les règles, puis vérifient le résultat dans Firebase Console et testent l'APK 151. Ne pas créer les données v68 avant validation. Ne pas commencer l'étape 2.
+- BUILD 169 : échec du contrôle du code Flutter ; tests Flutter et APK non exécutés. À traiter séparément après le déploiement des règles, sans mélanger les deux sujets.
