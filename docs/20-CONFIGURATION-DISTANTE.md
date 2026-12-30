@@ -186,7 +186,45 @@ Les 29 tests ont été exécutés dans Firestore Emulator après la correction d
 
 Ces tests renforcent les contrôles d'identifiant, de cohérence des données, de version et de connexion.
 
-## 10. Plan de déploiement — aucune action à faire maintenant
+## 10. Retour arrière — sauvegarde exacte de l'ancienne règle
+
+La règle ci-dessous est la copie intégrale de l'ancien fichier `firestore.rules`, récupérée dans le commit GitHub `60c262ea545d988ff9803c30a928da28ad71166a`. Elle constitue la sauvegarde de retour arrière. Elle ferme les accès aux collections autres que le document personnel de l'utilisateur connecté ; elle autorise seulement la lecture de son propre document `users/{uid}`. Toutes les écritures directes du téléphone sont refusées.
+
+**Ancien fichier — copie intégrale :**
+
+```text
+rules_version = '2';
+service cloud.firestore {
+  match /databases/$(database)/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Le client ne peut lire que son propre document, identifié par UID Firebase.
+    match /users/{userId} {
+      allow get, list: if signedIn() && request.auth.uid == userId;
+      // Toutes les écritures client sont interdites, y compris quota, statut et revendeur.
+      allow create, update, delete: if false;
+
+      // Aucune sous-collection n'est accessible tant que les droits précis
+      // n'ont pas été ajoutés et testés avec le backend.
+      match /{nested=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // Codes, revendeurs, admins, recharges, historique et serveurs :
+    // accès fermé par défaut. Le backend de confiance sera ajouté ensuite.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+```
+
+Pour revenir en arrière après une publication qui pose problème : ouvrir Firebase Console > Firestore Database > Rules, remplacer tout le contenu par le bloc ci-dessus, puis publier. Ne faire ce retour arrière que si un test important échoue et après avoir confirmé avec l'architecte. Cette sauvegarde ne contient aucune donnée Firestore.
+
+## 11. Plan de déploiement — aucune action à faire maintenant
 
 Le déploiement n'est pas autorisé à ce stade. Voici le plan qui sera suivi uniquement après ton accord séparé.
 
@@ -199,7 +237,7 @@ Le déploiement n'est pas autorisé à ce stade. Voici le plan qui sera suivi un
 
 Important : ne clique pas sur Publish maintenant. Le dépôt GitHub et Firebase Console sont deux endroits différents. Modifier GitHub ne déploie pas automatiquement les règles Firestore.
 
-## 11. Données v68 proposées — à créer après déploiement et validation
+## 12. Données v68 proposées — à créer après déploiement et validation
 
 Aucune adresse IP, aucun nom de domaine et aucun secret serveur ne sont inclus. Les documents ci-dessous sont une base prudente : les modes et serveurs restent inactifs tant que leur fonctionnement réel n'a pas été vérifié.
 
@@ -245,7 +283,7 @@ Créer deux documents avec exactement les cinq champs : `version` (entier), `sta
 
 Créer d'abord `draft`. Créer ou mettre à jour `current` en dernier, avec une vraie valeur date/heure au moment de la publication. Ne jamais publier `current` avant que les 7 modes et les 2 serveurs v68 soient présents et vérifiés.
 
-## 12. État du projet
+## 13. État du projet
 
 - FAIT : 29 tests du simulateur réussis lors de la dernière exécution connue ; plan et données v68 documentés ici.
 - EN COURS : retrait de Xray de la liste de protocoles, mise à jour du test et nouvelle exécution des 29 tests.
