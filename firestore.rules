@@ -6,8 +6,7 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Le document admins/{uid} est créé manuellement dans Firebase Console.
-    // Les règles peuvent le consulter avec get(), sans autoriser sa lecture depuis l'application.
+    // Le premier Admin est inscrit manuellement dans admins/{uid} depuis Firebase Console.
     function isAdmin() {
       return signedIn()
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
@@ -30,12 +29,21 @@ service cloud.firestore {
           'nom_affiche', 'pays', 'code_pays', 'operateur', 'protocole',
           'sous_titre', 'ordre', 'visible', 'actif', 'recommande', 'config_version'
         ])
-        && data.nom_affiche is string && data.nom_affiche.size() > 0 && data.nom_affiche.size() <= 60
-        && data.pays is string && data.pays.size() > 0 && data.pays.size() <= 40
+        && data.nom_affiche is string
+        && data.nom_affiche in [
+          'MTN Cameroun 01', 'MTN Cameroun 02',
+          'Orange Cameroun 01', 'Orange Cameroun 02',
+          'MTN Centrafrique 01', 'MTN Centrafrique 02',
+          'Orange Centrafrique 01', 'Orange Centrafrique 02',
+          'Direct'
+        ]
+        && data.pays is string && data.pays in ['Cameroun', 'Centrafrique', 'France', 'Allemagne', 'Tous']
         && data.code_pays is string && data.code_pays in ['CM', 'CF', 'FR', 'DE', 'TOUS']
         && data.operateur is string && data.operateur in ['MTN', 'Orange', 'Tous']
         && data.protocole is string && data.protocole in ['VLESS', 'WireGuard', 'Direct', 'Xray']
-        && data.sous_titre is string && data.sous_titre in ['Request Tunnel', 'Direct', 'À étudier', 'Bientôt disponible', 'Disponible']
+        && data.sous_titre is string && data.sous_titre in [
+          'Request Tunnel', 'Direct', 'À étudier', 'Bientôt disponible', 'Disponible'
+        ]
         && data.ordre is int && data.ordre >= 0
         && data.visible is bool
         && data.actif is bool
@@ -53,9 +61,9 @@ service cloud.firestore {
           'nom', 'pays', 'ville', 'statut', 'ordre', 'auto',
           'visible', 'actif', 'config_version', 'charge_niveau'
         ])
-        && data.nom is string && data.nom.size() > 0 && data.nom.size() <= 40
-        && data.pays is string && data.pays.size() > 0 && data.pays.size() <= 40
-        && data.ville is string && data.ville.size() <= 40
+        && data.nom is string && data.nom in ['Auto', 'France', 'Allemagne', 'Paris', 'Francfort']
+        && data.pays is string && data.pays in ['France', 'Allemagne']
+        && data.ville is string && data.ville in ['', 'Paris', 'Francfort']
         && data.statut is string && data.statut in ['en_ligne', 'hors_ligne', 'indisponible']
         && data.ordre is int && data.ordre >= 0
         && data.auto is bool
@@ -67,26 +75,36 @@ service cloud.firestore {
     }
 
     function validPublication(data, publicationId) {
-      return data.keys().hasAll(['version', 'statut', 'publiee_at', 'message', 'min_app_version'])
-        && data.keys().hasOnly(['version', 'statut', 'publiee_at', 'message', 'min_app_version'])
+      return data.keys().hasAll([
+          'version', 'statut', 'publiee_at', 'message', 'min_app_version'
+        ])
+        && data.keys().hasOnly([
+          'version', 'statut', 'publiee_at', 'message', 'min_app_version'
+        ])
         && data.version is int && data.version >= 1
-        && data.message is string && data.message.size() <= 160
+        && data.message is string && data.message in [
+          '', 'Configuration mise à jour', 'Nouvelle configuration disponible'
+        ]
         && data.min_app_version is int && data.min_app_version >= 1
-        && (data.publiee_at == null || data.publiee_at is timestamp)
         && (
-          (publicationId == 'current' && data.statut == 'publiee' && data.publiee_at is timestamp)
-          || (publicationId == 'draft' && data.statut == 'brouillon')
+          (publicationId == 'current'
+            && data.statut == 'publiee'
+            && data.publiee_at is timestamp)
+          || (publicationId == 'draft'
+            && data.statut == 'brouillon'
+            && (data.publiee_at == null || data.publiee_at is timestamp))
         );
     }
 
     match /admins/{adminUid} {
-      // Personne ne lit les documents Admin depuis l'application.
-      // Personne ne peut les créer, modifier ou supprimer depuis l'application.
-      // Création manuelle uniquement dans Firebase Console.
+      // Aucun compte, même Admin, ne lit ou n'écrit cette collection depuis l'application.
+      // Le propriétaire du projet crée le document depuis Firebase Console.
       allow read, write: if false;
     }
 
     match /modes_connexion/{modeId} {
+      // User et Revendeur connectés lisent seulement les modes visibles de current.
+      // Admin actif peut aussi lire les documents de préparation.
       allow get, list: if isAdmin() || (
         signedIn()
         && resource.data.visible == true
@@ -107,8 +125,7 @@ service cloud.firestore {
     }
 
     match /config_publications/{publicationId} {
-      // Les utilisateurs et revendeurs ne lisent que current publié.
-      // draft est réservé à l'Admin.
+      // current doit rester publié. draft est lisible uniquement par Admin actif.
       allow get: if isAdmin() || (
         signedIn()
         && publicationId == 'current'
@@ -120,7 +137,7 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      // Lecture d'un document précis uniquement, jamais de liste de clients.
+      // get uniquement sur son propre document ; list est interdit pour empêcher l'énumération des clients.
       allow get: if signedIn() && request.auth.uid == userId;
       allow list, create, update, delete: if false;
 
@@ -129,7 +146,7 @@ service cloud.firestore {
       }
     }
 
-    // Tout ce qui n'est pas explicitement autorisé reste interdit.
+    // Tout accès non déclaré ci-dessus est refusé.
     match /{document=**} {
       allow read, write: if false;
     }
