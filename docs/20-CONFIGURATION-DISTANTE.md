@@ -16,15 +16,15 @@ Le champ `config_version` est un entier et doit correspondre au suffixe `_vN` de
 
 ## 2. Champs de `modes_connexion`
 
-Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté. Les champs texte sont limités à des valeurs autorisées pour éviter qu'une adresse, une clé ou un secret soit ajouté par erreur.
+Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté.
 
 | Champ | Type | Valeurs autorisées |
 |---|---|---|
-| nom_affiche | texte | MTN Cameroun 01, MTN Cameroun 02, Orange Cameroun 01, Orange Cameroun 02, MTN Centrafrique 01, MTN Centrafrique 02, Orange Centrafrique 01, Orange Centrafrique 02, Direct |
-| pays | texte | Cameroun, Centrafrique, France, Allemagne, Tous |
-| code_pays | texte | CM, CF, FR, DE, TOUS |
-| operateur | texte | MTN, Orange, Tous |
-| protocole | texte | VLESS, WireGuard, Direct, Xray |
+| nom_affiche | texte | MTN Cameroun 01, MTN Cameroun 02, Orange Cameroun 01, Orange Cameroun 02, Centrafrique Mode 01, Centrafrique Mode 02, Direct |
+| pays | texte | Cameroun, Centrafrique, Tous |
+| code_pays | texte | CM, CF, TOUS |
+| operateur | texte | MTN, Orange, Non confirmé, Tous |
+| protocole | texte | Request Tunnel, Xray, VLESS, Direct, À étudier |
 | sous_titre | texte | Request Tunnel, Direct, À étudier, Bientôt disponible, Disponible |
 | ordre | entier | 0 ou plus |
 | visible | booléen | true / false |
@@ -32,24 +32,33 @@ Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté. L
 | recommande | booléen | true / false |
 | config_version | entier | 1 ou plus, égal à la version dans l'identifiant |
 
+Les règles vérifient les combinaisons exactes suivantes :
+- MTN Cameroun 01/02 : pays Cameroun, code CM, opérateur MTN.
+- Orange Cameroun 01/02 : pays Cameroun, code CM, opérateur Orange.
+- Centrafrique Mode 01/02 : pays Centrafrique, code CF, opérateur « Non confirmé ». Cela indique que l'opérateur réel n'est pas encore renseigné.
+- Direct : pays Tous, code TOUS, opérateur Tous et protocole Direct.
+
+Xray est le logiciel qui fait fonctionner le tunnel ; VLESS est un protocole que ce logiciel peut utiliser. Ce sont donc deux choses différentes.
+
 ## 3. Champs de `serveurs_vpn`
 
-Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté.
+Pour ce test, seuls les serveurs France et Allemagne sont des documents. « Auto » n'est pas un document ni un nom de serveur : c'est un choix dans l'application.
 
 | Champ | Type | Valeurs autorisées |
 |---|---|---|
-| nom | texte | Auto, France, Allemagne, Paris, Francfort |
+| nom | texte | France, Allemagne |
 | pays | texte | France, Allemagne |
-| ville | texte | vide, Paris, Francfort |
+| ville | texte | Paris, Francfort |
 | statut | texte | en_ligne, hors_ligne, indisponible |
 | ordre | entier | 0 ou plus |
-| auto | booléen | true / false |
 | visible | booléen | true / false |
 | actif | booléen | true / false |
 | config_version | entier | 1 ou plus, égal à la version dans l'identifiant |
 | charge_niveau | texte | faible, moyen, plein |
 
-Aucune adresse IP, aucun nom d'hôte, port, clé, token, mot de passe ou champ secret n'est prévu. Les règles refusent tout champ supplémentaire et les valeurs texte non autorisées.
+Les combinaisons autorisées sont France / France / Paris avec un identifiant `fr_paris_vN`, ou Allemagne / Allemagne / Francfort avec un identifiant `de_francfort_vN`. Aucun champ `auto` n'est enregistré.
+
+Dans l'application, Auto choisit parmi les serveurs visibles, actifs et en ligne celui qui a le plus petit `ordre`. Si aucun serveur ne répond à ces conditions, aucun serveur n'est choisi.
 
 ## 4. Publications : `current` et `draft`
 
@@ -130,34 +139,35 @@ Cela ne nécessite ni Blaze ni Cloud Functions. Il faut toutefois que le compte 
 
 Les règles Firestore ne sont pas des filtres : une requête sans les filtres requis est refusée en entier, pas partiellement exécutée.
 
-## 8. Résultats attendus des 22 tests du simulateur
+## 8. Résultats attendus des 23 tests du simulateur
 
-Ces résultats sont les résultats attendus. Ils ne sont pas encore exécutés dans le simulateur Firestore.
+Ces résultats sont les résultats attendus à comparer au simulateur. Ils ne sont pas encore exécutés.
 
 | N° | Cas | Résultat attendu |
 |---:|---|---|
-| 1 | User connecté lit un mode visible v68 lorsque current publie v68 | AUTORISÉ |
-| 2 | User connecté lit un mode invisible v68 | REFUSÉ |
-| 3 | User connecté lit un mode v69 alors que current publie v68 | REFUSÉ |
-| 4 | User crée ou modifie un mode | REFUSÉ |
-| 5 | Revendeur crée ou modifie un serveur | REFUSÉ |
-| 6 | Admin actif écrit un mode avec champs autorisés et bons types | AUTORISÉ |
-| 7 | Utilisateur non connecté lit un mode | REFUSÉ |
-| 8 | User lit un mode visible publié mais actif=false | AUTORISÉ |
-| 9 | User lit un serveur invisible | REFUSÉ |
-| 10 | User lit un serveur visible publié mais actif=false | AUTORISÉ |
-| 11 | User lit current lorsque son statut est brouillon | REFUSÉ |
-| 12 | User lit current lorsque son statut est publiee | AUTORISÉ |
-| 13 | User modifie current | REFUSÉ |
-| 14 | Revendeur supprime un mode | REFUSÉ |
-| 15 | Admin actif lit un document de configuration brouillon/non publié | AUTORISÉ |
-| 16 | Compte connecté sans document Admin actif tente une écriture Admin | REFUSÉ |
-| 17 | User demande la liste des modes sans filtre visible/version publiée | REFUSÉ |
-| 18 | User demande les modes avec visible=true et config_version=version publiée | AUTORISÉ |
-| 19 | Document admins/{uid} existe avec active=false ; ce compte tente d'écrire un mode | REFUSÉ |
-| 20 | User tente de lire un document de la collection admins | REFUSÉ |
-| 21 | User tente de lire config_publications/draft | REFUSÉ |
-| 22 | Admin actif écrit un mode avec un champ secret supplémentaire | REFUSÉ |
+| 1 | User connecté lit un mode visible v68 lorsque current publie v68 | Autorisé |
+| 2 | User connecté lit un mode invisible v68 | Refusé |
+| 3 | User connecté lit un mode v69 alors que current publie v68 | Refusé |
+| 4 | User crée ou modifie un mode | Refusé |
+| 5 | Revendeur crée ou modifie un serveur | Refusé |
+| 6 | Admin actif écrit un mode valide, par exemple MTN Cameroun 01 avec pays Cameroun, code CM, opérateur MTN | Autorisé |
+| 7 | Utilisateur non connecté lit un mode | Refusé |
+| 8 | User lit un mode visible publié mais actif=false | Autorisé |
+| 9 | User lit un serveur invisible | Refusé |
+| 10 | User lit un serveur visible publié mais actif=false | Autorisé |
+| 11 | User lit current lorsque son statut est brouillon | Refusé |
+| 12 | User lit current lorsque son statut est publiee | Autorisé |
+| 13 | User modifie current | Refusé |
+| 14 | Revendeur supprime un mode | Refusé |
+| 15 | Admin actif lit un document de configuration brouillon/non publié | Autorisé |
+| 16 | Compte connecté sans document Admin actif tente une écriture Admin | Refusé |
+| 17 | User demande la liste des modes sans filtre visible et version publiée | Refusé |
+| 18 | User demande les modes avec visible=true et config_version=version publiée | Autorisé |
+| 19 | Document admins/{uid} existe avec active=false ; ce compte tente d'écrire un mode | Refusé |
+| 20 | User tente de lire un document de la collection admins | Refusé |
+| 21 | User tente de lire config_publications/draft | Refusé |
+| 22 | Admin actif écrit un mode avec un champ secret supplémentaire | Refusé |
+| 23 | Admin tente de publier current en version 69 alors que draft est en version 68 | Refusé |
 
 ## 9. Limites et état
 
@@ -167,4 +177,4 @@ Ces résultats sont les résultats attendus. Ils ne sont pas encore exécutés d
 - Aucun document réel créé dans Firestore.
 - Aucun écran NETWORK/SERVER ni étape 2 codé.
 - Aucun VPS, Blaze, secret ou tunnel VPN réel utilisé.
-- Les listes autorisées de noms, pays, villes et messages sont volontairement fermées. Si une nouvelle valeur doit être ajoutée plus tard, il faudra d'abord modifier les règles et faire valider cette modification.
+- Les listes autorisées de noms, pays, villes, opérateurs et messages sont volontairement fermées. Si une nouvelle valeur doit être ajoutée plus tard, il faudra d'abord modifier les règles et faire valider cette modification.
