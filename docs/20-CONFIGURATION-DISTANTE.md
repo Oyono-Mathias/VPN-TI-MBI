@@ -24,7 +24,7 @@ Tous les champs sont obligatoires. Aucun champ supplémentaire n'est accepté.
 | pays | texte | Cameroun, Centrafrique, Tous |
 | code_pays | texte | CM, CF, TOUS |
 | operateur | texte | MTN, Orange, Non confirmé, Tous |
-| protocole | texte | Request Tunnel, Xray, VLESS, Direct, À étudier |
+| protocole | texte | VLESS, Request Tunnel, Direct, À étudier |
 | sous_titre | texte | Request Tunnel, Direct, À étudier, Bientôt disponible, Disponible |
 | ordre | entier | 0 ou plus |
 | visible | booléen | true / false |
@@ -38,7 +38,7 @@ Les règles vérifient les combinaisons exactes suivantes :
 - Centrafrique Mode 01/02 : pays Centrafrique, code CF, opérateur « Non confirmé ». Cela indique que l'opérateur réel n'est pas encore renseigné.
 - Direct : pays Tous, code TOUS, opérateur Tous et protocole Direct.
 
-Pour les modes autres que Direct, les protocoles autorisés sont Request Tunnel, Xray, VLESS ou À étudier ; le protocole Direct est réservé au mode Direct. Xray est le logiciel qui fait fonctionner le tunnel ; VLESS est un protocole que ce logiciel peut utiliser. Ce sont donc deux choses différentes.
+Pour les modes autres que Direct, les protocoles autorisés sont VLESS, Request Tunnel ou À étudier. Le protocole Direct est réservé au mode Direct. Xray est le moteur logiciel qui fait fonctionner le tunnel ; il n'est pas une valeur du champ `protocole`. VLESS est la méthode de connexion utilisée par ce moteur.
 
 ## 3. Champs de `serveurs_vpn`
 
@@ -139,42 +139,110 @@ Cela ne nécessite ni Blaze ni Cloud Functions. Il faut toutefois que le compte 
 
 Les règles Firestore ne sont pas des filtres : une requête sans les filtres requis est refusée en entier, pas partiellement exécutée.
 
-## 8. Résultats attendus des 23 tests du simulateur
+## 8. Résultats vérifiés des 29 tests du simulateur
 
-Ces résultats sont les résultats attendus à comparer au simulateur. Ils ne sont pas encore exécutés.
+Les 29 tests ont été exécutés dans Firestore Emulator après la correction du test 26. Ils sont tous réussis : 29 réussis, 0 échoué.
 
-| N° | Cas | Résultat attendu |
-|---:|---|---|
-| 1 | User connecté lit un mode visible v68 lorsque current publie v68 | Autorisé |
-| 2 | User connecté lit un mode invisible v68 | Refusé |
-| 3 | User connecté lit un mode v69 alors que current publie v68 | Refusé |
-| 4 | User crée ou modifie un mode | Refusé |
-| 5 | Revendeur crée ou modifie un serveur | Refusé |
-| 6 | Admin actif écrit un mode valide, par exemple MTN Cameroun 01 avec pays Cameroun, code CM, opérateur MTN | Autorisé |
-| 7 | Utilisateur non connecté lit un mode | Refusé |
-| 8 | User lit un mode visible publié mais actif=false | Autorisé |
-| 9 | User lit un serveur invisible | Refusé |
-| 10 | User lit un serveur visible publié mais actif=false | Autorisé |
-| 11 | User lit current lorsque son statut est brouillon | Refusé |
-| 12 | User lit current lorsque son statut est publiee | Autorisé |
-| 13 | User modifie current | Refusé |
-| 14 | Revendeur supprime un mode | Refusé |
-| 15 | Admin actif lit un document de configuration brouillon/non publié | Autorisé |
-| 16 | Compte connecté sans document Admin actif tente une écriture Admin | Refusé |
-| 17 | User demande la liste des modes sans filtre visible et version publiée | Refusé |
-| 18 | User demande les modes avec visible=true et config_version=version publiée | Autorisé |
-| 19 | Document admins/{uid} existe avec active=false ; ce compte tente d'écrire un mode | Refusé |
-| 20 | User tente de lire un document de la collection admins | Refusé |
-| 21 | User tente de lire config_publications/draft | Refusé |
-| 22 | Admin actif écrit un mode avec un champ secret supplémentaire | Refusé |
-| 23 | Admin tente de publier current en version 69 alors que draft est en version 68 | Refusé |
+| N° | Test | Attendu | Obtenu |
+|---:|---|---|---|
+| 1 | User lit un mode visible de la version publiée | Autorisé | Autorisé — réussi |
+| 2 | User ne lit pas un mode invisible | Refusé | Refusé — réussi |
+| 3 | User ne lit pas un mode d’une version non publiée | Refusé | Refusé — réussi |
+| 4 | User ne crée ni ne modifie un mode | Refusé | Refusé — réussi |
+| 5 | Revendeur ne crée ni ne modifie un serveur | Refusé | Refusé — réussi |
+| 6 | Admin actif écrit un mode valide | Autorisé | Autorisé — réussi |
+| 7 | Non connecté ne lit pas un mode | Refusé | Refusé — réussi |
+| 8 | User lit un mode visible publié même si inactif | Autorisé | Autorisé — réussi |
+| 9 | User ne lit pas un serveur invisible | Refusé | Refusé — réussi |
+| 10 | User lit un serveur visible publié même si inactif | Autorisé | Autorisé — réussi |
+| 11 | User ne lit pas current si son statut est brouillon | Refusé | Refusé — réussi |
+| 12 | User lit current publié | Autorisé | Autorisé — réussi |
+| 13 | User ne modifie pas current | Refusé | Refusé — réussi |
+| 14 | Revendeur ne supprime pas un mode | Refusé | Refusé — réussi |
+| 15 | Admin actif lit un document de configuration non publié | Autorisé | Autorisé — réussi |
+| 16 | Compte connecté sans droit Admin ne peut pas écrire un mode | Refusé | Refusé — réussi |
+| 17 | Vraie requête liste sans filtres visibles/version | Refusé | Refusé — réussi |
+| 18 | Vraie requête liste visible=true et config_version=68 | Autorisé | Autorisé — réussi |
+| 19 | Admin inactif ne peut pas écrire un mode | Refusé | Refusé — réussi |
+| 20 | User ne lit aucun document de admins | Refusé | Refusé — réussi |
+| 21 | User ne lit pas config_publications/draft | Refusé | Refusé — réussi |
+| 22 | Admin ne peut pas écrire un mode avec un champ supplémentaire | Refusé | Refusé — réussi |
+| 23 | Admin ne publie pas v69 si draft reste en v68 | Refusé | Refusé — réussi |
+| 24 | User ne crée ni ne modifie son document dans admins | Refusé | Refusé — réussi |
+| 25 | Admin actif écrit un serveur valide | Autorisé | Autorisé — réussi |
+| 26 | Admin ne peut pas écrire un mode avec un mauvais identifiant | Refusé | Refusé — réussi |
+| 27 | Admin ne peut pas écrire un mode avec une mauvaise combinaison pays/opérateur | Refusé | Refusé — réussi |
+| 28 | User ne lit pas un serveur visible d’une mauvaise version | Refusé | Refusé — réussi |
+| 29 | Non connecté ne lit pas un serveur visible publié | Refusé | Refusé — réussi |
 
-## 9. Limites et état
+## 9. Les quatre tests ajoutés après les 25 premiers
 
-- Règles et documentation corrigées dans le dépôt GitHub.
-- Aucun déploiement Firebase.
-- Les 22 cas ci-dessus sont des résultats attendus, pas des tests déjà exécutés dans le simulateur. Il reste à ajouter un test spécifique : publication refusée si la version de `draft` ne correspond pas à celle demandée dans `current`.
-- Aucun document réel créé dans Firestore.
-- Aucun écran NETWORK/SERVER ni étape 2 codé.
-- Aucun VPS, Blaze, secret ou tunnel VPN réel utilisé.
-- Les listes autorisées de noms, pays, villes, opérateurs et messages sont volontairement fermées. Si une nouvelle valeur doit être ajoutée plus tard, il faudra d'abord modifier les règles et faire valider cette modification.
+| Test | Pourquoi il a été ajouté |
+|---:|---|
+| 26 | Vérifier qu'un Admin ne peut pas choisir un identifiant de document qui ne correspond à aucun mode connu. Cela évite les documents mal nommés. |
+| 27 | Vérifier qu'un Admin ne peut pas enregistrer un pays, un code pays et un opérateur qui ne correspondent pas. Cela évite une configuration incohérente. |
+| 28 | Vérifier qu'un téléphone ne peut pas lire un serveur d'une version future qui n'est pas encore publiée. |
+| 29 | Vérifier qu'un téléphone non connecté ne peut pas lire les serveurs, même s'ils sont visibles et publiés. |
+
+Ces tests renforcent les contrôles d'identifiant, de cohérence des données, de version et de connexion.
+
+## 10. Plan de déploiement — aucune action à faire maintenant
+
+Le déploiement n'est pas autorisé à ce stade. Voici le plan qui sera suivi uniquement après ton accord séparé.
+
+1. **Sauvegarde :** dans GitHub, ouvrir le dépôt VPN TI MBI, branche `main`, puis ouvrir `firestore.rules`. Copier tout le fichier dans une note privée du téléphone. Faire la même chose pour `docs/20-CONFIGURATION-DISTANTE.md`. Garder aussi les SHA des anciennes versions.
+2. **Vérification :** contrôler que les deux fichiers modifiés sont bien ceux validés et que le test automatique est vert. Ne pas toucher à Firebase Console à cette étape.
+3. **Déploiement des règles :** ce sera une action distincte. Sur téléphone, ouvrir Firebase Console, choisir le projet VPN TI MBI, ouvrir Firestore Database puis Rules. Sauvegarder le contenu affiché avant toute modification. Coller le contenu complet validé de `firestore.rules`, puis cliquer sur Publish uniquement après accord explicite.
+4. **Contrôle :** vérifier que Firebase confirme la publication sans erreur. Tester ensuite les lectures autorisées et les refus attendus. Ne pas créer de documents avant cette vérification.
+5. **Retour arrière :** si un test essentiel échoue, retourner dans Firestore Database > Rules, remettre le contenu de sauvegarde exact, puis cliquer sur Publish. Cela restaure les anciennes règles. Ne pas supprimer de données.
+6. **Données :** les documents v68 seront créés seulement après validation des règles et avec les valeurs indiquées ci-dessous. La publication de `current` sera faite en dernier.
+
+Important : ne clique pas sur Publish maintenant. Le dépôt GitHub et Firebase Console sont deux endroits différents. Modifier GitHub ne déploie pas automatiquement les règles Firestore.
+
+## 11. Données v68 proposées — à créer après déploiement et validation
+
+Aucune adresse IP, aucun nom de domaine et aucun secret serveur ne sont inclus. Les documents ci-dessous sont une base prudente : les modes et serveurs restent inactifs tant que leur fonctionnement réel n'a pas été vérifié.
+
+### Collection `modes_connexion`
+
+Chaque document contient exactement ces 11 champs : `nom_affiche` (texte), `pays` (texte), `code_pays` (texte), `operateur` (texte), `protocole` (texte), `sous_titre` (texte), `ordre` (nombre entier), `visible` (vrai/faux), `actif` (vrai/faux), `recommande` (vrai/faux), `config_version` (nombre entier).
+
+| ID du document | nom_affiche | pays | code_pays | operateur | protocole | sous_titre | ordre | visible | actif | recommande | config_version |
+|---|---|---|---|---|---|---|---:|---|---|---|---:|
+| `mtn_cm_01_v68` | MTN Cameroun 01 | Cameroun | CM | MTN | À étudier | À étudier | 1 | true | false | false | 68 |
+| `mtn_cm_02_v68` | MTN Cameroun 02 | Cameroun | CM | MTN | À étudier | À étudier | 2 | true | false | false | 68 |
+| `orange_cm_01_v68` | Orange Cameroun 01 | Cameroun | CM | Orange | À étudier | À étudier | 3 | true | false | false | 68 |
+| `orange_cm_02_v68` | Orange Cameroun 02 | Cameroun | CM | Orange | À étudier | À étudier | 4 | true | false | false | 68 |
+| `cf_mode_01_v68` | Centrafrique Mode 01 | Centrafrique | CF | Non confirmé | À étudier | À étudier | 5 | true | false | false | 68 |
+| `cf_mode_02_v68` | Centrafrique Mode 02 | Centrafrique | CF | Non confirmé | À étudier | À étudier | 6 | true | false | false | 68 |
+| `direct_v68` | Direct | Tous | TOUS | Tous | Direct | Direct | 7 | true | false | false | 68 |
+
+Les deux modes Centrafrique restent inactifs et non recommandés parce que l'opérateur réel n'est pas confirmé. Tous les modes restent inactifs : choisir VLESS dans une future version ne prouvera pas à lui seul que le tunnel fonctionne.
+
+### Collection `serveurs_vpn`
+
+Chaque document contient exactement ces 9 champs : `nom`, `pays`, `ville`, `statut`, `ordre`, `visible`, `actif`, `config_version`, `charge_niveau`.
+
+| ID du document | nom | pays | ville | statut | ordre | visible | actif | config_version | charge_niveau |
+|---|---|---|---|---|---:|---|---|---:|---|
+| `fr_paris_v68` | France | France | Paris | indisponible | 1 | true | false | 68 | faible |
+| `de_francfort_v68` | Allemagne | Allemagne | Francfort | indisponible | 2 | true | false | 68 | faible |
+
+Ces deux documents sont des emplacements de configuration, pas la preuve que des VPS existent ou sont joignables. Aucun champ d'adresse n'est ajouté.
+
+### Collection `config_publications`
+
+Créer deux documents avec exactement les cinq champs : `version` (entier), `statut` (texte), `publiee_at` (date/heure), `message` (texte), `min_app_version` (entier).
+
+| ID | version | statut | publiee_at | message | min_app_version |
+|---|---:|---|---|---|---:|
+| `draft` | 68 | brouillon | null | Configuration mise à jour | 66 |
+| `current` | 68 | publiee | date/heure réelle de publication | Configuration mise à jour | 66 |
+
+Créer d'abord `draft`. Créer ou mettre à jour `current` en dernier, avec une vraie valeur date/heure au moment de la publication. Ne jamais publier `current` avant que les 7 modes et les 2 serveurs v68 soient présents et vérifiés.
+
+## 12. État du projet
+
+- FAIT : 29 tests du simulateur réussis lors de la dernière exécution connue ; plan et données v68 documentés ici.
+- EN COURS : retrait de Xray de la liste de protocoles, mise à jour du test et nouvelle exécution des 29 tests.
+- RESTE À FAIRE : vérifier le nouveau résultat des tests, puis attendre ton accord séparé avant tout déploiement. Aucune étape 2.
