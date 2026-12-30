@@ -1,6 +1,6 @@
 # Configuration distante VPN TI MBI — schéma réel v68
 
-**État : adaptation proposée dans une branche GitHub de travail. Aucune règle n'a été publiée dans Firebase.**
+**État : étape 1 terminée. Les règles de main ont été publiées manuellement dans Firebase par le propriétaire. La publication v68 est ouverte (`publier = true` dans `pub_v68` et `pub_v68_cm`). Le champ `actif` reste `false` et n'intervient pas dans l'autorisation.**
 **Périmètre : Cameroun uniquement.**
 **Version : 68.**
 
@@ -92,7 +92,7 @@ Documents : `pub_v68` et `pub_v68_cm`.
 
 **Règle de sécurité :** un User ou un Revendeur ne lit aucun mode ni serveur tant que les deux documents existent, portent la même version que les données, indiquent Cameroun / CM et ont tous les deux `publier = true`. Le champ `actif` est conservé pour le schéma, mais il n'a aucun effet sur l'autorisation de publication ni sur la lecture.
 
-Les valeurs actuellement indiquées sont `publier = false` et `actif = false`. Donc la lecture User/Revendeur doit être refusée actuellement. Ce comportement est volontaire : la configuration n'est pas publiée. Le champ `actif` peut rester `false` : il n'est pas utilisé pour décider si la publication est ouverte.
+État initial avant publication : `publier = false` et `actif = false`. **État confirmé par le propriétaire le 30/12/2026 :** `publier = true` dans `pub_v68` et `pub_v68_cm`, tandis que `actif = false` dans les deux documents. Les deux conditions de publication sont donc remplies. Le champ `actif` peut rester `false` : il n'est pas utilisé pour décider si la publication est ouverte.
 
 Pour publier, il suffit de passer `publier` à `true` dans chacun des deux documents : `pub_v68` et `pub_v68_cm`. Cela représente deux changements manuels au total. Le champ `actif` reste inchangé et n'a aucun effet sur cette décision. Si un seul des deux champs `publier` est à `true`, l'accès reste refusé. Il n'y a pas besoin d'un document `current` supplémentaire dans ce modèle.
 
@@ -116,15 +116,14 @@ Les règles ne sont pas des filtres. Les requêtes User/Revendeur doivent conten
 
 ## 6. Publication et retour arrière
 
-1. Vérifier les 7 modes et les 2 serveurs déjà présents. Ne pas les recréer.
-2. Vérifier les deux documents `pub_v68` et `pub_v68_cm`. Ne pas les recréer.
-3. Laisser `publier = false` dans les deux documents tant que la validation n'est pas terminée. Le champ `actif` ne commande pas la publication.
-4. Faire valider les règles et les tests du simulateur.
-5. L'utilisateur publie lui-même les règles dans Firebase Console, après validation architecte.
-6. L'Admin active la publication uniquement après les contrôles convenus.
-7. Vérifier qu'un User peut lire les modes/serveurs uniquement quand les deux documents ont publier=true, quelle que soit la valeur de actif.
+1. Les 7 modes et les 2 serveurs v68 sont conservés.
+2. Les deux documents `pub_v68` et `pub_v68_cm` sont conservés.
+3. Le propriétaire a publié les nouvelles règles depuis `main` dans Firebase Console.
+4. Le propriétaire a mis `publier = true` dans les deux documents.
+5. Le champ `actif` reste `false` dans les deux documents.
+6. Étape 1 configuration distante : **terminée selon confirmation du propriétaire**.
 
-Aucune règle n'est publiée par cette modification GitHub. Modifier GitHub ne modifie pas les règles déjà publiées dans Firebase Console.
+Aucune autre écriture Firestore n'est effectuée par cette modification GitHub.
 
 ## 7. Tests Firestore Emulator
 
@@ -200,7 +199,6 @@ service cloud.firestore {
 
 ## 9. État du projet
 
-- FAIT : règles précédentes publiées manuellement par le propriétaire ; 29 tests précédents réussis ; APK 0.9.18+151 testée sans problème ; 11 documents v68 confirmés comme existants par le propriétaire ; sauvegarde historique des anciennes règles conservée.
-- EN COURS : adaptation des règles, de la documentation et des 29 tests aux champs réels v68 dans la branche `fix/firestore-v68-existing-schema`.
-- RESTE À FAIRE : exécuter le simulateur, contrôler les résultats obtenus, faire valider les modifications, puis laisser l'utilisateur publier lui-même les nouvelles règles. Centrafrique et Direct viendront plus tard.
-- BUILD 169 : reste séparé et sera traité après cette étape.
+- FAIT : étape 1 configuration distante terminée ; règles de `main` publiées manuellement par le propriétaire dans Firebase ; `pub_v68.publier = true` et `pub_v68_cm.publier = true` ; `actif = false` dans les deux documents ; 29 tests Firestore réussis ; APK `0.9.18+151` testée sans problème ; 11 documents v68 conservés.
+- EN COURS : réparation du build Android 169. L'analyse Flutter a identifié un constructeur incomplet dans `lib/main.dart` : le champ `connectionHandler` était déclaré sans être initialisé dans le constructeur `VpnTiMbiApp`.
+- RESTE À FAIRE : valider le correctif par Flutter analyze, tests Flutter et nouveau build APK ; ensuite seulement, passer à l'étape 2 après accord séparé. Centrafrique et Direct restent hors périmètre v68.

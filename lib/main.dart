@@ -24,7 +24,7 @@ void main() {
 }
 
 class VpnTiMbiApp extends StatefulWidget {
-  const VpnTiMbiApp({super.key, this.initialData});
+  const VpnTiMbiApp({super.key, this.initialData, this.connectionHandler});
 
   /// Utilisé par les tests pour ne pas appeler Firebase sur Internet.
   final StartupData? initialData;
