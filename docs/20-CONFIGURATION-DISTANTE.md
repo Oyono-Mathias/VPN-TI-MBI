@@ -38,7 +38,7 @@ Les règles vérifient les combinaisons exactes suivantes :
 - Centrafrique Mode 01/02 : pays Centrafrique, code CF, opérateur « Non confirmé ». Cela indique que l'opérateur réel n'est pas encore renseigné.
 - Direct : pays Tous, code TOUS, opérateur Tous et protocole Direct.
 
-Xray est le logiciel qui fait fonctionner le tunnel ; VLESS est un protocole que ce logiciel peut utiliser. Ce sont donc deux choses différentes.
+Pour les modes autres que Direct, les protocoles autorisés sont Request Tunnel, Xray, VLESS ou À étudier ; le protocole Direct est réservé au mode Direct. Xray est le logiciel qui fait fonctionner le tunnel ; VLESS est un protocole que ce logiciel peut utiliser. Ce sont donc deux choses différentes.
 
 ## 3. Champs de `serveurs_vpn`
 
